@@ -1,6 +1,6 @@
 # Lex Fridman Podcast transcripts
 
-Private personal archive of 505 episodes. The content belongs to its respective owners.
+Archive of 505 episodes. The content belongs to its respective owners.
 
 Each episode has a `.txt` (readable) and a `.json` (metadata and timed segments) in `transcripts/`.
 
