@@ -1,0 +1,2505 @@
+#344 – Noam Brown: AI vs Humans in Poker and Games of Strategic Negotiation
+Date: 2022-12-06
+Source: whisper (mlx-community/whisper-large-v3-turbo)
+
+[00:00:00] The following is a conversation with No Brown,
+[00:00:02] research scientist at FAIR,
+[00:00:04] Facebook AI research group at Meta AI.
+[00:00:06] He co-created the first AI system
+[00:00:09] that achieved superhuman level performance
+[00:00:11] in no limit Texas Hold'em,
+[00:00:13] both heads up and multiplayer.
+[00:00:16] And now recently he co-created an AI system
+[00:00:19] that can strategically out-negotiate humans
+[00:00:22] using natural language
+[00:00:23] in a popular board game called diplomacy,
+[00:00:26] which is a war game that emphasizes negotiation.
+[00:00:30] And now a quick few second mention of each sponsor.
+[00:00:34] Check them out in the description.
+[00:00:35] It's the best way to support this podcast.
+[00:00:38] We got True Classic Tees for shirts,
+[00:00:41] Audible for audiobooks,
+[00:00:43] InsideTracker for bio-monitoring,
+[00:00:45] and ExpressVPN for ISP privacy.
+[00:00:48] Choose wisely, my friends.
+[00:00:49] And now onto the full ad reads.
+[00:00:51] As always, no ads in the middle.
+[00:00:52] I try to make these interesting,
+[00:00:53] but if you skip them,
+[00:00:55] please still check out the sponsors.
+[00:00:57] I enjoy their stuff.
+[00:00:58] Maybe you will too.
+[00:01:00] This show is brought to you by True Classic Tees.
+[00:01:03] High quality, soft, slim fitted t-shirts for men.
+[00:01:07] They also make all the other men's wear staples like polos, workout shirts, and boxers.
+[00:01:14] I mostly wear their black t-shirt.
+[00:01:18] And that's what I'm wearing right now.
+[00:01:19] I have a ton of them.
+[00:01:21] I enjoy how it feels.
+[00:01:22] I enjoy how it looks.
+[00:01:23] That's like the standard default look of the guy behind the keyboard.
+[00:01:28] I guess programmer
+[00:01:30] I wonder when the t-shirt was created
+[00:01:33] looking up on wiki
+[00:01:35] the t-shirt evolved from undergarments
+[00:01:37] used in the 19th century and
+[00:01:39] in the mid 20th century
+[00:01:41] transitioned from undergarments to general use
+[00:01:43] casual clothing, okay, wonderful
+[00:01:45] anyway, go to trueclassic.com
+[00:01:48] and enter code Lex
+[00:01:49] to get 25% off
+[00:01:51] this episode
+[00:01:53] is brought to you by Audible
+[00:01:54] an audiobook service that has given me
+[00:01:57] hundreds if not thousands of hours of education to listening to audiobooks. I'm currently
+[00:02:02] re-listening for the, I don't know how many times I've re-listened to this book, how many times I've
+[00:02:08] read it, but George Orwell's 1984. Not nearly as many times as Animal Farm. I don't know why exactly,
+[00:02:16] but Animal Farm, just as a story, just connects with me. A basic fable of creatures being not so
+[00:02:25] good to each other and being greedy and also being good to each other and having personalities
+[00:02:30] and just in the simple way that sort of whenever animals are made in a children-like story,
+[00:02:36] it's simple, but it can still get to the profound.
+[00:02:39] I think I like to think of life in those terms.
+[00:02:43] Anyway, I'm currently listening to 1984.
+[00:02:45] It's really well sort of spoken, voiced or whatever on Audible, so I highly recommend
+[00:02:51] it.
+[00:02:51] New members can try free for 30 days at audible.com slash lex or text lex to 500 500.
+[00:03:00] This show is also brought to you by InsideTracker, a service that uses to track biological data.
+[00:03:07] Did you know there's 1.2 to 1.5 gallons of blood in a human being?
+[00:03:13] It's approximately 10% of adults' weight.
+[00:03:15] I remember reading some insane stats on the volume of blood
+[00:03:20] pumped a day through the human body.
+[00:03:25] It's just incredible, sort of this whole machinery
+[00:03:27] that interacts with oxygen.
+[00:03:32] I mean, just with the chemistry of Earth, interacts with it.
+[00:03:36] It uses energy, ultimately from the sun,
+[00:03:40] and the photosynthesis is involved with the plants.
+[00:03:45] The whole system is just freaking incredible.
+[00:03:48] And it's just so full of data.
+[00:03:50] Imagine being able to measure all of that about life on Earth.
+[00:03:54] Yeah, so InsideTracker is like early steps
+[00:03:56] in being able to measure directly from the human body.
+[00:03:59] Get $200 off InsideTracker's ultimate plan
+[00:04:02] or 34% off the entire store
+[00:04:05] when you go to insidetracker.com slash lex.
+[00:04:09] This show is also brought to you by ExpressVPN.
+[00:04:12] I use them to protect my privacy on the internet.
+[00:04:17] I've used them for many, many years through thick and thin.
+[00:04:21] When I was lost in this too big world of ours
+[00:04:26] and looking for the truth out there and protecting my privacy all along,
+[00:04:30] I remember being really excited to learn that it can work on Android,
+[00:04:34] that it can work on Linux.
+[00:04:35] So it works on any operating system,
+[00:04:37] and it just doesn't feel like it's there.
+[00:04:41] everything is super fast
+[00:04:43] whether you have the VPN or not
+[00:04:45] it's kind of incredible
+[00:04:46] it's incredible how this technology works
+[00:04:48] and it conceals your location
+[00:04:50] from the perspective of the website
+[00:04:54] or service that you're using online
+[00:04:57] it's an incredible tool
+[00:04:59] it should be the first layer of protection
+[00:05:00] of your privacy on the internet
+[00:05:03] go to expressvpn.com
+[00:05:06] slash lexbod
+[00:05:07] for an extra 3 months free
+[00:05:11] This is the Lex Friedman Podcast.
+[00:05:14] To support it, please check out our sponsors in the description.
+[00:05:17] And now, dear friends, here's Noam Brown.
+[00:05:37] You've been a lead on three amazing AI projects.
+[00:05:40] So we've got Libratus that solved or at least achieved human level performance on No Limit Texas Hold'em Poker with two players.
+[00:05:48] Heads up.
+[00:05:50] You got Pluribus that solved No Limit Texas Hold'em Poker with six players.
+[00:05:56] And just now you have Cicero.
+[00:05:58] These are all names of systems that solved or achieved human level performance on the game of Diplomacy,
+[00:06:05] which for people who don't know, is a popular strategy board game.
+[00:06:09] It was loved by JFK, John F. Kennedy, and Henry Kissinger, and many other big, famous people in the decades since.
+[00:06:20] So let's talk about poker and diplomacy today.
+[00:06:22] First, poker.
+[00:06:23] What is the game of No Limit Texas Hold'em?
+[00:06:27] And how is it different from chess?
+[00:06:28] Well, No Limit Texas Hold'em poker is the most popular variant of poker in the world.
+[00:06:33] So, you know, you go to a casino, you sit down at the poker table.
+[00:06:36] The game that you're playing is No Limit Texas Hold'em.
+[00:06:38] If you watch movies about poker, like Casino Royale or Rounders, the game that they're playing is no limit Texas hold'em poker.
+[00:06:45] Now, it's very different from limit hold'em in that you can bet any amount of chips that you want.
+[00:06:51] And so the stakes escalate really quickly.
+[00:06:54] You start out with like one or two dollars in the pot.
+[00:06:56] And then by the end of the hand, you've got like a thousand dollars in there, maybe.
+[00:07:00] So the option to increase the number very aggressively and very quickly is always there.
+[00:07:04] Right.
+[00:07:04] The no limit aspect is there's no limit to how much you can bet.
+[00:07:07] You know, in limit hold'em, there's like $2 in the pot.
+[00:07:11] You can only bet like $2.
+[00:07:13] But if you got $10,000 in front of you, you're always welcome to put $10,000 into the pot.
+[00:07:18] So I got a chance to hang out with Phil Hellmuth, who plays all these different variants of poker.
+[00:07:23] And correct me if I'm wrong, but it seems like no limit rewards crazy versus the other ones rewards more kind of calculated strategy.
+[00:07:32] or no, because you're sort of looking from an analytic perspective.
+[00:07:38] Is strategy also rewarded in no limit Texas Hold'em?
+[00:07:43] I think both variants reward strategy.
+[00:07:45] But I think what's different about no limit Hold'em is it's much easier to get jumpy.
+[00:07:51] You go in there thinking you're going to play for like $100 or something,
+[00:07:57] and suddenly there's like $1,000 in the pot.
+[00:07:59] A lot of people can't handle that.
+[00:08:00] Can you define jumpy?
+[00:08:01] When you're playing poker, you always want to choose the action that's going to maximize your expected value. It's kind of like with investing, right? If you're ever in a situation where the amount of money that's at stake is going to have a material impact on your life, then you're going to play in a more risk-averse style.
+[00:08:20] You know, if somebody makes a huge bet, you're going to, if you're playing no limit hold
+[00:08:23] them and somebody makes a huge bet, there might come a point where you're like, this
+[00:08:27] is too much money for me to handle.
+[00:08:28] Like I can't risk this amount.
+[00:08:31] And that's what throws a lot of people off.
+[00:08:33] So that's the big difference, I think, between no limit and limit.
+[00:08:38] What about on the action side when you're actually making that big bet?
+[00:08:42] That's what I mean by crazy.
+[00:08:43] I was trying to refer to the technical term of crazy, meaning use the big jump in the bet to completely throw off the other person in terms of their ability to reason optimally.
+[00:08:58] I think that's right.
+[00:08:59] I think one of the key strategies in poker is to put the other person into an uncomfortable position.
+[00:09:06] And if you're doing that, then you're playing poker well.
+[00:09:08] And there's a lot of opportunities to do that in no limit hold'em.
+[00:09:11] You know, you can have like $50 in there, you throw in a $1,000 bet. And, you know, that's sometimes if you do it right, it puts the other person in a really tough spot. Now, it's also possible that you make huge mistakes that way. And so it's really easy to lose a lot of money in no limit hold them if you don't know what you're doing. But there's a lot of upside potential too.
+[00:09:30] So when you build systems, AI systems that play these games, we'll talk about poker, we'll talk about diplomacy. Are you drawn in in part by the beauty of the game itself, AI aside, or is it to you primarily a fascinating problem set for the AI to solve?
+[00:09:48] I'm drawn in by the beauty of the game.
+[00:09:50] I started playing poker when I was in high school.
+[00:09:53] And the idea to me that there is an objectively correct way of playing poker,
+[00:10:00] and if you could figure out what that is, then you're making unlimited money, basically.
+[00:10:06] That's a really fascinating concept to me.
+[00:10:08] And so I was fascinated by the strategy of poker even when I was 16 years old.
+[00:10:14] It wasn't until much later that I actually worked on poker AIs.
+[00:10:16] So there was a sense that you can solve poker, like in the way you can solve chess, for example, or checkers.
+[00:10:23] I believe checkers got solved, right?
+[00:10:25] Yeah, checkers is completely solved.
+[00:10:27] Optimal strategy.
+[00:10:28] Optimal strategy. It's impossible to beat the AI.
+[00:10:29] Yeah, and so in that same way, you could technically solve chess.
+[00:10:33] You could solve chess. You could solve poker.
+[00:10:35] You could solve poker.
+[00:10:36] So this gets into the concept of a Nash equilibrium.
+[00:10:40] What is a Nash equilibrium?
+[00:10:41] man. Okay. So in any finite two-player zero-sum game, there is an optimal strategy that if you
+[00:10:49] play it, you are guaranteed to not lose an expectation no matter what your opponent does.
+[00:10:54] And this is kind of a radical concept to a lot of people, but it's true in chess,
+[00:10:59] it's true in poker, it's true in any finite two-player zero-sum game.
+[00:11:03] And to give some intuition for this, you can think of rock, paper, scissors.
+[00:11:06] In rock, paper, scissors, if you randomly choose between throwing rock, paper, and scissors with
+[00:11:11] equal probability, then no matter what your opponent does, you are not going to lose an
+[00:11:15] expectation. You're not going to lose an expectation in the long run. Now, the same is true for poker.
+[00:11:21] There exists some strategy, some really complicated strategy, that if you play that, you are guaranteed
+[00:11:26] to not lose money in the long run. And I should say, this is for two-player poker. Six-player
+[00:11:30] poker is a different story. Yeah, it's a beautiful giant mess. When you say in expectation,
+[00:11:36] you're guaranteed not to lose in expectation. What does in expectation mean?
+[00:11:40] Poker is a very high variance game.
+[00:11:42] So you're going to have hands where you win.
+[00:11:43] You're going to have hands where you lose.
+[00:11:44] Even if you're playing the perfect strategy, you can't guarantee that you're going to win
+[00:11:47] every single hand.
+[00:11:48] But if you play for long enough, then you are guaranteed to at least break even and
+[00:11:53] in practice probably win.
+[00:11:55] So that's an expectation.
+[00:11:56] The size of your stack, generally speaking.
+[00:12:00] Now, that doesn't include anything about the fact that you can go broke.
+[00:12:04] It doesn't include any of those kinds of normal real world limitations.
+[00:12:07] You're talking in a theoretical world.
+[00:12:10] What about the zero-sum aspect?
+[00:12:12] How big of a constraint is that?
+[00:12:14] How big of a constraint is finite?
+[00:12:16] So finite's not a huge constraint.
+[00:12:20] So, I mean, most games that you play are finite in size.
+[00:12:22] It's also true, actually, that there exists this perfect strategy in many infinite games as well.
+[00:12:27] Technically, the game has to be compact.
+[00:12:30] There are some edge cases where you don't have an ash equilibrium in a two-player zero-sum game.
+[00:12:34] So you can think of a game where, if we're playing a game where whoever names the bigger number is the winner,
+[00:12:39] there's no Nash equilibrium to that game.
+[00:12:41] 17.
+[00:12:42] Yeah, exactly.
+[00:12:42] 18.
+[00:12:43] But you beat.
+[00:12:44] You win again.
+[00:12:45] You're good at this.
+[00:12:46] I played a lot of games.
+[00:12:48] Okay.
+[00:12:49] So that's,
+[00:12:50] and then the zero sum aspect.
+[00:12:52] The zero sum.
+[00:12:52] The zero sum aspect.
+[00:12:54] So there exists a Nash equilibrium
+[00:12:55] in non two player zero sum games as well.
+[00:12:58] And by the way,
+[00:12:58] just to clarify what I mean by two player zero sum.
+[00:13:01] I mean,
+[00:13:01] there's two players
+[00:13:02] and whatever one player wins,
+[00:13:03] the other player loses.
+[00:13:05] So if we're playing poker and I win $50,
+[00:13:06] that means that you're losing $50.
+[00:13:07] now outside of two-player zero-sum games there still exists Nash Equilibria but they're not as
+[00:13:15] meaningful because you know you can think of a game like Risk if everybody else at the end on
+[00:13:21] the board decides to team up against you and take you out there's no perfect strategy you can play
+[00:13:25] that's going to guarantee that you win there there's just nothing you can do so outside of
+[00:13:29] two-player zero-sum games there's no guarantee that you're going to win by playing a Nash Equilibrium
+[00:13:34] have you ever tried to model in the other aspects of the game which is like the pleasure you draw
+[00:13:41] from playing the game and then if you're a professional poker player if you're exciting
+[00:13:47] even if you lose uh the you know the money you would get from the attention you get to the
+[00:13:53] sponsors and all that kind of stuff is that that would be a fun thing to model to model in
+[00:13:58] Or does that make it sort of super complex to include the human factor in its full complexity?
+[00:14:05] I think you bring up a couple of good points there.
+[00:14:06] So I think a lot of professional poker players, I mean, they get a huge amount of money, not from actually playing poker, but from the sponsorships and having a personality that people want to tune in and watch.
+[00:14:17] That's a big way to make a name for yourself in poker.
+[00:14:20] I just wonder from an AI perspective
+[00:14:23] if you create, and we'll talk about this more
+[00:14:25] maybe an AI
+[00:14:27] system that also talks
+[00:14:29] trash and all that kind of stuff
+[00:14:30] that becomes part of the function to maximize
+[00:14:33] so it's not just
+[00:14:34] optimal poker play, maybe sometimes
+[00:14:37] you want to be chaotic, maybe sometimes you want to be
+[00:14:39] suboptimal and you lose
+[00:14:40] the chaos
+[00:14:43] and maybe sometimes you want to be overly
+[00:14:45] aggressive because
+[00:14:46] the audience loves that
+[00:14:49] that'd be fascinating
+[00:14:50] I think what you're getting at here is that there's a difference between making an AI that wins a game and an AI that's fun to play with.
+[00:14:56] Yeah.
+[00:14:57] Or fun to watch.
+[00:14:58] So those are all different things.
+[00:14:59] Fun to play with and fun to watch.
+[00:15:01] Yeah.
+[00:15:01] And I think, you know, I've heard talks from, like, game designers.
+[00:15:05] And they say, like, you know, people that work on AI for actual recreational games that people play.
+[00:15:10] And they say, yeah, there's a big difference between trying to make an AI that actually wins.
+[00:15:14] And, you know, you look at a game like Civilization.
+[00:15:15] the way that the AIs play is not
+[00:15:19] optimal for trying to win
+[00:15:21] they're playing a different game
+[00:15:22] they're trying to have personalities
+[00:15:23] they're trying to be fun and engaging
+[00:15:26] and that makes for a better game
+[00:15:28] and we also talk about NPCs
+[00:15:30] I just talked to Todd Howard
+[00:15:31] who is the creator of Fallout
+[00:15:33] and the Elder Scrolls series
+[00:15:34] and Starfield
+[00:15:37] the new game coming out
+[00:15:38] and the creator of what I think
+[00:15:40] is the greatest game of all time
+[00:15:41] which is Skyrim
+[00:15:42] and the NPCs there
+[00:15:43] the AI that governs that whole game
+[00:15:45] is very interesting, but the NPCs also are super interesting.
+[00:15:49] And considering what language models might do to NPCs
+[00:15:53] in an open-world RPG role-playing game is super exciting.
+[00:15:59] Yeah, honestly, I think this is one of the first applications
+[00:16:02] where we're going to see real consumer interaction
+[00:16:05] with large language models.
+[00:16:08] I guess Elder Scrolls VI is in development now.
+[00:16:10] They're probably pretty close to finishing it.
+[00:16:12] but I would not be surprised at all if Elder Scrolls 7 was using large language models for
+[00:16:17] their NPCs. I mean, I'm not saying anything. I'm not saying anything. This is me speculating,
+[00:16:23] not you. No, but they're just releasing the Starfield game. They do one game at a time.
+[00:16:28] And so whatever it is, whenever the date is, I don't know what the date is, calm down.
+[00:16:34] But it would be, I don't know, like 2024, 2025, 2026. So it's actually very possible
+[00:16:40] but that would include language models.
+[00:16:42] I was listening to this talk by a gaming executive
+[00:16:46] when I was in grad school.
+[00:16:49] And one of the questions that a person in the audience asked is,
+[00:16:52] why are all these games so focused on fighting and killing?
+[00:16:55] And the person responded that it's just so much harder
+[00:16:58] to make an AI that can talk with you and cooperate with you
+[00:17:02] than it is to make an AI that can fight you.
+[00:17:04] And I think once this technology develops further
+[00:17:07] and you can reach a point where not every single line
+[00:17:10] of dialogue has to be scripted it unlocks a lot of potential for new kinds of games like much more
+[00:17:15] like positive interactions that are not so focused on fighting and i'm really looking forward to that
+[00:17:19] it might not be positive it might be just drama so you you'll be in like a call of duty game
+[00:17:24] instead of doing the shooting you'll just be hanging out and like arguing with an ai about
+[00:17:29] like um like passive aggressive and then you won't be able to sleep that night you have to return or
+[00:17:34] continue the argument that you were emotionally hurt.
+[00:17:40] I mean, yeah, I think that's actually an exciting world.
+[00:17:43] Whatever is the drama, the chaos that we love,
+[00:17:45] the push and pull of human connection,
+[00:17:47] I think it's possible to do that in the video game world.
+[00:17:50] And I think you could be messier
+[00:17:52] and make more mistakes in the video game world,
+[00:17:54] which is why it would be a nice place.
+[00:17:57] And also, it doesn't have as deep of a real psychological impact
+[00:18:02] Because inside video games, it's kind of understood that you're in not a real world.
+[00:18:07] So whatever crazy stuff AI does, we have some flexibility to play.
+[00:18:11] Just like with a game of diplomacy, it's a game.
+[00:18:14] This is not real geopolitics, not real war.
+[00:18:17] It's a game.
+[00:18:18] So you can have a little bit of fun, a little bit of chaos.
+[00:18:22] Okay, back to Nash Equilibrium.
+[00:18:23] How do we find the Nash Equilibrium?
+[00:18:26] All right, so there's different ways to find a Nash Equilibrium.
+[00:18:29] So the way that we do it is with this process called self-play.
+[00:18:35] Basically, we have this algorithm that starts by playing totally randomly, and it learns how to play the game by playing against itself.
+[00:18:43] So it will start playing the game totally randomly, and then if it's playing poker, it'll eventually get to the end of the game and make $50.
+[00:18:54] And then it will review all the decisions that it made along the way and say, what would
+[00:18:59] have happened if I had chosen this other action instead?
+[00:19:02] If I had raised here instead of called, what would the other player have done?
+[00:19:06] And because it's playing against a copy of itself, it's able to do that counterfactual
+[00:19:09] reasoning.
+[00:19:10] So I can say, okay, well, if I took this action and the other person takes this action, and
+[00:19:14] then I take this action, and eventually I make $150 instead of $50.
+[00:19:18] and so it updates the regret value for that action regret is basically like how much does
+[00:19:25] it regret having not played that action in the past and when it encounters that same situation
+[00:19:30] again it's going to pick actions that have higher regret with higher probability now it'll just keep
+[00:19:37] simulating the games this way it'll keep um you know accumulating regrets for different situations
+[00:19:41] um and in the long run if you pick actions that have higher regret with higher probability in
+[00:19:47] the correct way, it's proven to converge to a Nash equilibrium.
+[00:19:52] Even for super complex games?
+[00:19:54] Even for imperfect information games?
+[00:19:56] It's true for all games.
+[00:19:57] It's true for chess.
+[00:19:59] It's true for poker.
+[00:19:59] It's particularly useful for poker.
+[00:20:01] So this is the method of counterfactual regret minimization?
+[00:20:04] This is counterfactual regret minimization.
+[00:20:05] That doesn't have to do with self-play.
+[00:20:07] It has to do with just any...
+[00:20:09] If you follow this kind of process, self-play or not, you will be able to arrive at an optimal
+[00:20:15] set of actions.
+[00:20:16] So this counterfactual regret minimization is a kind of self-play.
+[00:20:19] It's a principled kind of self-play that's proven to converge to Nash Equilibria, even in imperfect information games.
+[00:20:25] Now, you can have other forms of self-play, and people use other forms of self-play for perfect information games, where you have more flexibility.
+[00:20:32] The algorithm doesn't have to be as theoretically sound in order to converge to that class of games, because it's a simpler setting.
+[00:20:40] Sure. So I kind of, in my brain, the word self-play has mapped in neural networks.
+[00:20:45] but we're speaking something bigger than just neural networks.
+[00:20:48] It could be anything.
+[00:20:50] The self-play mechanism is just the mechanism of a system playing itself.
+[00:20:54] Exactly.
+[00:20:54] Yeah.
+[00:20:54] Self-play is not tied specifically to neural nets.
+[00:20:57] It's a kind of reinforcement learning, basically.
+[00:20:59] Okay.
+[00:21:00] And I would also say this process of trying to reason,
+[00:21:03] oh, what would the value have been if I had taken this other action instead?
+[00:21:07] This is very similar to how humans learn to play a game like poker, right?
+[00:21:10] Like you probably played poker before.
+[00:21:12] And with your friends, you probably ask like, oh, would you have called me if I raise there?
+[00:21:17] And that's a person trying to do the same kind of like learning from a counterfactual that the AI is doing.
+[00:21:23] Okay.
+[00:21:23] And if you do that at scale, you're going to be able to learn an optimal policy.
+[00:21:27] Yeah.
+[00:21:28] Now, where the neural nets come in, I said like, okay, if it's in that situation again, then it will choose the action that has high regret.
+[00:21:35] Now, the problem is that poker is such a huge game.
+[00:21:38] You know, I think no limit Texas Hold'em,
+[00:21:40] the version that we were playing,
+[00:21:41] has 10 to the 161 different decision points,
+[00:21:43] which is more than the number of atoms in the universe squared.
+[00:21:46] That's heads up?
+[00:21:47] That's heads up, yeah.
+[00:21:48] 10 to the 161, you said?
+[00:21:49] Yeah, I mean, it depends on the number of chips that you have,
+[00:21:51] the stacks and everything,
+[00:21:52] but like the version that we were playing was 10 to the 161.
+[00:21:55] Which I assume would be a somewhat simplified version anyway,
+[00:21:59] because I bet there's some like step function you had for like bets.
+[00:22:04] Oh, no, no, no.
+[00:22:04] I'm saying like we played the full game.
+[00:22:06] you can bet whatever amount you want.
+[00:22:08] Now the bot maybe was constrained
+[00:22:09] in like what it considered for bet sizes,
+[00:22:11] but the person on the other side
+[00:22:12] could bet whatever they wanted.
+[00:22:13] Yeah, I mean, 161 plus or minus 10 doesn't matter.
+[00:22:19] And so the way neural nets help out here is,
+[00:22:23] you know, you don't have to run
+[00:22:24] into the same exact situation
+[00:22:25] because that's never going to happen again.
+[00:22:26] The odds of you running into the same exact situation
+[00:22:28] are pretty slim.
+[00:22:29] But if you run into a similar situation,
+[00:22:31] then you can generalize from other states
+[00:22:33] that you've been in that kind of look like that one.
+[00:22:35] And you can say like, well,
+[00:22:36] these other situations, I had high regret for this action. And so maybe I should play that action here
+[00:22:40] as well. Which is the more complex game, chess or poker or go or poker? Do you know?
+[00:22:47] That is a controversial question. Okay. I'm going to-
+[00:22:50] It's like somebody's screaming on Reddit right now. It depends on which subreddit you're on.
+[00:22:53] Is it chess or is it poker? I'm sure David Silver is going to get really angry at me.
+[00:22:58] I'm going to say poker actually. And I think for a couple of reasons.
+[00:23:01] They're not here to defend themselves.
+[00:23:03] So first of all, you have the imperfect information aspect.
+[00:23:07] And so we can go into that.
+[00:23:11] But once you introduce imperfect information, things get much more complicated.
+[00:23:17] So we should say, maybe you can describe what is seen to the players, what is not seen in the game of Texas Hold'em.
+[00:23:26] Yeah.
+[00:23:26] So Texas Hold'em, you get two cards face down that only you see.
+[00:23:30] And so that's the hidden information in the game.
+[00:23:32] The other players also all get two cards face down that only they see.
+[00:23:36] And so you have to kind of, as you're playing, reason about like, okay, what do they think I have?
+[00:23:40] What do they have?
+[00:23:41] What do they think I think they have?
+[00:23:43] That kind of stuff.
+[00:23:44] And that's kind of where bluffing comes into play, right?
+[00:23:48] Because the fact that you can bluff, the fact that you can bet with a bad hand and still win is because they don't know what your cards are.
+[00:23:55] And that's the key difference between a perfect information game like chess and Go and imperfect information games like poker.
+[00:24:03] This is what trash talk looks like.
+[00:24:07] The implied statement is the game I solved is much tougher.
+[00:24:12] But yeah, so when you're playing, I'm just going to do random questions here.
+[00:24:16] So when you're playing your opponent under imperfect information, is there some degree to which you're trying to estimate the range of hands that they have?
+[00:24:27] Or is that not part of the algorithm?
+[00:24:29] So what are the different approaches to the imperfect information game?
+[00:24:34] So the key thing to understand about why imperfect information makes things difficult is that you have to worry not just about which actions to play, but the probability that you're going to play those actions.
+[00:24:45] So you think about rock, paper, scissors, for example.
+[00:24:49] Rock, paper, scissors is an imperfect information game.
+[00:24:52] Right.
+[00:24:52] Because you don't know what I'm about to throw.
+[00:24:54] I do, but yeah, usually not, yeah.
+[00:24:56] Yeah.
+[00:24:57] And so you can't just say like, oh, I'm just going to throw a rock every single time because
+[00:25:00] the other person's going to figure that out and notice a pattern.
+[00:25:03] And then suddenly you're going to start losing.
+[00:25:05] And so you don't just have to figure out like which action to play.
+[00:25:07] You have to figure out the probability that you play it.
+[00:25:10] And really importantly, the value of an action depends on the probability that you're going
+[00:25:14] to play it.
+[00:25:15] So if you're playing rock every single time, that value is really low.
+[00:25:19] But if you're never playing rock, you play rock like 1% of the time, then suddenly the
+[00:25:24] other person is probably going to be throwing scissors.
+[00:25:27] And when you throw a rock, the value of that action is going to be really high.
+[00:25:31] Now, you take that to poker.
+[00:25:32] What that means is the value of bluffing, for example.
+[00:25:36] if you're the kind of person that never bluffs and you have this reputation as somebody that
+[00:25:40] never bluffs and suddenly you bluff there's a really good chance that that bluff is going to
+[00:25:44] work and you're going to make a lot of money on the other hand if you got a reputation like if
+[00:25:48] they've seen you play for a long time and they see oh you're the kind of person that's bluffing
+[00:25:51] all the time when you bluff they're not going to buy it and they're going to call you down you're
+[00:25:55] going to lose a lot of money and that finding that balance of how often you should be bluffing
+[00:26:00] is the key challenge of a game of poker.
+[00:26:05] And you contrast that with a game like chess.
+[00:26:08] It doesn't matter if you're opening with the Queen's Gambit
+[00:26:11] 10% of the time or 100% of the time.
+[00:26:14] The expected value is the same.
+[00:26:17] So that's why we need these algorithms
+[00:26:20] that understand not just we have to figure out
+[00:26:24] what actions are good, but the probabilities.
+[00:26:25] We need to get the exact probabilities correct.
+[00:26:27] And that's actually when we created the bot Libratus.
+[00:26:30] Labradus means balanced because the algorithm that we designed was designed to find that right balance of how often it should play each action.
+[00:26:38] The balance of how often in the key sort of branching is the bluff or not the bluff.
+[00:26:44] Is that a good crude simplification of the major decision in poker?
+[00:26:49] It's a good simplification.
+[00:26:50] I think that's like the main tension.
+[00:26:52] But it's not just how often to bluff or not to bluff.
+[00:26:55] It's like how often should you bet in general?
+[00:26:57] Well, how often should you, what kind of bet should you make?
+[00:27:01] Should you bet big or should you bet small and with which hands?
+[00:27:06] And so this is where the idea of a range comes from.
+[00:27:08] Because when you're bluffing with a particular hand in a particular spot, you don't want
+[00:27:13] there to be a pattern for the other person to pick up on.
+[00:27:15] You don't want them to figure out, oh, whenever this person is in this spot, they're always
+[00:27:19] bluffing.
+[00:27:19] And so you have to reason about, okay, would I also bet with a good hand in this spot?
+[00:27:26] You want to be unpredictable.
+[00:27:27] So you have to think about what would I do if I had this different set of cards?
+[00:27:32] Is there explicit estimation of like a theory of mind that the other person has about you?
+[00:27:37] Or is that just a emergent thing that happens?
+[00:27:42] The way that the bots handle it, that are really successful, they have an explicit theory of mind.
+[00:27:47] So they're explicitly reasoning about what's the common knowledge belief?
+[00:27:53] What do you think I have?
+[00:27:55] What do I think you have?
+[00:27:56] What do you think? I think you have. It's explicitly reasoning about that.
+[00:28:00] Is there multiple use there? So maybe that's jumping ahead to six players, but is there a stickiness to the person? So it's an iterative game. You're playing the same person. There's a stickiness to that, right? You're gathering information as you play. It's not every hand is a new hand.
+[00:28:21] Is there a continuation in terms of estimating what kind of player I'm facing here?
+[00:28:27] That's a good question.
+[00:28:28] So you could approach the game that way.
+[00:28:30] The way that the bots do it, they don't.
+[00:28:33] And the way that humans approach it also, expert human players, the way they approach
+[00:28:36] it is to basically assume that you know my strategy.
+[00:28:41] So I'm going to try to pick a strategy where even if I were to play it for 10,000 hands
+[00:28:46] and you could figure out exactly what it was, you still wouldn't be able to beat it.
+[00:28:49] Basically, what that means is I'm trying to approximate the Nash Equilibrium.
+[00:28:52] I'm trying to be perfectly balanced because if I'm playing the Nash Equilibrium, even if you know what my strategy is, like I said, I'm still unbeatable in expectation.
+[00:29:01] So that's what the bot aims for.
+[00:29:03] And that's actually what a lot of expert poker players aim for as well, to start by playing the Nash Equilibrium.
+[00:29:09] And then maybe if they spot weaknesses in the way you're playing, then they can deviate a little bit to take advantage of that.
+[00:29:15] They aim to be unbeatable in expectation.
+[00:29:17] Okay, so who's the greatest poker player of all time
+[00:29:20] and why is it Phil Hellmuth?
+[00:29:22] So this is for Phil.
+[00:29:24] So he's known, at least in part,
+[00:29:28] for maybe playing suboptimally
+[00:29:30] and he still wins a lot.
+[00:29:32] It's a bit chaotic.
+[00:29:34] So maybe can you speak from an AI perspective
+[00:29:37] about the genius of his madness
+[00:29:40] or the madness of his genius?
+[00:29:42] So playing suboptimally, playing chaotically.
+[00:29:47] as a way to make you hard to pin down about what your strategy is.
+[00:29:51] So, okay.
+[00:29:52] The thing that I should explain, first of all, with like Nash equilibrium,
+[00:29:56] it doesn't mean that it's predictable.
+[00:29:57] The whole point of it is that you're trying to be unpredictable.
+[00:30:01] Now, I think when somebody like Phil Helmuth might be really successful,
+[00:30:04] is not in being unpredictable, but in being able to take advantage of the other player
+[00:30:11] and figure out where they're being predictable,
+[00:30:12] or guiding the other player into thinking that you have certain weaknesses and then understanding
+[00:30:20] how they're going to change their behavior. They're going to deviate from a Nash equilibrium
+[00:30:24] style of play to try to take advantage of those perceived weaknesses and then counter exploit
+[00:30:28] them. So you kind of get into the mind games there. So you think about at least heads up poker
+[00:30:32] as a dance between two agents. I guess are you playing the cards or are you playing the player?
+[00:30:38] So this gets down to a big argument in the poker community and the academic community. For a long time, there was this debate of what's called GTO, game theory optimal poker, or exploitative play. And up until about 2017, when we did the Labrattus match, I think actually exploitative play had the advantage.
+[00:30:57] A lot of people were saying like, oh, this whole idea of game theory, it's just nonsense.
+[00:31:01] And if you really want to make money, you got to like look into the other person's eyes and read their soul and figure out what cards they have.
+[00:31:08] But what happened was people started adopting the game theory optimal strategy and they were making good money.
+[00:31:14] And they weren't trying to adapt so much to the other player.
+[00:31:18] They were just trying to play the Nash Equilibrium.
+[00:31:20] And then what really solidified it, I think, was the Labradus match where we played our bot against four top heads up, no limit hold'em poker players.
+[00:31:29] And the bot wasn't trying to adapt to them.
+[00:31:32] It wasn't trying to exploit them.
+[00:31:33] It wasn't trying to do these mind games.
+[00:31:35] It was just trying to approximate the Nash equilibrium.
+[00:31:37] And it crushed them.
+[00:31:39] I think, you know, we were playing for $50, $100 blinds.
+[00:31:45] And over the course of about 120,000 hands, it made close to $2 million.
+[00:31:49] 120,000 hands.
+[00:31:51] 120,000 hands.
+[00:31:52] Against humans.
+[00:31:53] Yeah.
+[00:31:53] And this was fake money, to be clear.
+[00:31:54] So there was real money at stake.
+[00:31:55] There was $200,000.
+[00:31:56] First of all, all money is fake.
+[00:31:58] But that's a different conversation.
+[00:32:02] We give it meaning.
+[00:32:05] It's a phenomenon that gets meaning from our complex psychology as a human civilization.
+[00:32:11] It's emerging from the collective intelligence of the human species.
+[00:32:14] But that's not what you mean.
+[00:32:15] You mean like there's literally you can't buy stuff with it.
+[00:32:18] Okay.
+[00:32:18] Can you actually step back and take me through that competition?
+[00:32:24] Yeah.
+[00:32:24] Okay.
+[00:32:24] So when I was in grad school, there was this thing called the annual computer poker competition
+[00:32:29] where every year all the different research labs that were working on AI for poker would
+[00:32:34] get together.
+[00:32:35] They would make a bot.
+[00:32:35] They would play them against each other.
+[00:32:38] And we made a bot that actually won the 2014 competition, the 2016 competition.
+[00:32:43] and so we decided we're going to take this bot build on it and play against real top professional
+[00:32:50] heads up no limit texas hold'em poker players so we invited four of the world's best
+[00:32:56] players in this specialty and we challenged them to 120 000 hands of poker over the course of 20
+[00:33:02] days and we had 200 000 200 000 in prize money at stake where it would basically be divided among
+[00:33:09] them depending on how well they did relative to each other. So we wanted to have some incentive
+[00:33:14] for them to play their best. Did you have a confidence 2014-16 that this is even possible?
+[00:33:20] How much doubt was there? So we did a competition actually in 2015 where we also played against
+[00:33:25] professional poker players and the bot lost by a pretty sizable margin actually. Now there were
+[00:33:31] some big improvements from 2015 to 2017. Can you speak to the improvements? Is it
+[00:33:36] computational nature? Is it the algorithm, the methods? It was really an algorithmic approach.
+[00:33:41] That was the difference. So 2015, it was much more focused on trying to come up with a strategy
+[00:33:48] upfront, like trying to solve the entire game of poker, and then just have a lookup table where
+[00:33:53] you're saying like, oh, I'm in this situation. What's the strategy? The approach that we took
+[00:33:58] in 2017 was much more search-based. It was trying to say, okay, well, let me in real time try to
+[00:34:04] compute a much better strategy than what I had pre-computed by playing against myself during
+[00:34:10] self-play. What is the search space for poker? What are you searching over? What's that look
+[00:34:18] like? There's different actions like raising, calling. Yeah. What are the actions? Is it just
+[00:34:26] a search over actions? So in a game like chess, the search is like, okay, I'm in this chess position
+[00:34:32] and I can move these different pieces
+[00:34:34] and see where things end up.
+[00:34:36] In poker, what you're searching over
+[00:34:37] is the actions that you can take for your hand,
+[00:34:41] the probabilities that you take those actions,
+[00:34:43] and then also the probabilities
+[00:34:44] that you take other actions
+[00:34:45] with other hands that you might have.
+[00:34:48] And that's kind of hard to wrap your head around.
+[00:34:51] Why are you searching over these other hands
+[00:34:54] that you might have
+[00:34:55] and trying to figure out
+[00:34:56] what you would do with those hands?
+[00:34:58] And the idea is, again,
+[00:35:00] you want to always be balanced and unpredictable. And so if your search algorithm is saying like,
+[00:35:07] oh, I want to raise with this hand. Well, in order to know whether that's a good action,
+[00:35:11] like let's say it's a bluff. Let's say you have a bad hand and you're saying like, oh,
+[00:35:14] I think I should be betting here with this really bad hand and bluffing. Well, that's only a good
+[00:35:19] action if you're also betting with a strong hand. Otherwise, it's an obvious bluff.
+[00:35:25] So if your action, in some sense, maximizes your unpredictability,
+[00:35:30] so that action could be mapped by your opponent to a lot of different hands,
+[00:35:33] then that's a good action.
+[00:35:35] Basically, what you want to do is put your opponent into a tough spot.
+[00:35:39] So you want them to always have some doubt, like, should I call here?
+[00:35:42] Should I fold here?
+[00:35:43] And if you are raising in the appropriate balance between bluffs and good hands,
+[00:35:48] then you're putting them into that tough spot.
+[00:35:50] And so that's what we're trying to do.
+[00:35:50] We're always trying to search for a strategy
+[00:35:52] that would put the opponent into a difficult position.
+[00:35:54] Can you give a metric that you're trying to maximize or minimize? Does this have to do with the regret thing that we're talking about in terms of putting your opponent in a maximally tough spot?
+[00:36:04] that. Yeah, ultimately what you're trying to maximize is your expected winning. So your
+[00:36:09] expected value, the amount of money that you're going to walk away from, assuming that your
+[00:36:12] opponent was playing optimally in response. So you're going to assume that your opponent is
+[00:36:17] also playing as well as possible a Nash Equilibrium approach, because if they're not,
+[00:36:24] then you're just going to make more money, right? Anything that deviates, by definition,
+[00:36:29] that Nash equilibrium is the strategy that does the best in expectation. And so if you're deviating
+[00:36:35] from that, then you're just, they're going to lose money. And since it's a two-player zero-sum game,
+[00:36:39] that means you're going to make money. So there's not an explicit objective function that
+[00:36:43] maximizes the toughness of the spot they're put in. You're always, this is from a self-play
+[00:36:50] reinforcement learning perspective, you're just trying to maximize winnings and the rest is
+[00:36:55] implicit. That's right. Yeah. So we're, what we're actually trying to maximize is the expected value
+[00:36:59] given that the opponent is playing optimally in response to us. Now in practice, what that ends
+[00:37:03] up looking like is it's putting the opponent into difficult situations where there's no
+[00:37:08] obvious decision to be made. So the system doesn't know anything about the difficulty
+[00:37:13] of the situation. Not at all. It doesn't care. Yeah. All right. In my head, it was getting
+[00:37:16] excited whenever I was making the other, the opponent sweat. Okay. So you're in 2015,
+[00:37:21] you didn't do as well. So what's the journey from that to a system that in your mind could have a
+[00:37:27] chance? So 2015, we beat pretty badly. And we actually learned a lot from that competition.
+[00:37:34] And in particular, what became clear to me is that the way the humans were approaching the game was
+[00:37:39] very different from how the bot was approaching the game. The bot would not be doing search. It
+[00:37:45] would just be trying to compute. It would do like months of self-play. It would just be playing
+[00:37:50] against itself for months, but then when it's actually playing the game, it would just act
+[00:37:53] instantly. And the humans, when they're in a tough spot, they would sit there and think
+[00:37:58] for sometimes even like five minutes about whether they're going to call or fold a hand.
+[00:38:04] And it became clear to me that there's a good chance that that's what's missing from our bot.
+[00:38:10] So I actually did some initial experiments to try to figure out how much of a difference does
+[00:38:14] this actually make? And the difference was huge. As a signal to the human player, how long you took
+[00:38:19] to think? No, no, no. I'm not saying that there were any timing tells. I was saying when the human,
+[00:38:23] like the bot would always act instantly. It wouldn't try to come up with a better strategy
+[00:38:27] in real time over what it had pre-computed during training. Whereas the human, like they have all
+[00:38:34] this intuition about how to play, but they're also in real time leveraging their ability to think,
+[00:38:40] to search, to plan, and coming up with an even better strategy than what their intuition would
+[00:38:45] say. So you're saying that there's, you're doing, that's what you mean by you're doing search also.
+[00:38:49] You have an intuition and search on top of that looking for a better solution.
+[00:38:56] Yeah, that's what I mean by search.
+[00:38:59] Instead of acting instantly, a neural net usually gives you a response in like 100 milliseconds or something.
+[00:39:05] It depends on the size of the net.
+[00:39:07] But if you can leverage extra computational resources, you can possibly get a much better outcome.
+[00:39:14] And we did some experiments in small scale versions of poker.
+[00:39:18] and what we found was that
+[00:39:21] if you do a little bit of search
+[00:39:24] even just a little bit
+[00:39:25] it was the equivalent of making
+[00:39:28] your pre-computed strategy
+[00:39:31] like you can kind of think of it as your neural net
+[00:39:33] a thousand times bigger
+[00:39:34] with just a little bit of search
+[00:39:36] and it just blew away all of the research
+[00:39:39] that we had been working on
+[00:39:39] and trying to scale up this pre-computed solution
+[00:39:43] it was dwarfed by the benefit that we got from search
+[00:39:47] can you just linger on what you mean by search here you're searching over a space of actions
+[00:39:53] for your hand and for other hands how are you selecting the other hands to search over
+[00:39:59] so yeah randomly no it's all the other hands that you could have so when you're playing no
+[00:40:04] limit texas hold them you've got two face down cards and so that's 52 choose two 1326 different
+[00:40:11] combinations now that's actually a little bit lower because there's face up cards in the middle
+[00:40:14] and so you can eliminate those as well.
+[00:40:16] But you're looking at like around a thousand
+[00:40:18] different possible hands that you can have.
+[00:40:20] And so when we're doing, when the bot's doing search,
+[00:40:22] it's thinking explicitly,
+[00:40:23] there are these thousand different hands that I could have.
+[00:40:26] There are these thousand different hands that you could have.
+[00:40:28] Let me try to figure out what would be a better strategy
+[00:40:31] than what I've pre-computed for these hands and your hands.
+[00:40:35] Okay, so that search,
+[00:40:39] how do you fuse that with what the neural net is telling you
+[00:40:43] or what the train system is telling you?
+[00:40:47] Yeah, so you kind of like,
+[00:40:50] where the train system comes in
+[00:40:51] is the value at the end.
+[00:40:54] So there's, you only look so far ahead,
+[00:40:57] you look like maybe, you know, one round ahead.
+[00:40:59] So if you're on the flop,
+[00:41:00] you're looking to the start of the turn.
+[00:41:03] And at that point,
+[00:41:04] you can use the pre-computed solution
+[00:41:06] to figure out what's the value here
+[00:41:09] of this strategy.
+[00:41:11] Is it of a single action, essentially, in that spot?
+[00:41:15] You're getting a value, or is it the value of the entire series of actions?
+[00:41:20] Well, it's kind of both.
+[00:41:21] Because you're trying to maximize the value for the hand that you have,
+[00:41:25] but in the process, in order to maximize the value of the hand that you have,
+[00:41:29] you have to figure out what would I be doing with all these other hands as well.
+[00:41:32] Okay, but are you in the search always going to the end of the game?
+[00:41:37] In Libratus, we did.
+[00:41:39] So we only use search starting on the turn.
+[00:41:42] And then we searched all the way to the end of the game.
+[00:41:45] The turn, the river.
+[00:41:47] Can we take it through the terminology?
+[00:41:50] Yeah, there's four rounds of poker.
+[00:41:51] So there's the preflop, the flop, the turn, and the river.
+[00:41:54] And so we would start doing search halfway through the game.
+[00:41:58] Now, the first half of the game, that was all pre-computed.
+[00:42:01] It would just act instantly.
+[00:42:02] And then when it got to the halfway point,
+[00:42:05] then it would always search to the end of the game.
+[00:42:06] Now, we later improved this so it wouldn't have to search all the way to the end of the game.
+[00:42:10] It would actually search just a few moves ahead.
+[00:42:13] But that came later, and that drastically reduced the amount of computational resources that we needed.
+[00:42:19] But the moves, because you can keep betting on top of each other.
+[00:42:22] That's what you mean by moves.
+[00:42:23] So that's where you don't just get one bet per turn of poker.
+[00:42:28] You can have multiple arbitrary number of bets, right?
+[00:42:30] Right.
+[00:42:31] I'm trying to think like, I'm going to bet, and then what are you going to do in response?
+[00:42:34] Are you going to raise me?
+[00:42:35] Are you going to call?
+[00:42:36] And then if you raise, what should I do?
+[00:42:38] So it's reasoning about that whole process up until the end of the game in the case of
+[00:42:42] Labrattus.
+[00:42:43] So for Labrattus, what's the most number of re-raises have you ever seen?
+[00:42:49] You probably cap out at like five or something because at that point you're basically all
+[00:42:53] in, you know?
+[00:42:54] I mean, is there like interesting patterns like that that you've seen that the game does?
+[00:43:00] Like you'll have like AlphaZero doing way more sacrifices than humans usually do.
+[00:43:04] So is there something like Libratus was constantly re-raising or something like that that you noticed?
+[00:43:11] There was something really interesting that we observed with Libratus.
+[00:43:14] So humans, when they're playing poker, they usually size their bets relative to the size of the pot.
+[00:43:20] So if the pot has $100 in there, maybe you bet like $75 or somewhere around there, somewhere between like $50 and $100.
+[00:43:28] And with Libratus, we gave it the option to basically bet whatever it wanted.
+[00:43:32] It was actually really easy for us to say like, oh, if you want, you can bet like 10 times the pot.
+[00:43:37] And we didn't think it would actually do that.
+[00:43:39] It was just like, why not give it the option?
+[00:43:41] And then during the competition, it actually started doing this.
+[00:43:44] And by the way, this is like a very last minute decision on our part to add this option.
+[00:43:47] And so we did not think the bot would do this.
+[00:43:51] And I was actually kind of worried when it did start to do this.
+[00:43:54] Like, oh, is this a problem?
+[00:43:55] Like humans don't do this.
+[00:43:56] Like is it screwing up?
+[00:43:58] But it would put the humans into really difficult spots when it would do that.
+[00:44:02] because you could imagine you have the second best hand that's possible given the board.
+[00:44:08] And you're thinking like, oh, you're in a really great spot here. And suddenly the bot
+[00:44:11] bets $20,000 into a $1,000 pot. And it's basically saying like, I have the best hand
+[00:44:17] or I'm bluffing. And you having the second best hand, now you get a really tough choice to make.
+[00:44:24] And so the humans would sometimes think like five or 10 minutes about like,
+[00:44:28] what do you do should should i call should i fold and um and when i saw the humans like really
+[00:44:33] struggling with that decision like that's when i realized like oh actually this is maybe a good
+[00:44:36] thing to do after all and of course the system is a no that it's making again like we said that
+[00:44:42] it's putting them in a tough spot it's it's it's just that's part of the optimal the game theory
+[00:44:48] optimal right from the bots perspective it's just it's just doing the thing that's going to make it
+[00:44:52] the most money um and the fact that it's putting the humans in a difficult spot like that's just um
+[00:44:58] you know, a side effect of that. And this was, I think the, the one thing, I mean,
+[00:45:03] there were a few things that the humans walked away from, but this was the, the number one thing
+[00:45:07] that the humans walked away from the competition saying like, we need to start doing this. Um,
+[00:45:11] and now these over bets, what are called over bets have become really common in high level poker
+[00:45:16] play. Have you ever talked to like somebody like Daniel Negreanu about this? He seems to be a
+[00:45:20] student of the game. I did actually have a conversation with Daniel Negreanu once. Yeah.
+[00:45:24] I was visiting the Isle of Man to talk to poker stars about AI.
+[00:45:31] And Daniel Legrande was there.
+[00:45:32] We had dinner together with some other people.
+[00:45:35] And yeah, he was really interested in it.
+[00:45:38] He mentioned that he was excited about learning from these AIs.
+[00:45:42] So he wasn't scared.
+[00:45:43] He was excited.
+[00:45:44] He was excited.
+[00:45:45] And he honestly, he wanted to play against the bot.
+[00:45:48] He thought he had a decent chance of beating it.
+[00:45:50] um i i think he you know this is like several years ago when i think it was like not as clear
+[00:45:57] to everybody that you know the ais were taking over i think now people recognize that like if
+[00:46:02] you're playing against a bot there's like no chance that you have in a game like poker so
+[00:46:06] consistently the bots will win the bots have heads up and in in other variants too so multi multi
+[00:46:14] six-player Texas Hold'em,
+[00:46:17] no-limit Texas Hold'em,
+[00:46:18] the bots win?
+[00:46:19] Yeah, that's the case.
+[00:46:20] So I think there is some debate about,
+[00:46:22] like, is it true for every single variant of poker?
+[00:46:24] I think for every single variant of poker,
+[00:46:27] if somebody really put in the effort,
+[00:46:29] they can make an AI that would beat all humans at it.
+[00:46:32] We've focused on the most popular variants,
+[00:46:34] so heads-up, no-limit Texas Hold'em,
+[00:46:36] and then we followed it up with six-player poker as well,
+[00:46:41] where we managed to make a bot
+[00:46:42] that beat expert human players.
+[00:46:44] And I think even there now, it's pretty clear that humans don't stand a chance.
+[00:46:48] See, I would love to hook up an AI system that looks at EEG, like how, like actually
+[00:46:55] tries to optimize the toughness of the spot it puts a human in.
+[00:46:59] And I would love to see how different is that from the game theory optimal.
+[00:47:03] So you try to maximize the heart rate of the human player, like the freaking out over a
+[00:47:10] long period of time.
+[00:47:10] I wonder if there's going to be different strategies that emerge that are close in terms of effectiveness.
+[00:47:17] Because something tells me you could still achieve superhuman level performance by just making people sweat.
+[00:47:26] I feel like there's a good chance that that is the case, yeah.
+[00:47:29] If you're able to see like – it's like a decent proxy for score, right?
+[00:47:34] Right.
+[00:47:34] And this is actually like the common poker wisdom when they're teaching players before there were bots.
+[00:47:40] And they were trying to teach people how to play poker.
+[00:47:42] They would say like the key to the game is to put your opponent to difficult spots.
+[00:47:46] It's a good estimate for if you're making the right decision.
+[00:47:50] So what else can you say about the fundamental role of search in poker?
+[00:47:55] And maybe if you can also relate it to chess and go in these games.
+[00:48:01] What's the role of search to solve in these games?
+[00:48:05] Yeah, I think a lot of people under, this is true for the general public.
+[00:48:08] And I think it's true for the AI community.
+[00:48:10] a lot of people underestimate the importance of search for these kinds of game AI results.
+[00:48:16] An example of this is TD Gammon that came out in 1992. This was the first real instance of a
+[00:48:23] neural net being used in a game AI. It's a landmark achievement. It was actually the
+[00:48:27] inspiration for AlphaZero. And it used search. It used two-ply search to figure out its next move.
+[00:48:33] You got Deep Blue. There, it was very heavily focused on search, looking many, many moves ahead,
+[00:48:40] farther than any human could. And that was key for why it won. And then even with something like
+[00:48:44] AlphaGo, I mean, AlphaGo is commonly hailed as a landmark achievement for neural nets, and it is,
+[00:48:52] but there's also this huge component of search, Monte Carlo tree search to AlphaGo, that was key,
+[00:48:58] absolutely essential for the AI to be able to beat top humans. I think a good example of this
+[00:49:04] is you look at the latest versions of AlphaGo,
+[00:49:08] like it was called AlphaZero.
+[00:49:11] And there's this metric called ELO rating
+[00:49:12] where you can compare different humans
+[00:49:15] and you can compare bots to humans.
+[00:49:17] Now, a top human player is around 3,600 ELO,
+[00:49:21] maybe a little bit higher now.
+[00:49:23] AlphaZero, the strongest version, is around 5,200 ELO.
+[00:49:27] But if you take out the search that's being done at test time,
+[00:49:32] and by the way, what I mean by search
+[00:49:33] is the planning ahead,
+[00:49:35] the thinking of like,
+[00:49:36] oh, if I move my,
+[00:49:37] if I place this stone here
+[00:49:38] and then he does this
+[00:49:39] and then you look like five moves ahead
+[00:49:41] and you see like what the board state looks like.
+[00:49:43] That's what I mean by search.
+[00:49:45] If you take out the search
+[00:49:46] that's done during the game,
+[00:49:47] the ELO rating drops to around 3000.
+[00:49:50] So even today,
+[00:49:52] what, seven years after AlphaGo,
+[00:49:54] if you take out the Monte Carlo tree search
+[00:49:57] that's being done
+[00:49:57] at one playing against the human,
+[00:50:00] the bots are not superhuman.
+[00:50:02] Nobody has made a raw neural net that is superhuman in Go.
+[00:50:07] That's worth lingering on.
+[00:50:08] That's quite profound.
+[00:50:11] So without search, that just means looking at the next move and saying this is the best move.
+[00:50:17] So having a function that estimates accurately what the best move is.
+[00:50:22] That's right.
+[00:50:23] Without search.
+[00:50:24] Yeah.
+[00:50:24] And all these bots, they have what's called a policy network where it will tell you this is what the neural net thinks is the next best move.
+[00:50:31] Um, and it's kind of like, uh, the intuition that a human has, you know, the, the human
+[00:50:37] looks at the board and, and any, uh, go or chess master will be able to tell you like,
+[00:50:42] oh, instantly here's what I think the right move is.
+[00:50:45] Um, and the bot is able to do the same thing, but just like how a human grandmaster can
+[00:50:50] make a better decision if they have more time to think when you add on this Monte Carlo
+[00:50:54] tree search, the bot is able to make a better decision.
+[00:50:58] Yeah, I mean, of course,
+[00:50:59] a human is doing something like search in their brain,
+[00:51:02] but it's not, I hesitate to draw a hard line,
+[00:51:06] but it's not like Monte Carlo Tree Search.
+[00:51:09] It's more like sequential language model generation.
+[00:51:15] So it's like a different,
+[00:51:15] the neural network is doing the searching.
+[00:51:19] I wonder what the human brain is doing in terms of searching
+[00:51:21] because you're doing that like computation,
+[00:51:24] the human is computing.
+[00:51:25] They have intuition, they have gut.
+[00:51:27] They have a really strong ability to estimate, you know, amongst the top players of what is good and not position without calculating all the details.
+[00:51:36] But they're still doing search in their head.
+[00:51:38] But it's a different kind of search.
+[00:51:39] Have you ever thought about, like, what is the difference between the human, the search that the human is performing versus what computers are doing?
+[00:51:49] I have thought a lot about that, and I think it's a really important question.
+[00:51:52] So the AI in Alpha and AlphaGo or any of these Go AIs, they're all doing Monte Carlo tree
+[00:51:58] search, which is a particular kind of search.
+[00:52:00] And it's actually a symbolic tabular search.
+[00:52:04] It uses the neural net to guide its search, but it isn't actually like full on neural
+[00:52:09] net.
+[00:52:10] Now, that kind of search is very successful in these kinds of like perfect information
+[00:52:16] board games like chess and Go.
+[00:52:18] But if you take it to a game like poker, for example, it doesn't work.
+[00:52:20] It can't understand the concept of hidden information.
+[00:52:24] It doesn't understand the balance that you have to strike between the amount that you're raising versus the amount that you're calling.
+[00:52:30] And in every one of these games, you see a different kind of search.
+[00:52:34] And the human brain is able to plan for all these different games in a very general way.
+[00:52:40] Now, I think that's one thing that we're missing from AI today.
+[00:52:42] And I think it's a really important missing piece.
+[00:52:43] the ability to plan and reason more generally across a wide variety of different settings.
+[00:52:52] In a way where the general reasoning makes you better at each one of the games, not worse.
+[00:52:57] Yeah. So you can kind of think of it as like neural nets today,
+[00:53:01] they'll give you like transformers, for example, are super general, but you know, they'll give you,
+[00:53:05] it'll output an answer in like a hundred milliseconds. And if you tell it like,
+[00:53:09] oh, you've got five minutes to give you a decision, you know, feel free to take more
+[00:53:12] time to make a better decision it's not going to know what to do with that um but a human if you're
+[00:53:17] playing a game like chess they're going to give you a very different answer depending on if
+[00:53:20] you say oh you've got 100 milliseconds or you've got five minutes
+[00:53:23] yeah there i mean that people have started using red transformers the language models like the
+[00:53:29] in an iterative way that does improve the answer or like showing the work kind of kind of idea
+[00:53:35] yeah they got this thing called chain of thought reasoning and that's i think um super promising
+[00:53:40] right yeah i think and i think it's a good step in the right direction um i would kind of like
+[00:53:45] say it's similar to monte calla rollouts in in a game like chess there's a kind of search that you
+[00:53:49] can do where you're saying like i'm going to roll out my intuition and see like without really
+[00:53:54] thinking you know what are the better decisions i can make farther down the path um what would i do
+[00:53:59] if i just acted according to intuition for the next 10 moves um and that gets you an improvement
+[00:54:05] But I think that there's much richer kinds of planning that we could do.
+[00:54:10] So when Labrattus actually beat the poker players, what did that feel like?
+[00:54:14] What was that?
+[00:54:14] I mean, actually on that day, what were you feeling like?
+[00:54:18] Were you nervous?
+[00:54:21] I mean, poker was one of the games that you thought is not going to be solvable because
+[00:54:24] it's the human factor.
+[00:54:26] So at least in the narratives we tell ourselves, the human factor is so fundamental to the
+[00:54:31] game of poker.
+[00:54:33] Yeah, the Labrata's competition was super stressful for me.
+[00:54:36] Also, I mean, I was working on this like basically continuously for a year leading up to the competition.
+[00:54:42] I mean, for me, it became like very clear, like, okay, this is the search technique.
+[00:54:46] This is the approach that we need.
+[00:54:47] And then I spent a year working on this pretty much like nonstop.
+[00:54:50] Oh, can we actually get into details?
+[00:54:52] Like what programming language is it written in?
+[00:54:54] What's some interesting implementation details that are like fun slash painful?
+[00:55:01] Yeah.
+[00:55:01] So one of the interesting things about Libratus is that we had no idea what the bar was to
+[00:55:05] actually beat top humans.
+[00:55:07] We could play against like our prior bots.
+[00:55:09] And that kind of gives us some sense of like, are we making progress?
+[00:55:12] Are we going in the right direction?
+[00:55:13] But we had no idea like what the bar actually was.
+[00:55:16] And so we threw a huge amount of resources at trying to make the strongest bot possible.
+[00:55:20] So we use C++.
+[00:55:22] It was parallelized.
+[00:55:23] We were using, I think, like a thousand CPUs, maybe more actually.
+[00:55:28] And, you know, today that sounds like nothing,
+[00:55:30] but for a grad student back in 2016,
+[00:55:32] that was a huge amount of resources.
+[00:55:34] Well, it's still a lot for even any grad student today.
+[00:55:37] It's still tough to get,
+[00:55:39] or even to allow yourself to think in that,
+[00:55:43] in terms of scale at CMU, at MIT, anything like that.
+[00:55:47] Yeah.
+[00:55:47] And, you know, talking about terabytes of memory.
+[00:55:49] So it was a very paralyzed,
+[00:55:51] and it had to be very fast too,
+[00:55:53] because the more games that you could simulate,
+[00:55:56] the stronger the bot would be.
+[00:55:58] So is there some like John Carmack style,
+[00:56:01] like efficiencies you had to come up with,
+[00:56:04] like an efficient way to represent the hand,
+[00:56:07] all that kind of stuff?
+[00:56:08] There were all sorts of optimizations
+[00:56:09] that I had to make to try to get this thing
+[00:56:11] to run as fast as possible.
+[00:56:12] They were like, how do you minimize the latency?
+[00:56:14] How do you like, you know, package things together
+[00:56:16] so that like you minimize the amount of communication
+[00:56:18] between the different nodes?
+[00:56:21] How do you like optimize the algorithm
+[00:56:23] so that you can, you know,
+[00:56:24] try to squeeze out more and more from the game that you're actually playing.
+[00:56:27] All these kinds of different decisions that I, you know, had to make.
+[00:56:31] Just a fun question.
+[00:56:33] What IDE did you use for C++ at the time?
+[00:56:38] I think I used Visual Studio, actually.
+[00:56:41] Okay.
+[00:56:41] Is that still carried through to today?
+[00:56:43] VS Code is what I use today.
+[00:56:45] It seems like it's pretty popular.
+[00:56:45] It's the community, basically conversion on.
+[00:56:48] Okay, cool.
+[00:56:48] So you got this super optimized C++ system,
+[00:56:52] and then you show up to the day of competition.
+[00:56:56] Yeah.
+[00:56:57] Humans versus machine.
+[00:57:00] How did it feel throughout the day?
+[00:57:02] Super stressful.
+[00:57:04] I mean, I thought going into it that we had like a 50-50 chance.
+[00:57:08] Because basically I thought if they play in a totally normal style,
+[00:57:12] I think we'll squeak out a win.
+[00:57:13] But there's always a chance that they can find some weakness in the bot.
+[00:57:18] And if they do.
+[00:57:19] And we're playing like for 20 days, 120,000 hands of poker.
+[00:57:21] They have a lot of time to find weaknesses in the system.
+[00:57:24] And if they do, we're going to get crushed.
+[00:57:27] And that's actually what happened in the previous competition.
+[00:57:29] The humans, you know, they started out, it wasn't like they were winning from the start,
+[00:57:33] but then they found these weaknesses that they could take advantage of.
+[00:57:36] And for the next, you know, like 10 days, they were just crushing the bot, stealing
+[00:57:40] money from it.
+[00:57:41] What were the weaknesses they found?
+[00:57:42] Like maybe over betting was effective, that kind of stuff.
+[00:57:45] So certain betting strategies worked.
+[00:57:47] What they found is, yeah, over betting, like betting certain amounts, the bot would have
+[00:57:51] a lot of trouble dealing with those sizes. And then also, when the bot got into really difficult
+[00:57:58] all-in situations, it wasn't able to, because it wasn't doing search, it had to clump different
+[00:58:05] hands together and it would treat them identically. And so it wouldn't be able to distinguish,
+[00:58:10] you know, like having a king high flush versus an ace high flush. And in some situations,
+[00:58:15] that really matters a lot. And so they could put the bot into those situations and then the bot
+[00:58:19] would just bleed money. Clever humans. Okay. So I didn't realize it was over 20 days. So
+[00:58:26] what were the humans like over those 20 days? And what was the bot like?
+[00:58:32] So we had set up the competition, you know, like I said, there was $200,000 in prize money
+[00:58:36] and they would get paid a fraction of that depending on how well they did relative to
+[00:58:41] each other. So I was kind of hoping that they wouldn't work together to try to find weaknesses
+[00:58:45] in the bot, but they enter the competition with their number one objective being to beat
+[00:58:50] the bot.
+[00:58:50] And they didn't care about individual glory.
+[00:58:53] They were like, we're all going to work as a team to try to take down this bot.
+[00:58:56] And so they immediately started comparing notes.
+[00:58:59] What they would do is they would coordinate looking at different parts of the strategy
+[00:59:04] to try to find out weaknesses.
+[00:59:08] And then at the end of the day, we actually sent them a log of all the hands that were
+[00:59:12] played and what cards the bot had on each of those hands.
+[00:59:14] Oh, wow.
+[00:59:15] yeah that's that's gutsy yeah it was honestly and i'm not sure why we did that in retrospect but um
+[00:59:20] i mean i'm glad we did it because we ended up winning anyway but that if if you've ever played
+[00:59:24] poker before like that is golden information i mean to know usually when you play poker you see
+[00:59:29] about a third of the hands to show down um and to just hand them all the cards that the bot had on
+[00:59:35] every single hand that was um just just a gold mine for them yeah and so then they would review
+[00:59:40] the hands and try to see like okay could they find patterns in the bot the weaknesses and could they
+[00:59:45] then they would coordinate and study together and try to figure out, okay, now this person's
+[00:59:50] going to explore this part of the strategy for weaknesses. This person's going to explore this
+[00:59:53] part of the strategy for weaknesses. It's a kind of psychological warfare
+[00:59:57] showing them the hands. I mean, I'm sure you didn't think of it that way, but like
+[01:00:02] doing that means you're confident in the possibility to win.
+[01:00:06] Well, that's one way of putting it. I wasn't super confident. So going in, like I said,
+[01:00:12] I think I had like 50-50 odds on us winning.
+[01:00:15] When we announced the competition, the poker community decided to gamble on who would win.
+[01:00:21] And their initial odds against us were like 4-1.
+[01:00:23] They were really convinced that the humans were going to pull out a win.
+[01:00:27] The bot ended up winning for three days straight.
+[01:00:31] And even then, after three days, the betting odds were still just 50-50.
+[01:00:36] And then at that point, it started to look like the humans were coming back.
+[01:00:41] um they started to like you know but but poker is a very high variance game um and i think what
+[01:00:46] happened is like they thought that they spotted some weaknesses that weren't actually there
+[01:00:50] and then around day eight it was just very clear that they were getting absolutely crushed
+[01:00:54] um and and from that point for i mean for for a while there i was super stressed out
+[01:00:59] thinking like oh my god the humans are coming back and we're just they've found weaknesses and
+[01:01:03] now we're just going to lose the whole thing but no it ended up going in the other direction and
+[01:01:07] the bot ended up like crushing them in the long run.
+[01:01:10] How did it feel at the end?
+[01:01:13] Like as a human being,
+[01:01:14] as a person who loves,
+[01:01:17] appreciates the beauty of the game of poker
+[01:01:19] and as a person who appreciates the beauty of AI,
+[01:01:23] is there, did you feel a certain kind of way about it?
+[01:01:27] I felt a lot of things, man.
+[01:01:30] I mean, at that point in my life,
+[01:01:31] I had spent five years working on this project
+[01:01:33] and it was a huge sense of accomplishment.
+[01:01:37] I mean, to spend five years working on something and finally see it succeed.
+[01:01:41] Yeah, I wouldn't trade that for anything in the world.
+[01:01:44] Yeah, because that's a real benchmark.
+[01:01:46] It's not like getting some percent accuracy on a data set.
+[01:01:51] This is like real, this is real world.
+[01:01:54] It's just a game, but it's also a game that means a lot to a lot of people.
+[01:01:58] And this is humans doing their best to beat the machine.
+[01:02:01] So this is a real benchmark unlike anything else.
+[01:02:04] Yeah. And I mean, this is what I have been dreaming about since I was like 16 playing poker with my friends in high school. The idea that you could find a strategy, approximate the Nash Equilibrium, be able to beat all the poker players in the world with it. So to actually see that come to fruition and be realized, that was kind of magical.
+[01:02:26] Yeah, especially money is on the line too.
+[01:02:28] It's different than chess.
+[01:02:31] That aspect, like people get,
+[01:02:33] that's why you want to look at betting markets
+[01:02:35] if you want to actually understand
+[01:02:37] what people really think.
+[01:02:39] In the same sense, poker,
+[01:02:41] it's really high stakes because it's money.
+[01:02:43] And to solve that game,
+[01:02:45] that's an amazing accomplishment.
+[01:02:47] So the leap from that to multi-way,
+[01:02:50] six-player poker,
+[01:02:52] how difficult is that jump?
+[01:02:55] And what are some interesting differences between heads-up poker and multi-way poker?
+[01:03:00] Yeah, so I mentioned Nash Equilibrium and two-player zero-sum games.
+[01:03:05] If you play that strategy, you are guaranteed to not lose an expectation no matter what your opponent does.
+[01:03:10] Now, once you go to six-player poker, you're no longer playing a two-player zero-sum game.
+[01:03:13] And so there was a lot of debate among the academic community and among the poker community
+[01:03:16] about how well these techniques would extend beyond just two-player heads-up poker.
+[01:03:21] now what i had come to realize is that um the techniques actually i thought really would extend
+[01:03:30] to six-player poker because even though in theory they don't give you these guarantees outside of
+[01:03:35] two-player zero-sum games in practice it still gives you a really strong strategy now there were
+[01:03:41] a lot of complications that would come up with six-player poker besides like the game theoretic
+[01:03:45] aspect. I mean, for one, the game is just exponentially larger. So the main thing that
+[01:03:51] allowed us to go from two player to six player was the idea of depth limited search. So I said
+[01:03:58] before, like, you know, we would do search, we would plan out, the bot would plan out like what
+[01:04:02] it's going to do next and for the next several moves. And in Labrattis, that search was done
+[01:04:07] extending all the way to the end of the game. So it would have to start from the turn onwards,
+[01:04:14] like looking maybe 10 moves ahead,
+[01:04:17] it would have to figure out
+[01:04:18] what it was doing for all those moves.
+[01:04:21] Now, when you get to six-player poker,
+[01:04:23] it can't do that exhaustive search anymore
+[01:04:25] because the game is just way too large.
+[01:04:28] But by only having to look a few moves ahead
+[01:04:31] and then stopping there
+[01:04:32] and substituting a value estimate
+[01:04:34] of like how good is that strategy at that point,
+[01:04:36] then we're able to do a much more scalable form of search.
+[01:04:42] Is there something cool
+[01:04:43] we're looking at the paper right now?
+[01:04:44] Is there something cool in the paper in terms of graphics?
+[01:04:48] A game tree traverse of Yamate Carlo.
+[01:04:50] I think if you go down a bit.
+[01:04:54] Figure one, an example of equilibrium selection problem.
+[01:04:57] Ooh, so yeah.
+[01:04:58] What do we know about equilibrium when there's multiple players?
+[01:05:02] So when you go outside of two players, you're a sum.
+[01:05:06] So an actual equilibrium is a set of strategies,
+[01:05:08] like one strategy for each player,
+[01:05:09] where no player has an incentive to switch to a different strategy.
+[01:05:13] and so you can kind of think of it as like imagine you have a game where there's a ring
+[01:05:19] that's actually the visual here you got a ring and the object of the game is to be as far away
+[01:05:24] from the other players as possible there's a Nash equilibrium is for all the players to be spaced
+[01:05:30] equally apart around this ring but there's infinitely many different Nash equilibria right
+[01:05:34] there's infinitely many ways to space four dots along a ring and if every single player
+[01:05:41] independently computes a Nash equilibrium,
+[01:05:44] then there's no guarantee
+[01:05:45] that the joint strategy that they're all playing
+[01:05:47] is going to be
+[01:05:49] a Nash equilibrium.
+[01:05:50] They're just going to be like random dots scattered along this ring
+[01:05:53] rather than four coordinated dots
+[01:05:55] being equally spaced apart.
+[01:05:57] Is it possible to sort of optimally do this kind of selection?
+[01:06:00] To do
+[01:06:01] the selection
+[01:06:02] of the equilibrium you're chasing?
+[01:06:05] So is there like a meta problem to be solved here?
+[01:06:08] So the meta problem is
+[01:06:09] in some sense, how do you
+[01:06:11] how do you understand the Nash Equilibrium
+[01:06:13] that the other players are going to play?
+[01:06:16] And even if you do that,
+[01:06:19] again, there's no guarantee that you're going to win.
+[01:06:21] So, you know, if you're playing Risk, like I said,
+[01:06:26] and all the other players decide to team up against you,
+[01:06:29] you're going to lose.
+[01:06:29] Nash Equilibrium doesn't help you there.
+[01:06:32] And so there was this big debate
+[01:06:34] about whether Nash Equilibrium
+[01:06:35] and all these techniques that compute it
+[01:06:37] are even useful once you go outside
+[01:06:39] of two-player zero-sum games.
+[01:06:41] Now, I think for many games, there is a valid criticism here.
+[01:06:45] And I think when we talk about, when we go to something like diplomacy, we run into this issue that the approach of trying to approximate a Nash equilibrium doesn't really work anymore.
+[01:06:55] But it turns out that in six-player poker, because six-player poker is such an adversarial game where none of the players really try to work with each other, the techniques that were used in two-player poker to try to approximate an equilibrium, those still end up working in practice in six-player poker as well.
+[01:07:13] There's some deep way in which six-player poker is just a bunch of heads-up poker games in one.
+[01:07:21] It's embedded in it.
+[01:07:23] So the competitiveness is more fundamental to poker than the cooperation.
+[01:07:29] Right, yeah.
+[01:07:30] Poker is just such an adversarial game.
+[01:07:31] There's no real cooperation.
+[01:07:33] In fact, you're not even allowed to cooperate in poker.
+[01:07:35] It's considered collusion.
+[01:07:36] It's against the rules.
+[01:07:39] And so for that reason, the techniques end up working really well.
+[01:07:41] And I think that's true more broadly in extremely adversarial games in general.
+[01:07:46] But that's sort of in practice versus being able to prove something.
+[01:07:50] That's right.
+[01:07:50] Nobody has a proof that that's the case.
+[01:07:52] And it could be that six-player poker belongs to some class of games where approximating
+[01:07:59] an actual equilibrium through self-play provably works well.
+[01:08:03] And there are other classes of games beyond just two-player zero-sum where this is proven
+[01:08:08] to work well.
+[01:08:08] So there are these kinds of games called potential games, which I won't go into. It's kind of like a complicated concept. But there are classes of games where this approach to approximating an actual equilibrium is proven to work well. Now, six player poker is not known to belong to one of those classes, but it is possible that there is some classic games where it either provably performs well or provably performs not that badly.
+[01:08:32] So what are some interesting things about Pluribus that was able to achieve human level performance
+[01:08:38] or superhuman level performance on the six player version of poker?
+[01:08:44] Personally, I think the most interesting thing about Pluribus is that it was so much cheaper
+[01:08:49] than Libratus. I mean, Libratus, if you had to put a price tag on the computational resources
+[01:08:55] that went into it, I would say the final training run took about $100,000. You go to Pluribus,
+[01:09:00] the final training run would cost like less than $150 on AWS.
+[01:09:06] Is this normalized to computational inflation?
+[01:09:09] So meaning, does this just have to do with the fact that Pluribus was trained like a year later?
+[01:09:17] No, no, no.
+[01:09:17] It's not.
+[01:09:18] I mean, first of all, like, yeah, computing resources are getting cheaper every day.
+[01:09:22] But you're not going to see a thousand fold decrease in the computational resources over
+[01:09:27] two years or even anywhere close to that.
+[01:09:30] The real improvement was algorithmic improvements, and in particular, the ability to do depth-limited search.
+[01:09:36] So does depth-limited search also work for Libratus?
+[01:09:40] Yeah, yes.
+[01:09:41] So where this depth-limited search came from is I developed this technique and ran it on two-player poker first.
+[01:09:49] And that reduced the computational resources needed to make an AI that was superhuman from $100,000 for Libratus to something you could train on your laptop.
+[01:09:59] What do you learn from that discovery?
+[01:10:04] What I would take away from that is that algorithmic improvements really do matter.
+[01:10:08] How would you describe the more general case of limited dev search?
+[01:10:13] So it's basically constraining the scale, temporal, or in some other way of the computation you're doing, in some clever way.
+[01:10:21] So how else can you significantly constrain computation, right?
+[01:10:27] Well, I think the idea is that we want to be able to leverage search as much as possible.
+[01:10:32] And the way that we were doing it in Libratus required us to search all the way to the end
+[01:10:35] of the game.
+[01:10:36] Now, if you're playing a game like chess, the idea that you're going to search always
+[01:10:39] to the end of the game is kind of unimaginable, right?
+[01:10:42] Like there's just so many situations where you just won't be able to use search in that
+[01:10:44] case, or the cost would be prohibitive.
+[01:10:49] And this technique allowed us to leverage search and without having to pay such a huge
+[01:10:56] computational cost for it and be able to apply it more broadly.
+[01:11:00] So to what degree did you use neural nets for Libratus and Pluribus?
+[01:11:04] And more generally, what role do neural nets have to play in superhuman level performance
+[01:11:11] in poker?
+[01:11:12] So we actually did not use neural nets at all for Libratus or Pluribus.
+[01:11:17] And a lot of people found this surprising back in 2017.
+[01:11:20] I think they find it surprising today that we were able to do this without using any neural nets.
+[01:11:27] And I think the reason for that, I mean, I think neural nets are incredibly powerful.
+[01:11:32] And the techniques that are used today, even for poker AIs, do rely quite heavily on neural nets.
+[01:11:39] But it wasn't the main challenge for poker.
+[01:11:42] Like, I think what neural nets are really good for, if you're in a situation where finding features for a value function is really difficult,
+[01:11:50] then neural nets are really powerful. And this was the problem in Go, right? Like the problem in Go
+[01:11:55] was that, or the final problem in Go at least, was that nobody had a good way of looking at a board
+[01:12:01] and figuring out who was winning or losing and describing through a simple algorithm who was
+[01:12:06] winning or losing. And so there neural nets were super helpful because you could just feed in a ton
+[01:12:12] of different board positions into this neural net and it would be able to predict then who was
+[01:12:16] winning or losing. But in poker, the features weren't the challenge. The challenge was,
+[01:12:22] how do you design a scalable algorithm that would allow you to find this balanced strategy
+[01:12:28] that would understand that you have to bluff with the right probability?
+[01:12:33] So can that be somehow incorporated into the value function, the complexity of poker that
+[01:12:41] you've described? Yeah. So the way the value functions work in poker, like the latest and
+[01:12:46] greatest poker AIs, they do use neural nets for the value function. The way it's done is very
+[01:12:52] different from how it's done in a game like chess or go, because in poker, you have to reason about
+[01:12:58] beliefs. And so the value of a state depends on the beliefs that players have about what the
+[01:13:06] different cards are. Like if you have pocket aces, then whether that's a really, really good
+[01:13:12] hand or just an okay hand depends on whether you know i have pocket aces right like if you know
+[01:13:17] that i have pocket aces then if i bet you're going to fold immediately but if you think that i have a
+[01:13:22] really bad hand then i could bet with pocket aces and make a ton of money so the value function in
+[01:13:29] poker these days takes the beliefs as an input which is very different from like how how chess
+[01:13:35] and GoAI's work.
+[01:13:37] So as a person who appreciates the game,
+[01:13:40] who do you think is the greatest poker player of all time?
+[01:13:45] That's a tough question.
+[01:13:47] Can AI help answer that question?
+[01:13:49] Can you actually analyze the quality of play, right?
+[01:13:52] So the chess engines can give estimates
+[01:13:57] of the quality of play, right?
+[01:14:00] I wonder if there's a,
+[01:14:02] is there an ELO rating type of system for poker?
+[01:14:05] I suppose you could, but there's just not enough.
+[01:14:09] You would have to play a lot of games, right?
+[01:14:11] A very large number of games, like more than you would in chess.
+[01:14:14] The deterministic game makes it easier to estimate ELO, I think.
+[01:14:18] I think it is much harder to estimate something like ELO rating in poker.
+[01:14:22] I think it's doable.
+[01:14:23] The problem is that the game is very high variance.
+[01:14:25] So you could play, you could be profitable in poker for a year,
+[01:14:30] and you could actually be a bad player just because the variance is so high.
+[01:14:32] I mean, you've got top professional poker players that would lose for a year just because they're on a really bad streak.
+[01:14:40] Yeah, so for ELO, you have to have a nice, clean way of saying if player A played player B and A beats B, that says something.
+[01:14:49] That's a signal.
+[01:14:50] In poker, that's a very noisy signal.
+[01:14:52] It's a very noisy signal.
+[01:14:53] Now, there is a signal there.
+[01:14:54] And so you could do this calculation.
+[01:14:57] It would just be much harder.
+[01:14:58] but the same way that AIs have now taken over chess and you know all the top professional
+[01:15:05] chess players train with with AIs the same is true for poker the game has become a very
+[01:15:12] computational people train with AIs to try to find out where they're making mistakes
+[01:15:17] try to learn from the AIs to improve their strategy so now yeah so the game has been
+[01:15:24] revolutionized in the past five years by the development of AI in this sport.
+[01:15:29] The skill with which you avoided the question of the greatest of all time was impressive.
+[01:15:33] So my feeling is that it's a difficult question because just like in chess, where you can't
+[01:15:39] really compare Magnus Carlsen today to Garry Kasparov because the game has evolved so much.
+[01:15:46] The poker players today are so far beyond the skills of people that were playing even
+[01:15:53] 10 or 20 years ago.
+[01:15:55] So you look at the kinds of like all-stars
+[01:15:57] that were on ESPN at like the height of the poker boom,
+[01:16:01] pretty much all those players
+[01:16:02] are actually not that good at the game today.
+[01:16:04] At least the strategy aspect,
+[01:16:07] I mean, they might still be good at like
+[01:16:08] reading the player at the other side of the table
+[01:16:11] and trying to figure out like,
+[01:16:12] are they bluffing or not?
+[01:16:13] But in terms of the actual like
+[01:16:15] computational strategy of the game,
+[01:16:17] a lot of them have really struggled
+[01:16:18] to keep up with that development.
+[01:16:21] Now, so for that reason,
+[01:16:22] I'll give an answer and I'm going to say Daniel Legrandio, who you actually had on the podcast recently.
+[01:16:28] I saw it was a great episode.
+[01:16:28] He's going to love this so much.
+[01:16:31] And Phil's going to hate this so much.
+[01:16:33] And I'm going to give him credit because he is one of the few old school really strong players that have kept up with the development of AI.
+[01:16:43] So he is constantly studying the game theory optimal way of playing.
+[01:16:47] Exactly.
+[01:16:48] Yeah.
+[01:16:48] And I think a lot of the old school poker players have just kind of given up on that aspect.
+[01:16:53] And I got to give Denny Nagrani credit for keeping up with all the developments that are happening in the sport.
+[01:16:59] Yeah, it's fascinating to watch.
+[01:17:00] It's fascinating to watch where it's headed.
+[01:17:03] Yeah, so there you go.
+[01:17:05] Some love for Daniel.
+[01:17:07] Quick pause.
+[01:17:08] Bath and break?
+[01:17:08] Yeah, let's do it.
+[01:17:10] Let's go from poker to diplomacy.
+[01:17:13] What is, at a high level, the game of diplomacy?
+[01:17:16] yeah so i talked a lot about two-player zero-sum games and what's interesting about diplomacy is
+[01:17:22] that it's very different from these like adversarial uh games like chess go poker even
+[01:17:29] starcraft and dota diplomacy has a much bigger cooperative element to it it's a seven-player
+[01:17:35] game it was actually created in the 50s um and it takes place uh before world war one it's like
+[01:17:42] a map of Europe with seven great powers. And they're all trying to form alliances with each
+[01:17:48] other. There's a lot of negotiation going on. And so the whole focus of the game is on
+[01:17:54] forming alliances with the other players to take on the other players.
+[01:17:58] England, Germany, Russia, Turkey, Austria, Hungary, Italy, and France.
+[01:18:03] That's right. Yeah. So the way the game works is on each turn, you spend about five to 15 minutes
+[01:18:11] talking to the other players in private
+[01:18:13] and you make all sorts of deals with them.
+[01:18:16] You say like, hey, let's work together.
+[01:18:19] Let's team up against this other player
+[01:18:21] because the only way that you can make progress
+[01:18:22] is by working with somebody else against the others.
+[01:18:26] And then after that negotiation period is done,
+[01:18:29] all the players simultaneously submit their moves
+[01:18:32] and they're all executed at the same time.
+[01:18:35] And so you can tell people like,
+[01:18:37] hey, I'm going to support you this turn,
+[01:18:39] but then you don't follow through with it.
+[01:18:41] and they're only going to figure that out once they see the moves being read off.
+[01:18:44] How much of it is natural language, like written, actual text?
+[01:18:49] How much is like you're actually saying phrases that are structured?
+[01:18:54] So there's different ways to play the game.
+[01:18:56] You can play it in person, and in that case, it's all natural language.
+[01:18:59] Freeform communication.
+[01:19:01] There's no constraints on the kinds of deals that you can make,
+[01:19:03] the kinds of things that you can discuss.
+[01:19:05] You can also play it online, so you can send long emails back and forth.
+[01:19:10] You can play it live online or over voice chat.
+[01:19:14] But the focus, the important thing to understand is that this is unstructured communication.
+[01:19:19] You can say whatever you want.
+[01:19:20] You can make any sorts of deals that you want.
+[01:19:22] And everything is done privately.
+[01:19:25] So it's not like you're all around the board together having a conversation.
+[01:19:29] You're grabbing somebody going off into a corner and conspiring behind everybody else's back about what you're planning.
+[01:19:35] And there's no limit in theory to the conversation you can have directly with one person.
+[01:19:40] That's right.
+[01:19:41] You can make all sorts of, you can talk about anything.
+[01:19:43] You can say like, hey, let's have a long-term alliance against this guy.
+[01:19:45] You can say like, hey, can you support me this turn?
+[01:19:48] And in return, I'll do this other thing for you next turn.
+[01:19:51] Or, you know, yeah, just you can talk about like what you talked about with somebody else
+[01:19:55] and gossip about like what they're planning.
+[01:19:58] The way that I would describe the game is that it's kind of like a mix between risk,
+[01:20:02] poker and the tv show survivor there's like this big element of like trying to um yeah there's a
+[01:20:10] there's a big social element and the best way that i would describe the game is that it's really a
+[01:20:14] game about people rather than the pieces so risk because it is a map it's kind of war game like
+[01:20:22] uh poker because there's a game theory component that's very kind of strategic
+[01:20:28] so you could convert it into an artificial intelligence problem
+[01:20:31] and then survive it because of the social component,
+[01:20:34] a strong social component.
+[01:20:36] I saw that somebody said online that the internet version of the game
+[01:20:39] has this quality of that it's easier to almost do like role-playing.
+[01:20:45] As opposed to being yourself, you can actually like be the,
+[01:20:49] like really imagine yourself as the leader of France or Russia and so on.
+[01:20:53] Like really pretend to be that person.
+[01:20:56] And it's actually fun to really lean into being that leader.
+[01:21:00] Yeah.
+[01:21:01] So some players do go this route where they just like kind of view it as a strategy game,
+[01:21:05] but also a role-playing game where they can like act out like, what would I be like if
+[01:21:08] I was, you know, a leader of France in 1900?
+[01:21:11] A forfeit right away.
+[01:21:12] No, I'm just kidding.
+[01:21:15] And they sometimes use like the old-timey language to like, or how they imagine the
+[01:21:21] leads would talk at that time.
+[01:21:23] Anyway, so what are the different turns of the game?
+[01:21:25] Like what are the rounds?
+[01:21:27] Yeah.
+[01:21:28] So on every turn, you got like a bunch of different units that you start out with.
+[01:21:32] So you start out controlling like just a few units and the object of the game is to gain control of a majority of the map.
+[01:21:38] If you're able to do that, then you've won the game.
+[01:21:41] But like I said, the only way that you're able to do that is by working with other players.
+[01:21:45] So on every turn, you can issue a move order.
+[01:21:47] So for each of your units, you can move them to an adjacent territory or you can keep them where they are.
+[01:21:54] or you can support a move or a hold of a different unit.
+[01:21:59] So what are the territories?
+[01:22:00] How is the map divided up?
+[01:22:02] It's kind of like Risk where the map is divided up
+[01:22:05] into like 50 different territories.
+[01:22:08] Now you can enter a territory
+[01:22:10] if you're moving into that territory with more supports
+[01:22:13] than the person that's in there
+[01:22:15] or the person that's trying to move in there.
+[01:22:16] So if you're moving in and there's somebody already there,
+[01:22:19] then if neither of you have support,
+[01:22:21] it's a one versus one and you'll bounce back
+[01:22:23] another if you'll make progress. If you have a unit that's supporting that move into the territory,
+[01:22:27] then it's a two versus one and you'll kick them out and they'll have to retreat somewhere.
+[01:22:32] What does support mean?
+[01:22:33] Support is like, it's an action that you can issue in the game. So you can say
+[01:22:36] this unit, you write down, this unit is supporting this other unit into this territory.
+[01:22:41] Are these units from opposing forces?
+[01:22:44] They could be, they could be. And this is where the interesting aspect of the game comes in,
+[01:22:47] because you can support your own units into territory, but you can also support other
+[01:22:51] people's units into territories. And so that's what the negotiations really revolve around.
+[01:22:56] But you don't have to do the thing you say you're going to do, right?
+[01:23:00] Yeah.
+[01:23:01] So you can say, I'm going to support you, but then backstab the person.
+[01:23:05] Yeah, that's absolutely right.
+[01:23:06] And that tension is core to the game?
+[01:23:09] That tension is absolutely core to the game. The fact that you can make all sorts of promises,
+[01:23:14] but you have to reason about the fact that they might not trust you if you say you're
+[01:23:18] going to do something or they might be lying to you uh when they say they're going to support you
+[01:23:23] so um maybe just just to jump back what's what's the history of the game in general
+[01:23:28] is it true that henry kissinger loved the game and jfk and all those i've heard like a bunch of
+[01:23:34] different people that or is that just one of those things that the cool kids say they they do but
+[01:23:38] they don't actually play so the game was created in the 50s yeah um and from what i understand it
+[01:23:44] It was JFK's, it was played in like the JFK White House, Henry Kissinger's favorite game.
+[01:23:49] I don't know if it's true, but that's definitely what I've heard.
+[01:23:51] It's interesting that they went with World War I when it was created after World War II.
+[01:23:57] So the story that I've heard for the creation of the game is it was created by somebody that had looked at the history of the 20th century.
+[01:24:07] And they saw World War I as a failure of diplomacy.
+[01:24:11] So, you know, they saw.
+[01:24:13] the fact that this war broke out as like the diplomats of all these countries like really
+[01:24:18] failed to prevent a war. And he wanted to create a game that would basically teach people about
+[01:24:22] diplomacy. And it's really fascinating that like in his ideal version of the game of diplomacy,
+[01:24:30] nobody actually wins the game. Because the whole point is that if somebody is about to win,
+[01:24:34] then the other players should be able to work together to stop that person from winning.
+[01:24:38] And so the ideal version of the game is just one where nobody actually wins. And, you know,
+[01:24:42] it's kind of has a nice, like wholesome take home message then that, you know, war, war is ultimately
+[01:24:47] futile and, uh, and, uh, that optimal, that futile optimal could be achieved through great diplomacy.
+[01:24:55] Yeah. So, uh, is there some asymmetry in, in terms of which is more powerful Russia versus Germany
+[01:25:03] versus France and so on? So I think the general consensus is that France is the strongest power
+[01:25:09] in the game. But the beautiful thing about diplomacy is that it's self-balancing, right?
+[01:25:14] So the fact that France has an inherited advantage from the beginning means that the other players
+[01:25:18] are less likely to work with it. I saw that Russia has four units or four of something that
+[01:25:24] the others have three of something. That's true. Yeah. So Russia starts off with four units while
+[01:25:28] all the other players start with three. But Russia is also in a much more vulnerable position
+[01:25:32] because they have to like, they have a lot more neighbors as well. Got it. Larger territory,
+[01:25:37] more border
+[01:25:39] to defend.
+[01:25:41] What else is
+[01:25:42] important to know about the rules?
+[01:25:46] How many rounds
+[01:25:47] are there? Is this iterative game?
+[01:25:50] Is it finite?
+[01:25:51] Do you just keep going indefinitely?
+[01:25:53] Usually the game lasts, I would say
+[01:25:55] about 15 or 20 turns.
+[01:25:58] There's in theory
+[01:25:59] no limit. It could last longer.
+[01:26:01] But at some point, if you're playing a house game with
+[01:26:03] friends, at some point you just get tired and you all
+[01:26:05] agree like okay we're going to end the game here and call it a draw um if you're playing online
+[01:26:10] there's usually like set limits on when the game will actually end and what's the end what's the
+[01:26:14] termination condition like there's one country have to conquer everything else so if somebody
+[01:26:21] is able to actually gain control of a majority of the map then then they've won the game and that is
+[01:26:26] a solo victory as it's called now that pretty rarely happens especially with strong players
+[01:26:30] because like i said the game is designed to incentivize the other players to put a stop to
+[01:26:35] that and all work together to stop the superpower.
+[01:26:38] Usually what ends up happening is that, you know,
+[01:26:40] all the players agree to a draw and then the score,
+[01:26:44] the win is divided among the remaining players.
+[01:26:48] There's a lot of different scoring systems.
+[01:26:49] The one that we used in our research basically gives a score
+[01:26:55] relative to how much control you have of the map.
+[01:26:57] So the more that you control, the higher you score.
+[01:27:00] What's the history of using this game as a benchmark for AI research? Do people use it?
+[01:27:07] Yeah. So people have been working on AI for diplomacy since about the 80s. There was some
+[01:27:14] really exciting research back then, but the approach that was taken was very different from
+[01:27:18] what we see today. I mean, the research in the 80s was a very rule-based approach, kind of a
+[01:27:23] heuristic approach. It was very in line with the kind of research that was being done in the 80s.
+[01:27:27] You know, basically trying to encode human knowledge into the strategy of the AI.
+[01:27:31] Sure.
+[01:27:32] And, you know, it's understandable.
+[01:27:34] I mean, the game is so incredibly different and so much more complicated than the kinds of games that people were working on, like chess and go and poker, that it was honestly even hard to like start making any progress in diplomacy.
+[01:27:50] Can you just formulate what is the problem from an AI perspective?
+[01:27:54] And why is it hard?
+[01:27:55] Why is it a challenging game to solve?
+[01:27:57] so there's a lot of aspects in diplomacy that make it a huge challenge um first of all you have the
+[01:28:03] natural language components and i think this really is what makes it already the most difficult um
+[01:28:09] game among like the major benchmarks the fact that you have to it's not about moving pieces on the
+[01:28:16] board your action space is basically all the different sentences that you could communicate
+[01:28:22] to somebody else in this game.
+[01:28:25] Can we just linger on that?
+[01:28:28] Is part of it the ambiguity in the language?
+[01:28:32] If it was very strict,
+[01:28:35] if you narrowed the set of possible sentences,
+[01:28:38] you could do it.
+[01:28:38] Would that simplify the game significantly?
+[01:28:40] The real difficulty is the breadth of things
+[01:28:44] that you can talk about.
+[01:28:46] You can have natural language in other games,
+[01:28:49] like Settlers of Catan, for example.
+[01:28:50] You could have a natural language,
+[01:28:51] Settlers of Catan AI. But the things that you're going to talk about are basically like, am I
+[01:28:55] trading you two sheep for a wood or three sheep for a wood? Whereas in a game like Diplomacy,
+[01:29:01] the breadth of conversations that you're going to have are like, am I going to support you? Are
+[01:29:06] you going to support me in return? Which units are going to do what? What did this other person
+[01:29:11] promise you? They're lying because they told this other person that they're going to do this instead.
+[01:29:16] If you help me out this turn, then in the future, I'll do these things that will help you out.
+[01:29:21] Um, the, the depth and breadth of these conversations is, is really complicated and it's all being done in natural language.
+[01:29:31] Um, now you could approach it and we actually consider doing this, like you, you know, having a simplified language to make this complexity, uh, smaller, but ultimately we thought the most impactful way of doing this research would be to address the natural language component head on and just try to go for the full game up front.
+[01:29:51] just looking at sample games and what the conversations look like greetings england
+[01:29:57] this should prove to be a fun game since all the private press is going to be made public at the
+[01:30:02] end at the least it will be interesting to see if the press changes because of that anyway good
+[01:30:07] okay so there's like uh yeah that's just kind of like the generic greetings at the beginning of
+[01:30:12] the game i think that the meat comes a little bit later when you're starting to talk about like
+[01:30:15] specific strategy and stuff i agree there are a lot of advantages to the two of us keeping
+[01:30:21] in touch and our nations make strong natural allies in the middle game so that kind of stuff
+[01:30:27] making friends making enemies yeah or like if you look at the next line so the person saying like
+[01:30:33] i've heard uh bits about a lepanto and an octopus opening and basically telling austria like hey just
+[01:30:38] a heads up you know i've heard these whispers about like what might be going on behind your back
+[01:30:42] yeah so there's all kinds of complexities in that in the in the language of that right like
+[01:30:51] to interpret what the heck that means.
+[01:30:53] It's hard for us humans, but for AI, it's even harder
+[01:30:55] because you have to understand at every level
+[01:30:58] the semantics of that.
+[01:30:59] Right. I mean, there's the complexity in understanding
+[01:31:02] when somebody is saying this to me, what does that mean?
+[01:31:04] And then there's also the complexity of like,
+[01:31:06] should I be telling this person this?
+[01:31:08] Like I've overheard these whispers.
+[01:31:10] Should I be telling this person that like,
+[01:31:11] hey, you might be getting attacked by this other power?
+[01:31:14] Okay. So how are we supposed to think about,
+[01:31:19] So, okay, so that's the natural language.
+[01:31:22] How do you even begin trying to solve this game?
+[01:31:24] It seems like the Turing test on steroids.
+[01:31:28] Yeah, and I mean, there's the natural language aspect.
+[01:31:30] And then even besides the natural language aspect,
+[01:31:32] you also have the cooperative elements of the game.
+[01:31:35] And I think this is actually something
+[01:31:37] that I find really interesting.
+[01:31:39] If you look at all of the previous game AI breakthroughs,
+[01:31:43] they've all happened in these purely adversarial games
+[01:31:45] where you don't actually need to understand
+[01:31:47] how humans play the game.
+[01:31:48] It's all just AI versus AI, right?
+[01:31:51] Like you look at checkers, chess, Go, poker, Starcraft, Dota 2.
+[01:31:58] Like in some of those cases, they leveraged human data, but they never needed to.
+[01:32:01] They were always just trying to have a scalable algorithm that then they could throw a lot
+[01:32:08] of computational resources at, a lot of memory at, and then eventually it would converge to
+[01:32:13] an approximation of a Nash equilibrium.
+[01:32:15] This perfect strategy
+[01:32:17] that in a two-player zero-sum game
+[01:32:19] guarantees that they're going to be able
+[01:32:21] to not lose to any opponent.
+[01:32:23] So you can't leverage self-play
+[01:32:25] to solve this game?
+[01:32:26] You can leverage self-play,
+[01:32:28] but it's no longer sufficient
+[01:32:29] to beat humans.
+[01:32:30] So how do you integrate the human
+[01:32:32] into the loop of this?
+[01:32:33] So what you have to do
+[01:32:34] is incorporate human data.
+[01:32:37] And to kind of give you some intuition
+[01:32:39] for why this is the case,
+[01:32:40] imagine you're playing a negotiation game
+[01:32:41] like Diplomacy.
+[01:32:43] But you're training completely from scratch without any human data.
+[01:32:47] The AI is not going to suddenly figure out how to communicate in English.
+[01:32:52] It's going to figure out some weird robot language that only it will understand.
+[01:32:57] And then when you stick that in a game with six other humans, they're going to think this
+[01:33:01] person's talking gibberish and they're just going to ally with each other and team up
+[01:33:03] against the bot.
+[01:33:05] Or not even team up against the bot, but just not work with the bot.
+[01:33:08] And so in order to be able to play this game with humans, it has to understand the human
+[01:33:13] way of playing the game, not this machine way of playing the game. Yeah. Yeah, that's fascinating.
+[01:33:19] So, right. That's a nuanced thing to understand because a chess playing program doesn't need to
+[01:33:27] play like a human to beat a human. Exactly. But here you have to play like a human in order to
+[01:33:32] beat them. Or at least you have to understand how humans play the game so that you can understand
+[01:33:35] how to work with them. If they have certain expectations about what does it mean to be a
+[01:33:40] good ally? What does it mean to have a reciprocal relationship where we're working together?
+[01:33:45] You have to abide by those conventions. And if you don't, they're just going to work with
+[01:33:49] somebody else instead. Do you think of this as a clean, in some deep sense,
+[01:33:55] the spirit of the Turing test that's formulated by Alan Turing? Is it in some sense this is what
+[01:34:01] the Turing test actually looks like? So because of open-ended natural language conversation,
+[01:34:08] seems like very difficult to evaluate.
+[01:34:12] Like here at a high stakes
+[01:34:14] where humans are trying to win a game,
+[01:34:15] that seems like how you actually perform the Turing test.
+[01:34:19] I think it's different from the Turing test.
+[01:34:21] Like the way that the Turing test is formulated,
+[01:34:23] it's about trying to distinguish a human from a machine
+[01:34:26] and seeing, oh, could the machine successfully pass
+[01:34:30] as a human in this adversarial setting
+[01:34:32] where the player is trying to figure out
+[01:34:35] whether it's a machine or a human.
+[01:34:36] whereas in diplomacy it's not about trying to figure out whether this player is a human or a
+[01:34:41] machine it's ultimately about whether i can work with this player regardless of whether they are a
+[01:34:46] human or machine and can the machine do that better than a human can yeah i'm going to think
+[01:34:53] about that but that just feels like the implied requirement for that is for the machine to be
+[01:35:00] human-like.
+[01:35:02] I think that's true, that if you're
+[01:35:04] going to play in this human game,
+[01:35:06] you have to somehow adapt
+[01:35:08] to the human surroundings
+[01:35:10] and the human play style.
+[01:35:12] And to win, you have to adapt.
+[01:35:15] So you can't, if you're the outsider,
+[01:35:17] if you're not
+[01:35:18] human-like, I feel like that's a losing
+[01:35:20] strategy. I think that's
+[01:35:22] correct, yeah.
+[01:35:24] So, okay.
+[01:35:27] What are the complexities here?
+[01:35:28] What was your approach to it?
+[01:35:30] Before I get to that, one thing I should explain, like, why we decided to work on diplomacy.
+[01:35:34] Yeah.
+[01:35:35] So basically what happened is in 2019, I was wrapping up the work on six-player poker on Pluribus and was trying to think about what to work on next.
+[01:35:46] And I had been seeing, like, all these other breakthroughs happening in AI.
+[01:35:49] I mean, like, 2019, you have StarCraft.
+[01:35:52] You have AlphaStar beating humans in StarCraft.
+[01:35:55] You've got the Dota 2 stuff happening at OpenAI.
+[01:35:57] you have GPT-2 or GPT-3
+[01:36:00] I think it was GPT-2 at the time
+[01:36:01] and it became clear that AI
+[01:36:04] was progressing really really rapidly
+[01:36:06] and
+[01:36:08] people were throwing out these other games
+[01:36:10] about what should be the next
+[01:36:12] challenge for multi-agent AI
+[01:36:14] and I just felt like
+[01:36:16] we had to aim bigger
+[01:36:17] if you look at a game like
+[01:36:20] chess or a game like Go
+[01:36:22] they took decades for researchers
+[01:36:24] to ultimately reach
+[01:36:26] superhuman performance at. I mean, chess took 40 years of AI research. Go took another 20 years.
+[01:36:33] And we thought that diplomacy would be this incredibly difficult challenge that could
+[01:36:39] easily take a decade to make an AI that could play competently. But we felt like that was a
+[01:36:45] goal worth aiming for. And so honestly, I was kind of reluctant to work on it at first because I
+[01:36:51] thought it was too far out of the realm of possibility. But I was talking to a co-worker
+[01:36:55] of mine, Adam Lehrer, and he was basically saying like, eh, why not aim for it? We'll learn some
+[01:37:00] interesting things along the way and maybe it'll be possible. And so we decided to go for it. And
+[01:37:04] I think it was the right choice considering just how much progress there was in AI and that
+[01:37:11] progress has continued in the years since. So winning in diplomacy, what does that really
+[01:37:17] look like it means talking to six other players six other entities agents and convincing
+[01:37:26] and convincing them of stuff that you want them to be convinced of like what exactly i'm trying
+[01:37:33] to get like to deeply understand what the problem is ultimately the problem is it's simple to to
+[01:37:41] quantify right like you're going to play this game with humans and you want your score on average to
+[01:37:47] be as high as possible.
+[01:37:49] If you can say, I am
+[01:37:51] winning more than any human
+[01:37:53] alive, then
+[01:37:54] you're a champion diplomacy player.
+[01:37:58] Ultimately, we didn't
+[01:37:59] reach that. We got to human level performance.
+[01:38:01] We played about 40 games
+[01:38:03] with real humans
+[01:38:04] online. The bot came
+[01:38:07] in second out of all players that played five
+[01:38:09] or more games.
+[01:38:11] Not like number one, but
+[01:38:13] way, way higher than...
+[01:38:14] What was the expertise level at the
+[01:38:16] beginners? Are they intermediate players, advanced players? Do you have a sense?
+[01:38:20] That's a great question. And so I think this kind of goes into how do you measure
+[01:38:24] the performance in diplomacy? And I would argue that when you're measuring performance in a game
+[01:38:28] like this, you don't actually want to measure it in games with all expert players. It's kind of
+[01:38:34] like if you're developing a self-driving car, you don't want to measure that car on the road with a
+[01:38:39] bunch of expert stunt drivers. You want to put it on a road of like an actual American city and see,
+[01:38:44] is this car crashing less often than an expert driver would yeah so so that's the metric that
+[01:38:51] we've used we we're saying like we're going to stick this game we're going to stick this bot in
+[01:38:55] games with a wide variety of skill levels and then are we doing better than a strong or expert human
+[01:39:02] player would in the same situation that's quite brilliant because i played a lot of sports in my
+[01:39:07] life like i did tennis judo whatever and it's somehow almost easier to go against experts almost
+[01:39:14] always. I think
+[01:39:16] they're more predictable in the quality
+[01:39:18] of play.
+[01:39:20] The space of strategies you're operating under
+[01:39:22] is narrower against experts.
+[01:39:24] It's more fun. It's really frustrating
+[01:39:26] to go against beginners. Also because beginners
+[01:39:28] talk trash to you when
+[01:39:30] they somehow do beat you.
+[01:39:32] That's a human thing.
+[01:39:33] The variance in
+[01:39:36] strategies is greater.
+[01:39:38] Especially with natural language.
+[01:39:40] It's just all over the place then.
+[01:39:42] Honestly, when you look
+[01:39:44] at what makes a good human diplomacy player.
+[01:39:48] Obviously, they're able to handle themselves
+[01:39:50] in games with other expert humans,
+[01:39:51] but where they really shine
+[01:39:52] is when they're playing with these weak players
+[01:39:54] and they know how to take advantage
+[01:39:56] of the fact that they're a weak player,
+[01:39:58] that they won't be able to pull off a stab as well,
+[01:40:01] or that they have certain tendencies
+[01:40:03] and they can take them under their wing
+[01:40:04] and persuade them to do things
+[01:40:06] that might not even be in their interest.
+[01:40:08] The really good diplomacy players
+[01:40:10] are able to take advantage of the fact
+[01:40:13] that there are some weak players in the game.
+[01:40:15] Okay, so if you have to incorporate human play data,
+[01:40:18] how do you do that?
+[01:40:19] How do you do that in order to train an AI system
+[01:40:22] to play diplomacy?
+[01:40:24] Yeah, so that's really the crux of the problem.
+[01:40:26] How do we leverage the benefits of self-play
+[01:40:30] that have been so successful
+[01:40:31] in all these other previous games
+[01:40:33] while keeping the strategy
+[01:40:36] as human compatible as possible?
+[01:40:39] And so what we did is we first trained a language model.
+[01:40:43] And then we made that language model controllable on a set of intents, what we call intents,
+[01:40:49] which are basically like an action that we want to play and an action that we would like
+[01:40:53] the other player to play.
+[01:40:55] And so this gives us a way to generate dialogue that's not just trying to imitate the human
+[01:40:59] style, whatever a human would say in the situation, but to actually give it an intent, a purpose
+[01:41:05] in its communication.
+[01:41:06] We can talk about a specific move or we can make a specific request.
+[01:41:10] And the determination of what that move is that we're discussing comes from a strategic reasoning model that uses reinforcement learning and planning.
+[01:41:21] So computing the intents for all the players, how is that done?
+[01:41:27] Just as a starting point.
+[01:41:30] Is that with reinforcement learning or is that just optimal, determining what the optimal is for intents?
+[01:41:34] It's a combination of reinforcement learning and planning.
+[01:41:39] Actually very similar to how we approached poker and how people approached chess and
+[01:41:45] go as well.
+[01:41:46] We're using self-play and search to try to figure out what is an optimal move for us
+[01:41:53] and what is a desirable move that we would like this other player to play.
+[01:41:57] Now, the difference between the way that we approached reinforcement learning and search
+[01:42:02] in this game versus those previous games is that we have to keep it human compatible.
+[01:42:06] We have to understand how the other person is likely to play rather than just assuming that they're going to play like a machine.
+[01:42:13] And how language gets them to play in a way that maximizes the chance of following the intent you want them to follow.
+[01:42:22] Okay, how do you do that?
+[01:42:23] How do you connect language to intent?
+[01:42:26] So the way that RL and planning is done is actually not using language.
+[01:42:31] So we're coming up with this plan for the action that we're going to play and the other person's going to play.
+[01:42:37] And then we feed that action into the dialogue model that will then send a message according to those plans.
+[01:42:42] So the language model there is mapping action to message one word at a time.
+[01:42:52] Basically one message at a time.
+[01:42:53] So we'll feed into the dialogue model.
+[01:42:55] Like here are the actions that you should be discussing.
+[01:42:57] Here's the content of the message that we would like you to send.
+[01:43:03] And then it will actually generate a message that corresponds to that.
+[01:43:06] Okay.
+[01:43:06] Does this actually work?
+[01:43:07] It works surprisingly well.
+[01:43:09] Okay.
+[01:43:11] Oh, man.
+[01:43:12] The number of ways it probably goes horribly.
+[01:43:15] I would have imagined it goes horribly wrong.
+[01:43:19] So how the heck is it effective at all?
+[01:43:22] I mean, there are a lot of ways that this could fail.
+[01:43:23] So for example, I mean, you could have a situation where you're basically like, we don't tell the language model, like, here are the pieces of our action or the other person's action that you should be communicating.
+[01:43:37] And so like, let's say you're about to attack somebody.
+[01:43:39] You probably don't want to tell them that you're going to attack them.
+[01:43:42] But there's nothing in the language.
+[01:43:44] Like the language model is not very smart at the end of the day.
+[01:43:45] So it doesn't really have a way of knowing like, well, what should I be talking about?
+[01:43:49] Should I tell this person that I'm about to attack them or not?
+[01:43:52] so we have to like develop a lot of other techniques that that deal with that
+[01:43:56] like one of the things we do for example is we try to calculate if i'm going to send this message
+[01:44:02] what would i expect the other person to do in response so if it's a message like hey i'm going
+[01:44:07] to attack you this turn they're probably going to you know attack us or defend against that attack
+[01:44:12] and so we have a way of recognizing like hey sending this message is a negative expected
+[01:44:18] value action and we should not send this message.
+[01:44:23] So yes, for particular kinds of messages, you have like an extra function that does the
+[01:44:28] estimates the value of that message.
+[01:44:31] Yeah.
+[01:44:31] So we have these kinds of filters that like.
+[01:44:33] So it's a filter.
+[01:44:34] So there's a, there's a good, is that filter in your network or is it rule-based?
+[01:44:39] That's, that's a, that's a neural network.
+[01:44:41] So we're, well, it's a, it's a combination.
+[01:44:43] It's a neural network, but it's also using planning.
+[01:44:45] it's trying to compute
+[01:44:47] like what is the policy
+[01:44:49] that the other players are going to play
+[01:44:51] given that this message has been sent
+[01:44:54] and then is that better than not
+[01:44:55] sending the message or not
+[01:44:57] I feel like that's how my brain works too
+[01:44:58] like there's a language model that generates random crap
+[01:45:01] and then there's these
+[01:45:02] other neural nets that are essentially
+[01:45:05] filters
+[01:45:06] at least that's when I tweet
+[01:45:08] usually my process of tweeting
+[01:45:11] I'll think of something
+[01:45:12] and it's hilarious to me
+[01:45:14] And then about five seconds later, the filter network comes in and says, no, no, that's not funny at all.
+[01:45:20] I mean, there's something interesting to that kind of process.
+[01:45:23] So you have a set of actions that you want.
+[01:45:26] You have an intent that you want to achieve, an intent that you want your opponent to achieve.
+[01:45:32] Then you generate messages, and then you evaluate if those messages will achieve the goal you want.
+[01:45:41] Yeah, and we're filtering for several things.
+[01:45:43] We're filtering, like, is this a sensible message?
+[01:45:45] You know, so sometimes language models will send, will generate messages that are just, like, totally nonsense.
+[01:45:51] And we try to filter those out.
+[01:45:53] We also try to filter out messages that are basically lies.
+[01:45:57] So, you know, Diplomacy has its reputation as a game that's really about deception and lying.
+[01:46:03] But we try to actually minimize the amount that the bot would lie.
+[01:46:08] This was actually mostly a...
+[01:46:10] Or are you?
+[01:46:11] No, I'm just kidding.
+[01:46:12] I mean, like, part of the reason for this is that we actually found that lying would make the bot perform worse in the long run.
+[01:46:21] It would end up with a lower score.
+[01:46:23] Because once the bot lies, people would never trust it again.
+[01:46:27] And trust is a huge aspect of the game of diplomacy.
+[01:46:30] I'm taking notes here because I think this applies to life lessons, too.
+[01:46:35] Oh, I think it's a really, yeah, really strong lesson.
+[01:46:36] So, like, lying is a dangerous thing to do.
+[01:46:38] like you want to avoid obvious lying.
+[01:46:43] Yeah. I mean, I think when people play diplomacy for the first time,
+[01:46:46] they approach it as a game of deception and lying. And, and they ultimately,
+[01:46:51] if you talk to top diplomacy players,
+[01:46:53] what they'll tell you is that diplomacy is a game about trust and being able to
+[01:46:57] build trust in an environment that encourages people to not trust anyone.
+[01:47:01] So, so that's the ultimate tension in diplomacy.
+[01:47:03] how can this AI reason about whether you are being honest in your communication and how can the AI
+[01:47:10] persuade you that it is being honest when it is telling you that hey I'm actually going to support
+[01:47:14] you this turn is there some sense I don't know if you step back and think that this process
+[01:47:20] will indirectly help us study human psychology so like if trust is the ultimate goal
+[01:47:29] wouldn't that help us understand what are the fundamental aspects of forming trust between
+[01:47:35] humans and between humans and ai i mean that's a really really important question that's much
+[01:47:40] bigger than the strategy games it's how can that's fundamental to the human robot interaction problem
+[01:47:47] how do we form trust between intelligent entities so one of the things i'm really excited about with
+[01:47:54] diplomacy, there's never really been a good domain to investigate these kinds of questions.
+[01:48:01] And diplomacy gives us a domain where trust is really at the center of it. And it's not just
+[01:48:08] like you've hired a bunch of mechanical turkers that are being paid and trying to get through the
+[01:48:13] task as quickly as possible. You have these people that are really invested in the outcome of the
+[01:48:17] game, and they're really trying to do the best that they can. And so I'm really excited that
+[01:48:22] we're able to, we actually like have put together this, we're open sourcing all of our models,
+[01:48:28] we're open sourcing all of the code, and we're making the data that we've used available to
+[01:48:34] researchers so that they can investigate these kinds of questions. So the data of the different,
+[01:48:40] the human and the AI play of diplomacy and the models that you use for the generation of the
+[01:48:46] messages and the filtering. Yeah, not just even the data of the AI playing with the humans, but
+[01:48:52] all the training data that we had
+[01:48:54] that we used to train the AI
+[01:48:56] to understand how humans play the game,
+[01:48:58] we're setting up a system
+[01:48:59] where researchers will be able to apply
+[01:49:01] to be able to gain access to that data
+[01:49:04] and be able to use it in their own research.
+[01:49:06] We should say, what is the name of the system?
+[01:49:08] We're calling the bot Cicero.
+[01:49:10] Cicero.
+[01:49:11] And what's the name?
+[01:49:12] Like you're open sourcing,
+[01:49:13] what's the name of the repository
+[01:49:14] and the project?
+[01:49:17] Is it also just called Cicero, the big project?
+[01:49:19] Or are you still coming up with the name?
+[01:49:21] The data set comes from this website, webdiplomacy.net, is the site that's been online for like 20 years now. And it's one of the main sites that people use to play diplomacy on it. We've got like 50,000 games of diplomacy with natural language communication, over 10 million messages. So it's a pretty massive data set that people can use to, we're hoping that the academic community, the research community is able to use it for all sorts of interesting research questions.
+[01:49:48] So to you, from having studied this game, is this a sufficiently rich problem space to explore this kind of human AI interaction?
+[01:49:59] Yeah, absolutely. And I think it's maybe the best data set that I can think of out there to investigate these kinds of questions of negotiation, trust, persuasion.
+[01:50:11] And I wouldn't say it's the best data set in the world for human AI interaction.
+[01:50:16] That's a very broad field.
+[01:50:17] But I think that it's definitely up there.
+[01:50:19] If you're really interested in language models interacting with humans in a setting where their incentives are not fully aligned, this seems like an ideal data set for investigating that.
+[01:50:31] So you have a paper with some impressive results and just an impressive paper that taken this problem on.
+[01:50:38] what's the most exciting thing to you in terms of the results from the the paper well i think
+[01:50:46] there's ideas or results yeah i think there's a few aspects of the results and um that i think
+[01:50:52] are really exciting so first of all the fact that we were able to achieve such strong performance
+[01:50:57] um i was surprised by and pleasantly surprised by um so we played 40 games of diplomacy with
+[01:51:04] real humans and the bot placed second out of all players that have played five or more games so
+[01:51:10] it's about 80 players total um 19 of whom played five or more games and the bot was ranked second
+[01:51:15] out of those players um and the bot was was really good in two dimensions one being able to establish
+[01:51:23] strong connections with the other players on the board being able to like persuade them to work
+[01:51:28] with it um being able to coordinate with them about like how it's going to work with them
+[01:51:32] and then also the raw tactical and strategic aspects of the game you know being able to
+[01:51:38] understand what the other players are likely to do being able to model their behavior
+[01:51:43] and respond appropriately to that the bot also really excelled at what are some interesting
+[01:51:48] things that the bot said by the way you're allowed to swear in the um like are there
+[01:51:54] rules to what you're allowed to say and not in diplomacy you can say whatever you want i think
+[01:51:59] the site will get very angry at you if you start like threatening somebody and we actually like if
+[01:52:04] you threaten somebody you're supposed to do it politely yeah politely you know like keep it in
+[01:52:08] character um the the bot we actually had a researcher watching the bot 24 7 for well
+[01:52:15] whenever we play a game we had a bot watching it to make sure that it wouldn't go off the rails and
+[01:52:18] start like threatening somebody or something like that i would just love it if the boss started like
+[01:52:22] mocking mocking everybody like some weird quirky strategies would emerge there have you seen
+[01:52:28] anything interesting that you huh that's a weird that's a that's a weird behavior either of the
+[01:52:34] filter or the language model that was weird to you that was yeah there were definitely like
+[01:52:40] things that the bot would would do that were not in line with like how humans would approach the
+[01:52:46] game and that in a good way the humans actually you know we've talked to some expert diplomacy
+[01:52:52] players about these results and their takeaway is that well maybe humans are approaching this the
+[01:52:56] wrong way and this is actually like the right way to play the game um so what's required to win
+[01:53:03] like what um what does it mean to mess up or to exploit the suboptimal behavior of a player
+[01:53:08] like um is there is there optimally rational behavior and irrational behavior that you need to
+[01:53:15] estimate that kind of stuff like what what stands out to you like is there a crack that you can
+[01:53:20] exploit is there like um a weakness that you can exploit in the game that that everybody's looking
+[01:53:27] for well i think you're asking kind of two questions there so one like modeling the
+[01:53:35] irrationality and the suboptimality of humans um you can't in diplomacy you can't treat all the
+[01:53:42] other players like their machines and if you do that you're you're going to end up playing really
+[01:53:47] poorly. And so we actually ran this experiment. So we trained a bot in a two-player zero-sum
+[01:53:52] version of diplomacy, the same way that you might approach a game like chess or poker.
+[01:53:57] And the bot was superhuman. It would crush any competitor. And then we took that same
+[01:54:02] training approach and we trained a bot for the full seven-player version of the game
+[01:54:05] through self-play without any human data. And we stuck it in a game with six humans
+[01:54:09] and it got destroyed. Even in the version of the game where there's no explicit natural
+[01:54:14] language communication, it still got destroyed because it just wouldn't be able to understand
+[01:54:18] how the other players were approaching the game and be able to work with that.
+[01:54:23] Can you just linger on that, meaning there's an individual personality to each player and
+[01:54:28] then you're supposed to remember that?
+[01:54:30] But what do you mean it's not able to understand the players?
+[01:54:34] Well, it would, for example, expect the human to support it in a certain way when the human
+[01:54:40] would simply think, no, I'm not supposed to support you here.
+[01:54:44] It's kind of like if you develop a self-driving car and it's trained completely from scratch with other self-driving cars, it might learn to drive on the left side of the road.
+[01:54:52] That's a totally reasonable thing to do if you're with these other self-driving cars that are also driving on the left side of the road.
+[01:54:58] But if you put it in an American city, it's going to crash.
+[01:55:00] But I guess the intuition I'm trying to build up is why does it then crush a human player heads up versus multiple?
+[01:55:08] This is an aspect of two-player zero-sum versus games that involve cooperation.
+[01:55:12] so in a two player zero sum game
+[01:55:15] you can do self play from scratch
+[01:55:18] and you will arrive at the Nash equilibrium
+[01:55:20] where you don't have to worry about
+[01:55:22] the other player
+[01:55:23] playing in a very human suboptimal style
+[01:55:26] that's just going to be
+[01:55:27] the only way that deviating from a Nash equilibrium
+[01:55:30] would change things
+[01:55:33] is if it helped you
+[01:55:34] so what's the dynamic of cooperation
+[01:55:37] that's effective in diplomacy
+[01:55:38] do you always have to
+[01:55:40] have one friend in the game
+[01:55:42] You always want to maximize your friends and minimize your enemies.
+[01:55:50] Got it.
+[01:55:51] And boy, the lying comes into play there.
+[01:55:57] So the more friends you have, the better.
+[01:56:00] Yeah.
+[01:56:00] I mean, I guess you have to attack somebody or else you're not going to make progress.
+[01:56:03] Right.
+[01:56:03] So that's the tension.
+[01:56:04] But this is too real.
+[01:56:07] This is too real.
+[01:56:08] This is too close to geopolitics of actual military conflict in the world.
+[01:56:13] Okay.
+[01:56:14] That's fascinating.
+[01:56:15] So that cooperation element is what makes the game really, really hard.
+[01:56:19] Yeah.
+[01:56:20] And to give you an example of how this suboptimality and irrationality comes into play, there's
+[01:56:25] a really common situation in the game of diplomacy where one player starts to win and they're
+[01:56:32] at the point where they're controlling about half the map.
+[01:56:35] Yeah.
+[01:56:35] um and the remaining players who have all been fighting each other the whole game
+[01:56:38] all have to like work together now to stop this other player from winning or else everybody's
+[01:56:42] gonna lose um and it's kind of like you know game of thrones like i don't know if you've seen the
+[01:56:47] show like you know you got the the others coming from the north and like all the people have to
+[01:56:51] start you work out the differences and stop them from from taking over um and the bot will do this
+[01:56:58] like the bot will work with the other players to stop the superpower from winning but if it doesn't
+[01:57:03] really, if it's trained from scratch or it doesn't really have a good grounding in how humans approach
+[01:57:07] it, it will also at the same time attack the other players with its extra units. So all the units
+[01:57:13] that are not necessary to stop the superpower from winning, it will use those to grab as many
+[01:57:17] centers as possible from the other players. And in totally rational play, the other players should
+[01:57:24] just live with that. You know, they have to understand like, Hey, a score of one is better
+[01:57:27] than a score of zero. So, okay, he's grabbed my centers, but I'll just deal with it. But humans
+[01:57:34] don't act that way, right? The human gets really angry at the bot and ends up throwing the game
+[01:57:39] because, you know, I'm going to screw you over because you did something that's not fair to me.
+[01:57:46] Got it. And are you supposed to model that? Is the bot supposed to model that kind of
+[01:57:50] human frustration? Yeah, exactly. And so that is something that seems almost impossible to model
+[01:57:57] purely from scratch without any human data. It's a very cultural thing. And so you need
+[01:58:02] human data to be able to understand that, hey, that's how humans behave. And you have to work
+[01:58:07] around that. It might be suboptimal, it might be irrational, but that's an aspect of humanity
+[01:58:12] that you have to deal with. So how difficult is it to train on human data, given that human data
+[01:58:18] is very limited versus what a purely self-play mechanism can generate? That's actually one of
+[01:58:24] the major challenges that we faced in the research, that we had a good amount of human
+[01:58:27] data. We had about 50,000 games. What we try to do is leverage as much self-play as possible
+[01:58:33] while still leveraging the human data. So what we do is we do self-play, very similar to how
+[01:58:40] it's been done in poker and Go, but we try to regularize the self-play towards the human data.
+[01:58:46] Basically, the way to think about it is we penalize the bot for choosing actions that are very unlikely under the human data set.
+[01:59:01] How do you know? Is this some kind of function that says this is human-like and not?
+[01:59:06] Yeah, so we train a bot through supervised learning to model the human play as much as possible.
+[01:59:12] So we basically train a neural net on those 50,000 games, and that gives us a policy that resembles to some extent how humans actually play the game.
+[01:59:22] Now, this isn't a perfect model of human play because we don't have unlimited data.
+[01:59:26] We don't have unlimited neural net capacity, but it gives us some approximation.
+[01:59:31] Is there some data on the internet that's useful besides just diplomacy?
+[01:59:35] So on the language side of things, is there some – can you go to Reddit?
+[01:59:39] it and um so sort of background model formulation that that's useful for the game of diplomacy
+[01:59:46] yeah absolutely and so for the language model which um it's kind of like a separate question
+[01:59:50] you know we didn't use the language model during self-play training but we pre-trained the language
+[01:59:56] model on you know tons of internet data um as much as possible and then we fine-tuned it specifically
+[02:00:02] on the diplomacy games so we are able to like leverage the wider data set in order to uh fill
+[02:00:07] and some of the gaps in how communication happens more broadly
+[02:00:11] besides just specifically in these diplomacy games.
+[02:00:15] Okay, cool.
+[02:00:15] So what are some interesting things that came to life from this work to you?
+[02:00:21] What are some insights about games where natural language is involved
+[02:00:29] and cooperation, deep cooperation is involved?
+[02:00:32] Well, I think there's a few insights.
+[02:00:33] so first of all
+[02:00:35] the fact that you can't rely
+[02:00:38] purely or even largely
+[02:00:40] on self play that you really have to have
+[02:00:42] an understanding of how humans approach the game
+[02:00:44] I think that that's
+[02:00:46] one of the major conclusions that I'm drawing from this work
+[02:00:48] and that is
+[02:00:50] I think applicable more broadly to a lot of
+[02:00:52] different games so we've actually already
+[02:00:54] taken the approaches that we've used in diplomacy and tried
+[02:00:56] them on a cooperative
+[02:00:58] card game called Hanabi and
+[02:01:00] we've had a lot of success in that game as well
+[02:01:02] On the language side, I think the fact that we were able to control the language model through this intense approach was very effective.
+[02:01:15] And it allowed us, instead of just imitating how humans would communicate, we're able to go beyond that and able to feed into it superhuman strategies that it can then generate messages corresponding to.
+[02:01:30] Is there something you could say about detecting whether a person or AI is lying or not?
+[02:01:36] The bot doesn't explicitly try to calculate whether somebody is lying or not.
+[02:01:43] But what it will do is try to predict what actions they're going to take,
+[02:01:48] given the communications, given the messages that they've sent to us.
+[02:01:51] So given our conversation, what do I think you're going to do?
+[02:01:54] And implicitly, there is a calculation about whether you're lying to me in that.
+[02:01:58] if you're, based on your messages, if I think you're going to attack me this turn,
+[02:02:04] even though your messages say that you're not, then essentially the bot is predicting that
+[02:02:09] you're lying. But it doesn't view it as lying the same way that we would view it as lying.
+[02:02:15] But you could probably reformulate with all the same data and make a classifier lying or not.
+[02:02:22] Yeah, I think you could do that. That was not something that we were focused on,
+[02:02:26] But I think that it is possible that, you know, if you came up with some measurements of like, what does it mean to tell a lie? Because there's a spectrum, right? Like, if you're withholding some information, is that a lie? If you're mostly telling the truth, but you forgot to mention this, like one action out of like 10, is that a lie? It's hard to draw the line. But, you know, if you're willing to do that, and then you could possibly use it to do.
+[02:02:50] this feels like an argument inside a relationship now,
+[02:02:53] what constitutes a lie.
+[02:02:57] Depends what you mean by the definition of the word is.
+[02:03:00] Okay.
+[02:03:02] Still, it's fascinating because trust and lying
+[02:03:05] is all intermixed into this,
+[02:03:07] and it's language models
+[02:03:09] that are becoming more and more sophisticated.
+[02:03:11] It's just a fascinating space to explore.
+[02:03:15] What do you see as the future of this work?
+[02:03:20] that is inspired by the breakthrough performance that you're getting here with diplomacy?
+[02:03:29] I think there's a few different directions to take this work.
+[02:03:33] I think really what it's showing us is the potential that language models have. I mean,
+[02:03:39] I think a lot of people didn't think that this kind of result was possible even today,
+[02:03:42] despite all the progress that's been made in language models. And so it shows us how we can
+[02:03:47] leverage the power of things like self-play on top of language models to get increasingly better
+[02:03:54] performance. And the ceiling is really much higher than what we have right now.
+[02:04:00] Is this transferable somehow to chatbots for the more general task of dialogue?
+[02:04:08] So there is a kind of negotiation here, a dance between entities that are trying to cooperate
+[02:04:14] and at the same time a little bit adversarial,
+[02:04:17] which I think maps somewhat to the general,
+[02:04:22] you know, the entire process of Reddit
+[02:04:25] or like internet communication.
+[02:04:28] You're cooperating, you're adversarial,
+[02:04:30] you're having debates, you're having camaraderie,
+[02:04:33] all that kind of stuff.
+[02:04:34] I think one of the things that's really useful
+[02:04:36] about diplomacy is that we have
+[02:04:38] a well-defined value function.
+[02:04:40] There is a well-defined score
+[02:04:42] that the bot is trying to optimize.
+[02:04:44] And in a setting like a general chatbot setting,
+[02:04:48] it would need that kind of objective
+[02:04:52] in order to fully leverage the techniques
+[02:04:54] that we've developed.
+[02:04:56] What about like what we talked about earlier
+[02:04:59] with NPCs inside video games?
+[02:05:01] Like how can it be used to create for Elder Scrolls VI
+[02:05:06] more compelling NPCs that you could talk to?
+[02:05:11] Instead of committing all kinds of violence with a sword,
+[02:05:14] And fighting dragons, just sitting in a tavern and drink all day and talk to the chatbot.
+[02:05:19] The way that we've approached AI and diplomacy is you condition the language on an intent.
+[02:05:24] Now, that intent in diplomacy is an action, but it doesn't have to be.
+[02:05:28] And you can imagine, you know, you could have NPCs in video games or the metaverse or whatever, where there's some intent or there's some objective that they're trying to maximize and you can specify what that is.
+[02:05:39] and then the language can correspond to that intent.
+[02:05:45] Now, I'm not saying that this is happening imminently,
+[02:05:48] but I'm saying that this is like a future application
+[02:05:50] potentially of this direction of research.
+[02:05:52] So what's the more general formulation of this?
+[02:05:55] Making self-play be able to scale the way self-play does
+[02:05:58] and still maintain human-like behavior.
+[02:06:01] The way that we've approached self-play in diplomacy
+[02:06:05] is like we're trying to come up with good intents
+[02:06:10] to condition the language model on.
+[02:06:12] And the space of intents is actions
+[02:06:14] that can be played in the game.
+[02:06:16] Now, there is like the potential
+[02:06:17] to have a broader set of intents.
+[02:06:19] Things like, you know, long-term cooperation
+[02:06:22] or long-term objectives
+[02:06:24] or, you know, gossip about what another player was saying.
+[02:06:28] These are things that we're currently
+[02:06:30] not conditioning the language model on.
+[02:06:32] And so it's not able to,
+[02:06:33] we're not able to control it
+[02:06:35] to say like, oh, you should be talking about this thing right now. But it's quite possible
+[02:06:39] that you could expand the scope of intents to be able to allow it to talk about those things.
+[02:06:44] Now, in the process of doing that, the self-play would become much more complicated.
+[02:06:49] And so that is a potential for future work.
+[02:06:51] Okay, the increase in the number of intents. I still am not quite clear how you keep the self-play
+[02:06:58] integrated into the human world.
+[02:07:03] I'm a little bit loose on understanding how you do that.
+[02:07:07] So we train in neural nets to imitate the human data as closely as possible.
+[02:07:12] And that's what we call the anchor policy.
+[02:07:14] And now when we're doing self-play, the problem with the anchor policy is that it's not a
+[02:07:20] perfect approximation of how humans actually play.
+[02:07:23] Because we don't have infinite data, because we don't have unlimited neural network capacity,
+[02:07:27] It's actually a relatively suboptimal approximation of how humans actually play.
+[02:07:32] And we can improve that approximation by adding planning and RL.
+[02:07:38] And so what we do is we get a better approximation, a better model of human play by during the self-play process, we say you can deviate from this human anchor policy if there is an action that has, you know, particularly high expected value.
+[02:07:56] but it would have to be a really high expected value
+[02:08:00] in order to deviate from this human-like policy.
+[02:08:04] So you basically say,
+[02:08:05] try to maximize your expected value
+[02:08:07] while at the same time,
+[02:08:09] stay as close as possible to the human policy.
+[02:08:12] And there is a parameter that controls
+[02:08:14] the relative weighting of those competing objectives.
+[02:08:18] So the question I have
+[02:08:20] is how sophisticated can the anchor policy get?
+[02:08:23] to have a policy that approximates human behavior right yeah so as you increase the number of
+[02:08:30] intents as you generalize the the space in which this is applicable and given that the human data
+[02:08:38] is limited try to anticipate a policy that works for in much larger number of cases like how how
+[02:08:46] difficult is the process of forming a damn good anchor policy well it really comes down to how
+[02:08:51] much human data you have. So it's all about scaling the human data. I think the more human
+[02:08:57] data you have, the better. And I think that that's going to be the major bottleneck in scaling to
+[02:09:02] more complicated domains. But that said, there might be the potential, just like in the language
+[02:09:08] model where we leveraged tons of data on the internet and then specialized it for diplomacy,
+[02:09:14] there is the future potential that you can leverage huge amounts of data across the board
+[02:09:18] and then specialize it in the data set that you have for diplomacy.
+[02:09:22] And that way you're essentially augmenting the amount of data that you have.
+[02:09:26] To what degree does this apply to the general, the real world diplomacy, the geopolitics?
+[02:09:36] You know, there's a game theory has a history of being applied to understand
+[02:09:40] and to give us hope about nuclear weapons, for example.
+[02:09:43] The mutually assured destruction is a game-theoretic concept that you can formulate.
+[02:09:49] Some people say it's oversimplified, but nevertheless, here we are, and we somehow haven't blown ourselves up.
+[02:09:55] Do you see a future where this kind of system can be used to help us make decisions, geopolitical decisions in the world?
+[02:10:05] Well, like I said, the original motivation for the game of diplomacy was the failures of World War I, the diplomatic failures that led to war. And the real take-home message of diplomacy is that if people approach diplomacy the right way, then war is ultimately unsuccessful.
+[02:10:24] unsuccessful. The way that I see it, war is an inherently negative sum game, right? There's
+[02:10:30] always a better outcome than war for all the parties involved. And my hope is that, you know,
+[02:10:37] as AI progresses, then maybe this technology could be used to help people make better decisions
+[02:10:43] across the board and, you know, hopefully avoid negative sum outcomes like war.
+[02:10:48] yeah i mean i just came back from ukraine i'm going back there
+[02:10:53] on deep personal levels think a lot about
+[02:10:58] how peace can be achieved and i'm a big believer in conversation
+[02:11:04] leaders getting together and having conversations and trying to understand each other yeah it's
+[02:11:10] fascinating to think um whether each one of those leaders can run a simulation ahead of time
+[02:11:15] Like if I'm an asshole, what are the possible consequences?
+[02:11:21] If I'm nice, what are the possible consequences?
+[02:11:24] My guess is that if the President of the United States got together with Vladimir Zelensky and Vladimir Putin,
+[02:11:34] that there will be significant benefits
+[02:11:37] to the President of the United States
+[02:11:41] not having the ego
+[02:11:42] of kind of playing down,
+[02:11:45] of giving away a lot of chips
+[02:11:46] for the future success of a world.
+[02:11:50] So giving a lot of power
+[02:11:51] to the two presidents of the competing nations
+[02:11:53] to achieve peace.
+[02:11:56] That's my guess.
+[02:11:57] But it'd be nice to run a bunch of simulations.
+[02:11:59] But then you have to have human data, right?
+[02:12:01] You really,
+[02:12:02] because it's like the game of diplomacy,
+[02:12:04] fundamentally different than geopolitics. You need data. You need like, I guess that's the
+[02:12:09] question I have, like how transferable is this to, like, I don't know, any kind of negotiation,
+[02:12:15] right? Like to any kind of local, some local, I don't know, a bunch of lawyers, like arguing,
+[02:12:20] like at a divorce, like divorce lawyers, like how transferable is this all kinds of human
+[02:12:25] negotiation? Well, I feel like this isn't a question that's unique to diplomacy. I mean,
+[02:12:29] I think you look at RL breakthroughs, reinforcement learning breakthroughs in previous games of
+[02:12:34] well, like AI for StarCraft, AI for Atari, you haven't really seen it deployed in the real world
+[02:12:39] because you have these problems of it's really hard to collect a lot of data and you don't have
+[02:12:46] a well-defined action space, you don't have a well-defined reward function. These are all things
+[02:12:52] that you really need for reinforcement learning and planning to be really successful today.
+[02:12:57] Now, there are some domains where you do have that. Code generation is one example.
+[02:13:03] Theorem proving mathematics, that's another example where you have a well-defined action space, you have a well-defined reward function.
+[02:13:09] And those are the kinds of domains where I can see RL in the short term being incredibly powerful.
+[02:13:16] But yeah, I think that those are the barriers to deploying this at scale in the real world.
+[02:13:21] But the hope is that in the long run, we'll be able to get there.
+[02:13:24] Yeah, but see, diplomacy feels like closer to the real world than does StarCraft.
+[02:13:30] Because it's natural language.
+[02:13:32] you're operating in the space of intense and in the space of natural language that feels very
+[02:13:36] close to the real world and it also feels like you could get data on that from the internet
+[02:13:41] yeah and that's why i do think that diplomacy is taking a big step closer to the real world than
+[02:13:48] anything that's came before in terms of game ai breakthroughs the fact that you know we're
+[02:13:53] we're communicating in natural language we've we're leveraging the fact that we have this like
+[02:13:58] general data set of dialogue and communication from a breadth of the internet. That is a big
+[02:14:07] step in that direction. We're not 100% there, but we're getting closer at least.
+[02:14:12] So if we actually return back to poker and chess, are some of the ideas that you're learning here
+[02:14:17] with diplomacy, could you construct AI systems that play like humans, like make for a fun opponent
+[02:14:25] in a game of chess?
+[02:14:28] Yeah, absolutely.
+[02:14:29] We've already started looking into this direction a bit.
+[02:14:31] So we tried to use the techniques
+[02:14:32] that we've developed for diplomacy
+[02:14:34] to make chess and go AIs.
+[02:14:37] And what we found is that it led to
+[02:14:39] much more human-like, strong chess and go players.
+[02:14:43] The way that AIs like stockfish today play
+[02:14:47] is in a very inhuman style.
+[02:14:49] It's very strong,
+[02:14:50] but it's very different from how humans play.
+[02:14:53] And so we can take the techniques
+[02:14:55] that we've developed for diplomacy.
+[02:14:56] We do something similar in Chess and Go,
+[02:15:00] and we end up with a bot that's both strong and human-like.
+[02:15:06] To elaborate on this a bit,
+[02:15:07] one way to approach making a human-like AI for chess
+[02:15:12] is to collect a bunch of human games,
+[02:15:15] like a bunch of human grandmaster games,
+[02:15:17] and just to supervise learning on those games.
+[02:15:20] But the problem is that if you do that,
+[02:15:22] what you end up with is an AI that's substantially weaker
+[02:15:24] than the human grandmasters that you've trained on.
+[02:15:27] Because the neural net is not able to approximate
+[02:15:31] the nuance of the strategy.
+[02:15:34] This goes back to the planning thing that I mentioned,
+[02:15:36] the search thing that I talked about before,
+[02:15:38] that these human grandmasters, when they're playing,
+[02:15:40] they're using search and they're using planning.
+[02:15:43] And the neural net alone,
+[02:15:45] unless you have a massive neural net
+[02:15:47] that's like a thousand times bigger
+[02:15:48] than what we have right now,
+[02:15:49] it's not able to approximate those details very effectively.
+[02:15:53] and on the other hand you can leverage search and planning very heavily but then what you end up
+[02:16:01] with is an ai that plays in a very different style from how humans play the game now if you strike
+[02:16:07] this intermediate balance by setting the um the regularization parameters correctly and say you
+[02:16:11] can do planning but try to keep it close to the human policy then you end up with an ai that
+[02:16:17] plays in both a very human-like style and a very strong style. And you can actually even tune it
+[02:16:23] to have a certain ELO rating. So you can say, play in the style of like a 2,800 ELO human.
+[02:16:30] I wonder if you could do specific type of humans or categories of humans,
+[02:16:34] not just skill, but style. Yeah, I think so. And so this is where the
+[02:16:39] research gets interesting. One of the things that I was thinking about is,
+[02:16:44] and this is actually already being done.
+[02:16:46] There's a researcher at the University of Toronto
+[02:16:47] that's working on this,
+[02:16:49] is to make an AI that plays
+[02:16:51] in the style of a particular player.
+[02:16:53] Like Magnus Carlsen, for example,
+[02:16:55] you can make an AI that plays like Magnus Carlsen.
+[02:16:57] And then where I think this gets interesting
+[02:16:59] is like, hey, maybe you're up against Magnus Carlsen
+[02:17:01] in the world championship or something.
+[02:17:03] You can play against this Magnus Carlsen bot
+[02:17:05] to prepare against the real Magnus Carlsen.
+[02:17:08] And you can try to explore strategies
+[02:17:10] that he might struggle with
+[02:17:12] and try to figure out like,
+[02:17:14] how do you beat this player in particular?
+[02:17:16] On the other hand, you can also have Magnus Carlsen
+[02:17:19] working with this bot to try to figure out where he's weak
+[02:17:21] and where he needs to improve his strategy.
+[02:17:25] And so I can envision this future
+[02:17:27] where data on specific chess and Go players
+[02:17:31] becomes extremely valuable
+[02:17:32] because you can use that data to create specific models
+[02:17:36] of how these particular players play.
+[02:17:38] So increasingly human-like behavior in bots, however,
+[02:17:41] as you've mentioned, makes cheating, cheat detection much harder.
+[02:17:47] It does. Yeah. The way that cheat detection works in a game like poker and a game like
+[02:17:52] chess and go from what I understand is trying to see like, is this person making moves that
+[02:17:58] are very common among chess AIs or, you know, AIs in general, but very uncommon among top
+[02:18:07] human players. And if you have the development of these AIs that play in a very strong style,
+[02:18:14] but also a very human-like style, then that poses serious challenges for cheat detection.
+[02:18:19] And it makes you now ask yourself a hard question about what is the role of AI systems
+[02:18:24] as they become more and more integrated in our society. And this kind of human AI
+[02:18:29] integration has some deep ethical issues
+[02:18:36] that we should be aware of.
+[02:18:37] And also it's a kind of cybersecurity challenge, right?
+[02:18:41] To make, you know, one of the assumptions we have
+[02:18:43] when we play games is that there's a trust
+[02:18:46] that it's only humans involved.
+[02:18:48] And the better AI systems to create,
+[02:18:52] which makes it super exciting,
+[02:18:54] human-like AI systems with different styles of humans
+[02:18:56] is really exciting,
+[02:18:57] but then we have to have the defenses better and better and better if we're to trust that we can
+[02:19:04] enjoy human versus human game in a deeply fair way it's fascinating so it's just it's humbling
+[02:19:11] yeah i think there's a lot of like negative potential for this kind of technology but
+[02:19:16] you know at the same time there's a lot of upside for it as well so you know for example right now
+[02:19:21] it's really hard to learn how to get better in games like chess and poker and go because
+[02:19:26] the way that the AI plays is so foreign and incomprehensible. But if you have these AIs
+[02:19:31] that are playing, you know, you can say like, oh, I'm a 2000 ELO human. How do I get to 2200?
+[02:19:36] Now you can have an AI that plays in the style of a 2200 ELO human, and that will help you get
+[02:19:41] better. Or, you know, you, you mentioned this problem of like, how do you know that you're
+[02:19:45] actually playing with humans when you're playing like online and in video games? Well, now we had
+[02:19:50] the potential of populating these like virtual worlds with agents, like AI agents that are
+[02:19:57] actually fun to play with. And you don't have to always be playing with other humans to, you know,
+[02:20:02] have a fun time. So yeah, a lot of upside potential too. And I think, you know, with any
+[02:20:07] sort of tool, there's the potential for a lot of greatness and a lot of downsides as well.
+[02:20:12] So in the paper that I got a chance to look at, there's a section on ethical considerations.
+[02:20:18] what's in that section?
+[02:20:19] What are some ethical considerations here?
+[02:20:21] Is it some of the stuff we already talked about?
+[02:20:23] There's some things that we've already talked about.
+[02:20:25] I think specific to diplomacy,
+[02:20:29] there's also the challenge that the game is,
+[02:20:33] there is a deception aspect to the game.
+[02:20:35] And so developing language models
+[02:20:39] that are capable of deception is, I think, a dicey issue
+[02:20:42] and something that makes research on diplomacy
+[02:20:45] particularly challenging.
+[02:20:48] And, you know, so those kinds of issues of like, should we even be developing AIs that are capable of lying to people?
+[02:20:55] That's something that we have to, you know, think carefully about.
+[02:20:58] That's so cool.
+[02:20:59] I mean, you have to do that kind of stuff in order to figure out where the ethical lines are.
+[02:21:03] But I can see in the future it being illegal to have a consumer product that lies.
+[02:21:10] Yeah, yeah.
+[02:21:12] Like your personal assistant AI system is not allowed, is always have to tell the truth.
+[02:21:16] But if I ask it, did I get fatter over the past month?
+[02:21:21] I sure as hell want that AI system to lie to me.
+[02:21:24] So there's a trade-off between lying and being nice.
+[02:21:29] We have to somehow find the ethics in that.
+[02:21:33] And we're back to discussions inside relationships.
+[02:21:35] Anyway, what were you saying?
+[02:21:36] I was saying, yeah, that's kind of going to the question of what is a lie?
+[02:21:40] Is a white lie a bad lie?
+[02:21:42] Is it an ethical lie?
+[02:21:43] Those kinds of questions.
+[02:21:44] boy we return time and time again to deep human questions as we design ai systems that's exactly
+[02:21:51] what they do they put a mirror to humanity to help us understand ourselves there's there's also
+[02:21:57] the issue of like you know in these diplomacy experiments in order to do a fair comparison
+[02:22:03] you know what we found is that there's an inherent anti-ai bias in these kinds of games so we
+[02:22:09] actually played a tournament in a non-language version of the game where you know we told the
+[02:22:14] participants like hey in every single game there's going to be an ai and what we found is that the
+[02:22:19] humans would spend basically the entire game like trying to figure out who the bot was and then as
+[02:22:23] soon as they thought they figured it out they would all team up and try to kill it um and you
+[02:22:28] know overcoming that inherent anti-ai bias is is a challenge um on the flip side i think
+[02:22:36] when robots become the enemy,
+[02:22:39] that's when we get to heal our human divisions
+[02:22:42] and then we can become one.
+[02:22:44] As long as we have one enemy,
+[02:22:46] it's that Reagan thing when the aliens show up.
+[02:22:48] That's when we put our side, our divisions,
+[02:22:51] we become one human species.
+[02:22:53] We might have our differences,
+[02:22:54] but we're at least all human.
+[02:22:55] At least we all hate the robots.
+[02:22:58] No, no, no, no.
+[02:22:59] I think there will be actually in the future
+[02:23:01] something like a civil rights movement for robots.
+[02:23:03] I think that's the fascinating things
+[02:23:05] about AI systems is they ask,
+[02:23:07] they force us to ask about ethical questions
+[02:23:11] about what is sentience,
+[02:23:12] how do we feel about systems
+[02:23:15] that are capable of suffering,
+[02:23:16] that are capable of displaying suffering,
+[02:23:18] and how do we design products
+[02:23:20] that show emotion and not?
+[02:23:21] How do we feel about that?
+[02:23:23] Lying is another topic.
+[02:23:25] Are we going to allow bots to lie and not?
+[02:23:28] And where's the balance between being nice
+[02:23:30] and telling the truth?
+[02:23:32] I mean, these are all fascinating human questions.
+[02:23:34] And it's like so exciting to be in a century
+[02:23:37] where we create systems that take these philosophical questions
+[02:23:43] that have been asked for centuries
+[02:23:45] and now we can engineer them inside systems
+[02:23:47] where like you really have to answer them
+[02:23:50] because you'll have transformational impact on human society
+[02:23:54] depending on what you design inside those systems.
+[02:23:58] It's fascinating.
+[02:23:59] And like you said, I feel like diplomacy
+[02:24:01] is a step towards the direction of the real world,
+[02:24:03] applying these RL methods towards the real world.
+[02:24:07] From all the breakthrough performances
+[02:24:09] in Go and chess and StarCraft and Dota,
+[02:24:12] this feels like the real world.
+[02:24:14] Especially now my mind's been on war
+[02:24:16] and military conflict.
+[02:24:18] This feels like it can give us some deep insights
+[02:24:21] about human behavior at the large geopolitical scale.
+[02:24:26] What do you think is the breakthrough
+[02:24:31] or the directions of work
+[02:24:36] that will take us towards solving intelligence,
+[02:24:39] towards creating AGI systems.
+[02:24:41] You've been a part of creating,
+[02:24:44] by the way, we should say a part of great teams
+[02:24:47] that do this,
+[02:24:48] of creating systems that achieve breakthrough performances
+[02:24:52] on before thought unsolvable problems
+[02:24:56] like poker, multiplayer poker, diplomacy.
+[02:25:01] We're taking steps towards that direction.
+[02:25:03] What do you think it takes to go all the way, to create superhuman level intelligence?
+[02:25:08] You know, there's a lot of people trying to figure that out right now.
+[02:25:11] And, you know, I should say, like, the amount of progress that's been made, especially in the past few years, is truly phenomenal.
+[02:25:17] I mean, you look at where AI was 10 years ago, and the idea that you could have AIs that can generate language and generate images the way they're doing today.
+[02:25:25] And able to play a game like Diplomacy was just, like, unthinkable.
+[02:25:29] even five years ago, let alone 10 years ago.
+[02:25:34] Now, there are aspects of AI that I think are still lacking.
+[02:25:40] I think there's general agreements
+[02:25:42] that one of the major issues with AI today
+[02:25:45] is that it's very data inefficient.
+[02:25:47] It requires a huge number of samples of training examples
+[02:25:51] to be able to train.
+[02:25:53] You look at an AI that plays Go
+[02:25:54] and it needs millions of games of Go
+[02:25:57] to learn how to play the game well.
+[02:26:00] Whereas a human can pick it up and like,
+[02:26:01] I don't know, how many games does a human go play
+[02:26:04] or go grandmaster play in their lifetime?
+[02:26:06] Probably in the thousands or tens of thousands, I guess.
+[02:26:12] So that's one issue.
+[02:26:14] Data efficiency.
+[02:26:15] Overcoming this challenge of data efficiency.
+[02:26:16] And this is particularly important
+[02:26:18] if we want to deploy AI systems in real world settings
+[02:26:22] where they're interacting with humans.
+[02:26:24] Because for example, with robotics,
+[02:26:26] it's really hard to generate a huge number of samples.
+[02:26:29] It's a different story when you're working in these totally virtual games
+[02:26:34] where you can play a million games and it's no big deal.
+[02:26:36] I was planning on just launching like a thousand of these robots in Austin.
+[02:26:40] I don't think it's illegal for legged robots to roam the streets
+[02:26:43] and just collect data.
+[02:26:45] That's not a crazy idea.
+[02:26:45] What's the worst that could happen?
+[02:26:46] Yeah.
+[02:26:47] I mean, that's one way to overcome the data efficiency problem.
+[02:26:49] It's like scale it.
+[02:26:50] Yeah.
+[02:26:51] I actually tried to see if there's a law against robots, like legged robots just operating in the streets of a major city, and I couldn't find any.
+[02:27:03] So I'll take it all the way to the Supreme Court.
+[02:27:07] Robot rights.
+[02:27:09] Okay, anyway, sorry, you were saying.
+[02:27:11] So what are the ideas for becoming more data efficient?
+[02:27:15] I mean, that's the trillion-dollar question in AI today.
+[02:27:18] I mean, if you can figure out how to make AI systems more data efficient, then that's a huge breakthrough.
+[02:27:25] So nobody really knows right now.
+[02:27:27] It could be just a gigantic background model, language model.
+[02:27:30] And then you do, the training becomes like prompting that model to essentially do a kind of querying, a search into the space of the things that's learned to customize that to whatever problem you're trying to solve.
+[02:27:45] So maybe if you form a large enough language model, you can go quite a long way.
+[02:27:50] I think there's some truth to that.
+[02:27:52] I mean, you look at the way humans approach a game like poker, they're not coming at it from scratch.
+[02:27:57] They're coming at it with a huge amount of background knowledge about how humans work, how the world works, the idea of money.
+[02:28:06] So they're able to leverage that kind of information to pick up the game faster.
+[02:28:12] So it's not really a fair comparison to then compare it to an AI that's like learning from scratch.
+[02:28:16] And maybe one of the ways that we address this sample complexity problem is by allowing AIs to leverage that general knowledge across a ton of different domains.
+[02:28:25] So like I said, you did a lot of incredible work in the space of research and actually building systems.
+[02:28:32] What advice would you give to, let's start with beginners.
+[02:28:35] What advice would you give to beginners interested in machine learning?
+[02:28:39] just they're at the very start of their journey and they're in high school and college
+[02:28:42] thinking like this seems like a fascinating world what advice would you give them um i i would say
+[02:28:49] that there are a lot of people working on similar aspects of machine learning and to not be afraid
+[02:28:56] to try something a bit different my my own path in ai is pretty atypical for a machine learning
+[02:29:04] researcher today. I mean, I started out working on game theory and then shifting more towards
+[02:29:10] reinforcement learning as time went on. And that actually had a lot of benefits, I think,
+[02:29:14] because it allowed me to look at these problems in a very different way from the way a lot of
+[02:29:19] machine learning researchers view it. And that comes with drawbacks in some respects. Like,
+[02:29:26] I think there's definitely aspects of machine learning where, you know, I'm weaker than most
+[02:29:31] of the researchers out there. But I think that diversity of perspective, when I'm working with
+[02:29:36] my teammates, there's something that I'm bringing to the table and there's something that they're
+[02:29:39] bringing to the table. And that kind of collaboration becomes very fruitful for that reason.
+[02:29:43] So there could be problems like poker, like you've chosen diplomacy, there could be problems
+[02:29:49] like that still out there that you can just tackle, even if it seems extremely difficult.
+[02:29:56] I think that there's a lot of challenges left. And I think having a diversity
+[02:29:59] of viewpoints and backgrounds is really helpful for working together to figure out how to
+[02:30:07] tackle those kinds of challenges.
+[02:30:08] So as a beginner, so that I would say that's, that's more for like a grad student where
+[02:30:14] they already built up a base, like a complete beginner.
+[02:30:16] What's a good journey.
+[02:30:17] So for you, that was doing some more on the math side of things, doing game theory, all
+[02:30:22] that.
+[02:30:22] So it's basically build up a foundation in something.
+[02:30:25] So programming, mathematics, it could even be physics, but build that foundation.
+[02:30:31] Yeah, I would say build a strong foundation in math and computer science and statistics and these kinds of areas.
+[02:30:36] But don't be afraid to try something that's different and learn something that's different from the thing that everybody else is doing to get into machine learning.
+[02:30:45] There's value in having a different background than everybody else.
+[02:30:49] um yeah so but certainly having a strong math background especially in things like linear
+[02:30:55] algebra and statistics and probability um are incredibly helpful today for for learning about
+[02:31:01] and understanding machine learning do you think one day we'll be able to since you're taking
+[02:31:05] steps from poker to diplomacy one day we'll be able to uh figure out how to live life optimally
+[02:31:13] well what is it like in in poker and diplomacy you need a value function you need to have a reward
+[02:31:19] system. And so what does it mean to live a life that's optimal?
+[02:31:23] Okay. So then you can exactly lay down a reward function being like, I want to be rich,
+[02:31:29] or I want to be in a happy relationship. And then you'll say, well, do X.
+[02:31:39] You know, there's a lot of talk today in AI safety circles about misspecification of
+[02:31:45] reward function. So you say like, okay, my objective is to be rich. And maybe the AI tells
+[02:31:51] you like, okay, well, if you want to maximize the probability that you're rich, go rob a bank.
+[02:31:56] And so you want to, is that really what you want? Is your objective really to be
+[02:32:00] rich at all costs or is it more nuanced than that?
+[02:32:03] So the unintended consequences. Yeah. Yeah. So maybe life is more about defining the reward
+[02:32:14] function that minimizes the unintended consequences than it is about the actual policy that gets you
+[02:32:20] to the reward function. Maybe life is just about constantly updating the reward function.
+[02:32:27] I think one of the challenges in life is figuring out exactly what that reward function is. Sometimes
+[02:32:32] it's pretty hard to specify. The same way that trying to handcraft the optimal policy in a game
+[02:32:38] like chess is really difficult. It's not so clear-cut what the reward function is for life.
+[02:32:43] I think one day AI will figure it out.
+[02:32:47] And I wonder what that would be.
+[02:32:50] Until then, I just really appreciate the kind of work you're doing.
+[02:32:54] And it's really fascinating taking a leap into a more and more real world-like problem space
+[02:33:02] and just achieving incredible results by applying reinforcement learning.
+[02:33:08] Since I saw your work on poker, you've been a constant inspiration.
+[02:33:11] it's an honor to get to finally talk to you
+[02:33:14] and this was really fun
+[02:33:15] thanks for having me
+[02:33:16] thanks for listening to this conversation with No Brown
+[02:33:19] to support this podcast
+[02:33:21] please check out our sponsors in the description
+[02:33:23] and now let me leave you
+[02:33:25] with some words from Sun Tzu
+[02:33:27] and the art of war
+[02:33:28] the whole secret lies in confusing
+[02:33:31] the enemy so that he
+[02:33:33] cannot fathom our real intent
+[02:33:35] thank you for
+[02:33:37] listening and hope to see you
+[02:33:39] next time
+[02:33:41] Thank you.

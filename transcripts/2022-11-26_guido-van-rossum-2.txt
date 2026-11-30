@@ -1,0 +1,2618 @@
+#341 – Guido van Rossum: Python and the Future of Programming
+Date: 2022-11-26
+Source: whisper (mlx-community/whisper-large-v3-turbo)
+
+[00:00:00] The following is a conversation with Guido Van Rossum,
+[00:00:02] his second time on this podcast.
+[00:00:04] He is the creator of the Python programming language
+[00:00:07] and is Python's Emeritus BDFL,
+[00:00:11] Benevolent Dictator for Life.
+[00:00:14] And now a quick few second mention of each sponsor.
+[00:00:17] Check them out in the description.
+[00:00:19] It's the best way to support this podcast.
+[00:00:21] We got GiveDirectly for philanthropy,
+[00:00:24] EightSleep for naps,
+[00:00:26] Fundrise for real estate investing,
+[00:00:28] InsideTracker for Biodata,
+[00:00:30] and Athletic Greens for nutritional health.
+[00:00:33] Choose wisely, my friends.
+[00:00:35] And now, onto the full ad reads.
+[00:00:36] As always, no ads in the middle.
+[00:00:38] I try to make these interesting,
+[00:00:39] but if you skip them,
+[00:00:41] please still check out our sponsors.
+[00:00:42] I enjoy their stuff.
+[00:00:44] Maybe you will too.
+[00:00:46] This show is brought to you by GiveDirectly,
+[00:00:50] a nonprofit that lets you send cash
+[00:00:52] directly to the people that need it.
+[00:00:54] GiveDirectly donors include previous guests
+[00:00:56] of this podcast, Jack Dorsey, Elon Musk, Vitalik Buterin, all of whom happen to be,
+[00:01:04] actually not Jack, Jack only has been on once, but I'm pretty sure he's going to be on again
+[00:01:11] many more times. He's a fascinating human being. Anyway, Elon too, he'll be back on soon. And of
+[00:01:17] course, Vitalik as well, after the merge. Anyway, all of that to say that the idea of giving directly
+[00:01:26] to the people that need it
+[00:01:27] is actually a really powerful way to help people.
+[00:01:32] There's a lot of science,
+[00:01:33] there's a lot of studies behind it
+[00:01:34] that showed that getting cash directly
+[00:01:37] to the people that need it
+[00:01:38] is actually the best way to help them.
+[00:01:39] So I think a lot of philanthropy
+[00:01:41] is based on the idea
+[00:01:42] that you could have a lot of middlemen
+[00:01:44] and you kind of fund that chain
+[00:01:46] that's able to optimally redistribute the funding.
+[00:01:51] And okay, there might be some interesting aspects
+[00:01:53] to that idea,
+[00:01:54] but what I think is especially interesting
+[00:01:55] is that when you remove all of those middlemen
+[00:01:59] and you give directly to the people that need it,
+[00:02:01] it's actually really effective.
+[00:02:03] I frankly love that idea.
+[00:02:05] You can visit givedirectly.org slash Lex to learn more
+[00:02:09] and send cash directly to someone living in extreme poverty.
+[00:02:13] That's givedirectly.org slash Lex.
+[00:02:17] This episode is also brought to you by 8sleep
+[00:02:19] and its new Pod 3 mattress.
+[00:02:23] I love taking naps.
+[00:02:24] I got very little sleep last night. I just had a crazy pile of tasks to finish. And I had a crazy busy day today. So after I'm done recording these very words that I'm speaking to you, I'm going to go lay down on an eight sleep bed, cold mattress, warm blanket.
+[00:02:46] and I'm going to pass out for 20, 25, 30 minutes
+[00:02:51] and I'm going to, as opposed to feeling a little bit tired,
+[00:02:56] a little bit mentally exhausted,
+[00:02:59] maybe a little bit not so motivated to do work,
+[00:03:03] I'm going to feel like a new human being,
+[00:03:06] excited to get right back into the trenches of programming
+[00:03:09] and taking on the rest of the day,
+[00:03:12] just powering through, super productive.
+[00:03:14] All of that thank you to a comfortable, enriching, joyful nap.
+[00:03:22] Check it out and get special holiday savings of up to $400 when you go to 8sleep.com slash lex.
+[00:03:31] This episode is also brought to you by Fondrise, spelled F-U-N-D-R-I-S-E.
+[00:03:38] It's a platform that allows you to invest in private real estate.
+[00:03:42] As you know, looking at different markets and investment opportunities and all the crazy financial stuff that's going out there in the world, I think it's a good idea to diversify.
+[00:03:56] And that's why private real estate is an interesting place to diversify in.
+[00:04:02] And of course, when you do that kind of diversification, you should be using the services that make it super easy.
+[00:04:07] You don't need to be an expert in what's required in this kind of investment.
+[00:04:13] You don't need to go through super complicated paperwork and so on.
+[00:04:17] They vet everything for you.
+[00:04:19] They figure out what are good real estate projects to invest in and make it super easy
+[00:04:24] for you to do so.
+[00:04:26] Over 150,000 investors use it.
+[00:04:29] Check it out.
+[00:04:30] It takes just a few minutes to get started at fundrise.com slash lex.
+[00:04:35] this show is also brought to you by inside tracker a service i use to track biological
+[00:04:42] data that comes from my body is fed in as the raw signal into machine learning algorithms
+[00:04:47] the dna data fitness tracker data blood data all that kind of stuff goes into the machine
+[00:04:53] learning algorithm and gives a prediction a recommendation about what i should do with my
+[00:04:59] diet and lifestyle changes. This is obviously the early steps in what will make the 21st century
+[00:05:07] incredible, which is the personalization, the depersonalization. Both medicine, lifestyle,
+[00:05:15] diet, everything, career choices, mentorship, everything should be coming from rich,
+[00:05:21] raw signal coming from your body. Maybe one day coming from your brain. If you have BCIs,
+[00:05:26] is brain-computer interfaces like Neuralink operating.
+[00:05:29] This is such an exciting future.
+[00:05:31] So I'm a huge supporter of this kind of future.
+[00:05:34] If it's done right, if it's done in a way that respects people's privacy
+[00:05:37] and people's rights, this is really, really a great way
+[00:05:41] to help individuals optimize their life.
+[00:05:44] And get special savings for a limited time
+[00:05:46] when you go to insidetracker.com.
+[00:05:50] This show is also brought to you by Athletic Greens,
+[00:05:53] and it's AG1 drink, which is an all-in-one daily drink
+[00:05:57] to support better health and peak performance.
+[00:06:00] It's my Zen temple that I return to twice a day.
+[00:06:06] After a cup of coffee, it's the first thing I drink every day.
+[00:06:09] I also drink it after a long run.
+[00:06:12] And it gives me a certainty
+[00:06:15] that I have all my nutritional bases covered.
+[00:06:19] So all the crazy kind of diet stuff I'm doing,
+[00:06:21] if I'm fasting, if I'm doing one meal a day,
+[00:06:24] if I'm doing carnivore, just a low carb,
+[00:06:26] all that kind of stuff.
+[00:06:27] Or if I'm fasting for multiple days,
+[00:06:29] or if I'm doing crazy stretches of work or exercise.
+[00:06:36] So both the mental and the physical fatigue,
+[00:06:38] everything I'm doing to my body
+[00:06:41] in terms of challenging it,
+[00:06:42] I know I have that basis covered.
+[00:06:45] And so it's like a multivitamin,
+[00:06:47] but amazing multivitamin.
+[00:06:49] I highly, highly recommend it.
+[00:06:51] And plus, it also tastes good.
+[00:06:53] They'll give you one month supply of fish oil
+[00:06:55] when you sign up at athleticgreens.com slash Lex.
+[00:07:00] This is the Lex Friedman podcast.
+[00:07:03] To support it, please check out our sponsors in the description.
+[00:07:06] And now, dear friends, here's Guido Van Rassum.
+[00:07:19] Python 3.11 is coming out very soon.
+[00:07:30] In it, cPython claimed to be 10 to 60% faster.
+[00:07:35] How'd you pull that off?
+[00:07:36] And what's cPython?
+[00:07:38] cPython is the last Python implementation standing,
+[00:07:41] also the first one that was ever created.
+[00:07:43] The original Python implementation that I started over 30 years ago.
+[00:07:47] So what does it mean that Python, the programming language, is implemented in another programming language called C?
+[00:07:54] What kind of audience do you have in mind here?
+[00:07:57] People who know programming?
+[00:07:58] No, there's somebody on a boat that's into fishing and they've never heard about programming, but also some world-class programmers.
+[00:08:05] You're going to have to speak to both.
+[00:08:06] Imagine a boat with two people.
+[00:08:08] One of them has not heard about programming and is really into fishing.
+[00:08:11] and the other one is like an incredible Silicon Valley programmer
+[00:08:17] that's programmed in everything.
+[00:08:19] C, C++, Python, Rust, Java.
+[00:08:22] He knows the entire history of programming languages,
+[00:08:24] so you're going to have to speak to both.
+[00:08:26] I imagine that boat in the middle of the ocean.
+[00:08:28] Yes.
+[00:08:29] I'm going to please the guy who knows how to fish first.
+[00:08:32] Yes, please.
+[00:08:34] He seems like the most useful in the middle of the ocean.
+[00:08:37] You've got to make him happen.
+[00:08:39] I'm sure he has a cell phone.
+[00:08:40] So he's probably very suspicious about what goes on in that cell phone,
+[00:08:45] but he must have heard that inside a cell phone is a tiny computer.
+[00:08:49] And a programming language is computer code that tells the computer what to do.
+[00:08:54] It's a very low-level language.
+[00:08:58] It's zeros and ones, and then there's assembly, and then...
+[00:09:01] Oh, yeah, we don't talk about these really low levels
+[00:09:05] because those just confuse people.
+[00:09:07] I mean, when we're talking about human language, we're not usually talking about vocal tracts and how you position your tongue.
+[00:09:15] I was talking yesterday about how when you have a Chinese person and they speak English, this is a bit of a stereotype.
+[00:09:24] They often don't know.
+[00:09:26] They can't seem to make the difference well between an L and an R.
+[00:09:30] And I have a theory about that, and I've never checked this with linguists, that it probably has to do with the fact that in Chinese there is not really a difference.
+[00:09:43] And it could be that there are regional variations in how native Chinese speakers pronounce that one sound that sounds like L to some of them, like R to others.
+[00:09:56] So it's both the sounds you produce with your mouth throughout the history of your life and what you're used to listening to.
+[00:10:04] I mean, every language has that.
+[00:10:05] Russian has the Slavic languages have sounds like the letters.
+[00:10:11] Like Americans or English speakers don't seem to know the sound.
+[00:10:18] They seem uncomfortable with that sound.
+[00:10:21] Yeah.
+[00:10:21] Oh, yes.
+[00:10:23] Okay.
+[00:10:23] So we're not going to the shapes of tongues and the sounds that the mouth can make.
+[00:10:28] Fine.
+[00:10:29] And similarly, we're not going into the ones and zeros or machine language.
+[00:10:33] I would say a programming language is a list of instructions like a cookbook recipe that
+[00:10:41] sort of tells you how to do a certain thing.
+[00:10:44] Like make a sandwich.
+[00:10:45] Well, acquire a loaf of bread, cut it in slices, take two slices, put mud on it.
+[00:10:53] mustard on one, put jelly on the other or something,
+[00:10:57] then add the meat, then add the cheese.
+[00:11:00] I've heard that science teachers can actually do great stuff
+[00:11:05] with recipes like that and trying to interpret
+[00:11:08] their students' instructions incorrectly
+[00:11:10] until the students are completely unambiguous about it.
+[00:11:15] With language, see, that's the difference
+[00:11:16] between natural languages and programming languages.
+[00:11:19] I think ambiguity is a feature, not a bug in human spoken languages.
+[00:11:26] Like that's the dance of communication between humans.
+[00:11:31] Well, for lawyers, ambiguity certainly is a feature.
+[00:11:36] For plenty of other cases, the ambiguity is not much of a feature, but we work around it, of course.
+[00:11:45] What's more important is context.
+[00:11:48] So with context, the precision of the statement becomes more and more concrete, right?
+[00:11:54] But, you know, when you say, I love you to a person that matters a lot to you,
+[00:11:59] the person doesn't try to compile that statement and return an error saying,
+[00:12:03] please define love, right?
+[00:12:06] No, but I imagine that my wife and my son interpret it very differently.
+[00:12:12] Yes.
+[00:12:13] Even though it's the same three words.
+[00:12:15] But imprecisely still.
+[00:12:16] Oh, for sure.
+[00:12:19] Lawyers have a lot of follow-up questions for you.
+[00:12:22] Nevertheless, the context is already different in that case.
+[00:12:25] Yes, fair enough.
+[00:12:26] So that's a programming language,
+[00:12:29] is ability to unambiguously state a recipe.
+[00:12:35] Actually, let's go back.
+[00:12:37] Let's go to Pep8.
+[00:12:38] You go through in Pep8, the style guy for Python code,
+[00:12:42] some ideas of what this language should look like, feel like, read like.
+[00:12:48] And the big idea there is that code readability counts.
+[00:12:52] What does that mean to you?
+[00:12:53] And how do we achieve it?
+[00:12:54] So this recipe should be readable.
+[00:12:56] That's a thing between programmers.
+[00:12:59] Because on the one hand, we always explain the concept of programming language as computers
+[00:13:06] need instructions and computers are very dumb and they need very precise instructions because
+[00:13:12] they don't have much context in in in fact they have lots of context but their their context is
+[00:13:18] very different but what we've seen emerge during the development of software starting in the
+[00:13:26] probably in the late 40s is that software is a very social activity a software developer is not
+[00:13:35] a mad scientist who sits alone in his lab writing brilliant code.
+[00:13:42] Software is developed by teams of people.
+[00:13:46] Even the mad scientist sitting alone in his lab can type fast enough to produce enough
+[00:13:51] code so that by the time he's done with his coding, he still remembers what the first
+[00:13:57] few lines he wrote mean.
+[00:13:59] So even the mad scientist coding alone in his lab would be sort of wise to adopt conventions on how to format the instructions that he gives to the computer.
+[00:14:14] So that the thing is, there is a difference between a cookbook recipe and a computer program.
+[00:14:20] the cookbook recipe the the author of the cookbook writes it once and then it's printed
+[00:14:28] in 100 000 copies and then lots of people in their kitchens try to recreate that recipe that that
+[00:14:35] that particular pie or dish from the recipe and so there the the goal of the cookbook author is
+[00:14:47] to make it clear to the human reader of the recipe,
+[00:14:52] the human amateur chef in most cases.
+[00:14:56] When you're writing a computer program,
+[00:15:01] you have two audiences at once.
+[00:15:04] It needs to tell the computer what to do,
+[00:15:09] but it also is useful if that program is readable by other programmers.
+[00:15:17] Because computer software, unlike the typical recipe for a cherry pie, is so complex that you don't get all of it right at once.
+[00:15:30] You end up with the activity of debugging and you end up with the activity of...
+[00:15:35] So debugging is trying to figure out why your code doesn't run the way you thought it should run.
+[00:15:43] That means broad. It could be stupid little errors or it could be big logical errors.
+[00:15:49] It could be anything.
+[00:15:50] Spiritual.
+[00:15:51] Yeah, it could be anything from a typo to a wrong choice of algorithm to building something that does what you tell it to do, but that's not useful.
+[00:16:04] Yeah, it seems to work really well 99% of the time, but does weird things 1% of the time on some edge cases.
+[00:16:12] That's pretty much all software nowadays.
+[00:16:15] All good software, right?
+[00:16:16] Well, yeah, for bad software.
+[00:16:19] That 99 goes down a lot.
+[00:16:21] But it's not just about the complexity of the program.
+[00:16:24] Like you said, it is a social endeavor in that you're constantly improving that recipe for the cherry pie.
+[00:16:33] But you're in a group of people improving that recipe.
+[00:16:37] or the mad scientist is improving the recipe that he created a year ago
+[00:16:43] and making it better or adding something.
+[00:16:48] He decides that he wants, I don't know,
+[00:16:51] he wants some decoration on his pie or icing.
+[00:16:54] So there's broad philosophical things and there's specific advice on style.
+[00:17:00] So first of all, the thing that people first experience when they look at Python,
+[00:17:04] it is very readable.
+[00:17:07] but there's also like a spatial structure to it.
+[00:17:11] Can you explain the indentation style of Python
+[00:17:14] and what is the magic to it?
+[00:17:17] Spaces are important for readability of any kind of text.
+[00:17:21] If you take a cookbook recipe
+[00:17:24] and you remove all the sort of,
+[00:17:29] all the bullets and other markup
+[00:17:32] and you just crunch all the text together,
+[00:17:35] maybe you leave the spaces between the words,
+[00:17:37] but that's all you leave.
+[00:17:40] When you're in the kitchen trying to figure out,
+[00:17:43] oh, what are the ingredients and what are the steps
+[00:17:45] and where does this step end and the next step begin,
+[00:17:50] you're going to have a hard time
+[00:17:51] if it's just one solid block of text.
+[00:17:54] On the other hand, what a typical cookbook does
+[00:17:58] if the paper is not too expensive,
+[00:18:01] each recipe starts on its own page.
+[00:18:04] Maybe there's a picture next to it.
+[00:18:05] The list of ingredients comes first.
+[00:18:09] There's a standard notation.
+[00:18:12] There's shortcuts so that you don't have to sort of write two sentences on how you have to cut the onion because there are only three ways that people ever cut onions in a kitchen.
+[00:18:24] Small, medium, and in slices.
+[00:18:26] Or something like that.
+[00:18:28] Right.
+[00:18:29] None of my examples make any sense to real cooks, of course.
+[00:18:32] Yeah.
+[00:18:33] Yeah, we're talking to programmers with the metaphor of cooking.
+[00:18:38] I love it.
+[00:18:39] But there is a strictness to the spacing that Python defines.
+[00:18:43] So there's some looser things, some stricter things,
+[00:18:47] but the four spaces for the indentation is really interesting.
+[00:18:52] It really defines what the language looks and feels like.
+[00:18:57] Because indentation, sort of taking a block of text and then having inside that block of text a smaller block of text that is indented further as sort of a group, it's like you have a bulleted list in a complex business document and inside some of the bullets are other bulleted lists.
+[00:19:21] You will indent those too.
+[00:19:22] If each bulleted list is indented several inches, then at two levels deep, there's no space left on the page to put any of the words of the text.
+[00:19:34] So you can't indent too far.
+[00:19:35] On the other hand, if you don't indent at all, you can't tell whether something is a top-level bullet or a second-level bullet or a third-level bullet.
+[00:19:44] So you have to have some compromise and based on ancient conventions and the sort of the typical width of a computer screen in the 80s and all sorts of things sort of.
+[00:20:03] We came up with sort of four spaces as a compromise.
+[00:20:06] I mean, there are large groups of people who code with two spaces per indent level.
+[00:20:16] For example, the Google style guide, all the Google Python code, and I think also all the Google C++ code is indented with only two spaces per block.
+[00:20:25] If you're not used to that, it's harder to, at a glance, understand the code because the high-level structure is determined by the indentation.
+[00:20:38] On the other hand, there are other programming languages where the indentation is eight spaces or a whole tap-stop in classic Unix.
+[00:20:48] To me, that looks weird because after three indent levels, you've got no room left.
+[00:20:55] Well, there's some languages where the indentation is a recommendation.
+[00:21:00] It's a stylistic one.
+[00:21:01] The code compiles even without any indentation.
+[00:21:05] And then Python really, indentation is a fundamental part of the language, right?
+[00:21:10] It doesn't have to be four spaces.
+[00:21:12] So you can code Python with two spaces per block or six spaces or 12 if you really want to go wild.
+[00:21:21] But sort of everything that belongs to the same block needs to be indented the same way.
+[00:21:30] In practice, in most other languages, people recommend doing that anyway.
+[00:21:34] If you look at C or Rust or C++, all those languages, Java, don't have a requirement of indentation.
+[00:21:45] but except in extreme cases they're just as anal about having their code properly indented
+[00:21:54] so any ide that the syntax highlighting that works with java or c plus plus they will yell at you
+[00:22:02] aggressively if you don't do proper indentation they'd suggest the proper indentation for you
+[00:22:09] like uh in c you type a few words and then you type a curly brace which there is their notion of
+[00:22:17] sort of begin an indented block yeah uh then you hit return and then it automatically indents four
+[00:22:25] or eight spaces depending on your style preferences or how your editor is configured
+[00:22:30] was there a possible universe in which you considered having braces in python absolutely
+[00:22:37] What was it, 60-40, 70-30 in your head?
+[00:22:43] What was the trade-off?
+[00:22:44] For a long time, I was actually convinced that the indentation was just better.
+[00:22:53] Without context, I would still claim that indentation is better.
+[00:23:01] It reduces clutter.
+[00:23:03] However, as I started to say earlier, context is almost everything.
+[00:23:09] And in the context of coding, most programmers are familiar with multiple languages, even if they're only good at one or two.
+[00:23:19] and apart from Python and maybe Fortran
+[00:23:23] I don't know how that's written these days anymore
+[00:23:25] but all the other languages
+[00:23:27] Java, Rust, C, C++, JavaScript, TypeScript, Perl
+[00:23:32] are all using curly braces to sort of indicate blocks
+[00:23:39] and so Python is the odd one out
+[00:23:41] So it's a radical idea
+[00:23:43] do you still, as a radical renegade revolutionary
+[00:23:47] do you still stand behind this idea of indentation versus braces?
+[00:23:53] Can you dig into it a little bit more,
+[00:23:56] why you still stand behind indentation?
+[00:24:00] Because context is not the whole story.
+[00:24:03] History, in a sense, provides more context.
+[00:24:07] So for Python, there's no chance that we can switch.
+[00:24:13] Python is using curly braces for something else.
+[00:24:17] dictionaries mostly we would get in trouble if we wanted to switch just like you couldn't
+[00:24:23] redefine c to use indentation even if you agree that it that indentation sort of
+[00:24:31] in a greenfield environment would be better you can't change that kind of thing in a language
+[00:24:39] yeah it's hard enough to reach agreement over over much more minor details maybe i mean in the past
+[00:24:47] in Python, we did have a big debate about tabs versus spaces and four spaces versus fewer or more.
+[00:24:54] And we sort of came up with a recommended standard and sort of options for people who want to be
+[00:25:02] different. But yes, I guess the thought experiment I'd like you to consider is if you could travel
+[00:25:10] back through time when the compatibility is not an issue, and you start a Python all over again.
+[00:25:18] Can you make the case for indentation still? Well, it frees up a pair of matched brackets
+[00:25:27] of which there are never enough in the world for other purposes. It really makes the language
+[00:25:34] slightly sort of easier to grasp for people who don't already know another programming language.
+[00:25:46] Because sort of one of the things, and I mostly got this from my mentors who
+[00:25:52] taught me programming language design in the earlier 80s, when you're teaching programming
+[00:25:59] for the total newbie who has not coded before,
+[00:26:07] not in any other language.
+[00:26:10] A whole bunch of concepts in programming are very alien
+[00:26:15] or sort of new and maybe very interesting,
+[00:26:21] but also distracting and confusing.
+[00:26:24] And there are many different things you have to learn.
+[00:26:26] And you have to sort of, in a typical 13-week programming course, you have to, if it's like really learning to program from scratch, you have to cover algorithms, you have to cover data structures, you have to cover syntax, you have to cover variables, loops, functions, recursion, classes, expressions, operators.
+[00:26:53] There are so many concepts if you can spend a little less time having to worry about the syntax.
+[00:27:05] The classic example was often, oh, the compiler complains every time I put a semicolon in the wrong place or I forget to put a semicolon.
+[00:27:19] Python doesn't have semicolons in that sense.
+[00:27:22] so you can't forget them and you are also not sort of misled into putting them where they don't
+[00:27:30] belong because you don't learn about them in the first place the flip side of that is forcing the
+[00:27:37] strictness onto the beginning programmer to teach them that programming is um values attention to
+[00:27:45] details you don't get to just write the way you write in english many of other details that they
+[00:27:49] have to pay attention to.
+[00:27:51] So I think they'll still get the message
+[00:27:53] about paying attention to details.
+[00:27:57] The interesting design choice,
+[00:27:58] so I still program quite a bit in PHP,
+[00:28:01] and I'm sure there's other languages like this,
+[00:28:03] but the dollar sign before a variable,
+[00:28:06] that was always an annoying thing for me.
+[00:28:10] It didn't quite fit into my understanding
+[00:28:13] of why this is good for a programming language.
+[00:28:15] I'm not sure if you ever thought about that one.
+[00:28:18] that is a historical thing there is a whole lineage of programming languages php is one
+[00:28:27] pearl was one the unique shell uh is one of the oldest or all the different shells
+[00:28:35] the dollar was invented for that purpose because the very earliest shells had a notion of scripting
+[00:28:45] but they did not have a notion of parameterizing the scripting.
+[00:28:49] Right.
+[00:28:50] And so a script is just a few lines of text
+[00:28:53] where each line of text is a command
+[00:28:56] that is read by a very primitive command processor
+[00:29:00] that then sort of takes the first word on the line
+[00:29:04] as the name of a program
+[00:29:05] and passes all the rest of the line as text into the program
+[00:29:12] for the program to figure out what to do with as arguments.
+[00:29:17] And so by the time scripting was slightly more mature
+[00:29:21] than the very first script,
+[00:29:23] there was a convention that just like the first word
+[00:29:28] on the line is the name of the program,
+[00:29:32] the following words could be names of files.
+[00:29:36] input.text, output.html, things like that.
+[00:29:43] The next thing that happens is,
+[00:29:46] oh, it would actually be really nice
+[00:29:48] if we could have variables
+[00:29:50] and especially parameters for scripts.
+[00:29:53] Parameters are usually what starts this process.
+[00:29:57] But now you have a problem
+[00:29:58] because you can't just say
+[00:30:01] the parameters are x, y, and z.
+[00:30:04] and so now we call, say, let's say x is the input file
+[00:30:09] and y is the output file and let's forget about z for now.
+[00:30:13] I have my program and I write program xy.
+[00:30:17] Well, that already has a meaning because that presumably means
+[00:30:20] x itself is the file.
+[00:30:24] It's a file name.
+[00:30:26] It's not a variable name.
+[00:30:27] and so the inventors of of things like the unique shell and i'm sure job command language
+[00:30:36] in at ibm before that uh had to use something that made it clear to the script processor
+[00:30:46] here is an x that is not actually the name of a file which you just pass through to the
+[00:30:54] to the program you're running,
+[00:30:57] here is an X that is the name of a variable.
+[00:31:00] And when you're writing a script processor,
+[00:31:04] you try to keep it as simple as possible.
+[00:31:08] Because certainly in the 50s and 60s,
+[00:31:12] the thing that interprets the script
+[00:31:15] was itself a very,
+[00:31:16] had to be a very small program
+[00:31:18] because it had to fit in a very small part of memory.
+[00:31:22] And so saying,
+[00:31:23] oh, just look at each character.
+[00:31:26] And if you see a dollar sign,
+[00:31:28] you jump to another section of the code
+[00:31:30] and then you gobble up characters,
+[00:31:32] say, until the next space or something.
+[00:31:34] And you say, that's the variable name.
+[00:31:38] And so it was sort of invented
+[00:31:41] as a clever way to make parsing of things
+[00:31:47] that contain both variable and fixed parts
+[00:31:50] very easy in a very simple script processor.
+[00:31:55] It also helps, even then, it also helps the human author
+[00:32:00] and the human reader of the script to quickly see,
+[00:32:06] oh, 20 lines down in the script, I see a reference to XYZ.
+[00:32:11] Oh, it has a dollar in front of it.
+[00:32:13] So now we know that XYZ must be one of the parameters of the script.
+[00:32:17] Well, this is fascinating.
+[00:32:18] several things to say, which is the leftovers from the simple script processor languages
+[00:32:24] are now in code bases, like behind Facebook or behind most of the backend. I think PHP
+[00:32:30] probably still runs most of the backend of the internet.
+[00:32:33] Oh, yeah. Yeah. I think there's a lot of it in Wikipedia too, for example.
+[00:32:37] Yeah.
+[00:32:37] It's funny that those decisions are not funny. It's fascinating that those decisions
+[00:32:41] permeate through time.
+[00:32:43] just like biological systems right i mean that the sort of the inner workings of dna
+[00:32:51] have been stable for well i don't know how long it was like 300 million years half a billion years
+[00:32:58] yeah and there there are all sorts of weird quirks there that don't make a lot of sense if
+[00:33:05] you were to design a system like self-replicating molecules from scratch well that system has a lot
+[00:33:12] of interesting resilience.
+[00:33:14] It has redundancy that results,
+[00:33:18] like it messes up in interesting ways
+[00:33:20] that still is resilient
+[00:33:21] when you look at the system level of the organism.
+[00:33:25] Code doesn't necessarily have that,
+[00:33:28] a computer programming code.
+[00:33:30] You'd be surprised
+[00:33:32] how much resilience modern code has.
+[00:33:36] I mean, if you look at the number of bugs
+[00:33:39] per line of code,
+[00:33:40] even in very well-tested code
+[00:33:45] that in practice works just fine.
+[00:33:48] There are actually lots of things that don't work fine.
+[00:33:53] And there are error-correcting
+[00:33:56] or self-correcting mechanisms at many levels.
+[00:33:59] Including probably the user of the code.
+[00:34:02] Well, in the end, the user who sort of is told,
+[00:34:06] well, you got to reboot your PC
+[00:34:08] is part of that system.
+[00:34:11] And a slightly less drastic thing is reload the page,
+[00:34:16] which we all know how to do without thinking about it
+[00:34:21] when something weird happens.
+[00:34:23] You try to reload a few times before you say,
+[00:34:25] oh, there's something really weird.
+[00:34:27] Okay, or try to click the button again
+[00:34:29] if the first time didn't work.
+[00:34:31] Well, yeah, we should all have learned not to do that
+[00:34:35] because that's probably just going to turn the light back off.
+[00:34:39] Yeah, true.
+[00:34:39] So do it three times.
+[00:34:41] That's the right lesson.
+[00:34:42] So, and I wonder how many people actually like the dollar sign.
+[00:34:49] Like you said, it is documentation.
+[00:34:51] So to me, it's whatever the opposite of syntactic sugar is, syntactic poison.
+[00:34:57] To me, it is such a pain in the ass that I have to type in a dollar sign.
+[00:35:02] Also super error prone.
+[00:35:04] So it's not self-documenting.
+[00:35:06] It's like a bug-generating thing.
+[00:35:09] It is a kind of documentation that's the pro,
+[00:35:11] and the con is it's a source of a lot of bugs.
+[00:35:14] But actually, I have to ask you,
+[00:35:16] this is a really interesting idea of bugs per line of code.
+[00:35:20] If you look at all the computer systems out there,
+[00:35:23] from the code that runs nuclear weapons
+[00:35:26] to the code that runs all the amazing companies
+[00:35:29] that you've been involved with and not,
+[00:35:32] the code that runs Twitter and Facebook and Dropbox and Google and Microsoft,
+[00:35:37] Windows and so on.
+[00:35:39] And we laid out, wouldn't that be a cool table?
+[00:35:45] Bugs per line of code.
+[00:35:47] And let's put actual companies aside.
+[00:35:51] Do you think we'd be surprised by the number we see there for all these companies?
+[00:35:55] That depends on whether you've ever read about research that's been done in this area.
+[00:36:02] before. And I don't know, the last time I saw some research like that, there was probably in
+[00:36:11] the 90s, and the research might have been done in the 80s. But the conclusion was across a wide
+[00:36:21] range of different software, different languages, different companies, different development styles,
+[00:36:29] the number of bugs is always,
+[00:36:34] I think it's in the order of about one bug per thousand lines
+[00:36:37] in sort of mature software that is considered as good as it gets.
+[00:36:45] Can I give you some facts here?
+[00:36:47] There's a lot of good papers.
+[00:36:49] So you said mature software, right?
+[00:36:51] So here's a report from a programming analytics company.
+[00:36:58] Now this is from a developer perspective
+[00:37:01] Let me just say what it says
+[00:37:03] Because this is very weird and surprising
+[00:37:05] On average, a developer
+[00:37:07] Creates 70 bugs per
+[00:37:09] 1,000 lines of code
+[00:37:10] 15 bugs per 1,000
+[00:37:13] Lines of code find their way to the customers
+[00:37:15] This is in software they've analyzed
+[00:37:18] Oh, I was wrong by an order
+[00:37:20] Fixing a bug takes
+[00:37:23] 30 times longer than writing a line of code
+[00:37:26] That I can believe
+[00:37:27] 75% of a developer's time is spent on debugging.
+[00:37:32] That's for an average developer.
+[00:37:34] They analyze this 1,500 hours a year.
+[00:37:40] In the US alone, $113 billion is spent annually on identifying and fixing bugs.
+[00:37:48] And I imagine this is marketing literature for someone who claims to have a golden bullet
+[00:37:53] or a silver bullet that makes all that investment
+[00:37:57] in fixing bugs go away.
+[00:37:59] But that is usually not going to,
+[00:38:03] that's not going to happen.
+[00:38:04] Well, they're, I mean,
+[00:38:05] they're referencing a lot of stuff, of course,
+[00:38:07] but it is a page that is, you know,
+[00:38:10] there's a contact us button at the bottom.
+[00:38:13] Presumably, if you just spend a little bit less
+[00:38:16] than a hundred billion dollars,
+[00:38:18] we're willing to solve the problem for you.
+[00:38:21] Right.
+[00:38:21] And there's also a report on Stack Exchange and Stack Overflow on the exact same topic.
+[00:38:26] But when I open it up at the moment, the page says Stack Overflow is currently offline for maintenance.
+[00:38:31] Oh, that is ironic.
+[00:38:33] Yes.
+[00:38:33] By the way, their error page is awesome.
+[00:38:35] Anyway, I mean, can you believe that number of bugs?
+[00:38:40] Oh, absolutely.
+[00:38:41] Isn't that scary?
+[00:38:42] That's 70 bugs per 1,000 lines of code.
+[00:38:45] So even 10 bugs per 1,000 lines of code.
+[00:38:47] Well, that's about one bug every 15 lines.
+[00:38:50] and that's when you're first typing it in.
+[00:38:53] Yeah, from a developer, but how many bugs are going to be found
+[00:38:57] if you're typing it in?
+[00:39:00] Well, the development process is extremely iterative.
+[00:39:04] Typically, you don't make a plan for what software
+[00:39:07] you're going to release a year from now
+[00:39:09] and work out all the details
+[00:39:13] because actually all the details themselves consist.
+[00:39:18] They sort of compose a program.
+[00:39:20] and that being a program,
+[00:39:24] all your plans will have bugs in them too
+[00:39:26] and inaccuracies.
+[00:39:29] But what you actually do is
+[00:39:32] you do a bunch of typing
+[00:39:35] and I'm actually really,
+[00:39:37] I'm a really bad typist
+[00:39:39] that just,
+[00:39:41] I've never learned to type with 10 fingers.
+[00:39:44] How many do you use?
+[00:39:46] Well, I use all 10 of them,
+[00:39:48] but not very well.
+[00:39:49] but i i never i never took a typing class and i never sort of corrected that so the first time i
+[00:39:55] i seriously learned i i had to learn the layout of a qwerty keyboard was actually in college
+[00:40:03] in my first programming classes where we used punch cards and so with my two fingers i sort of
+[00:40:12] packed out my code watch anyone give you a little coding demonstration they'll have to produce like
+[00:40:23] four lines of code and now see how many times they use the backspace key yeah because they
+[00:40:31] made a mistake and and and some people especially when when someone else is looking
+[00:40:37] will backspace over 20, 30, 40 characters
+[00:40:43] to fix a typo earlier in a line.
+[00:40:46] If you're slightly more experienced,
+[00:40:50] of course, you use your arrow buttons to go
+[00:40:52] or your mouse to,
+[00:40:53] but the mouse is usually slower than the arrows.
+[00:40:57] But a lot of people,
+[00:40:59] when they type a 20-character word,
+[00:41:02] which is not unusual,
+[00:41:03] and they realize they made a mistake at the start of the word.
+[00:41:08] They backspace over the whole thing and then retype it.
+[00:41:11] And sometimes it takes three, four times to get it right.
+[00:41:14] So I don't know what your definition of bug is.
+[00:41:19] Arguably, mistyping a word and then correcting it immediately is not a bug.
+[00:41:25] On the other hand, you already do sort of lose time.
+[00:41:29] and every once in a while there's sort of a typo
+[00:41:33] that you don't get in that process.
+[00:41:37] And now you've typed like 10 lines of code
+[00:41:40] and somewhere in the middle of it,
+[00:41:42] you don't know where yet, is a typo
+[00:41:45] or maybe a thinko where you forgot
+[00:41:48] that you had to initialize a variable or something.
+[00:41:52] But those are two different things.
+[00:41:53] And I would say, yes, you have to actually run the code
+[00:41:55] to discover that typo.
+[00:41:57] But forgetting to initialize a variable
+[00:41:59] is a fundamentally different thing
+[00:42:02] because that thing can go undiscovered.
+[00:42:05] That depends on the language.
+[00:42:06] In Python, it will not.
+[00:42:07] Right.
+[00:42:08] And sort of modern compilers are usually pretty good
+[00:42:11] at catching that, even for C.
+[00:42:14] So for that specific thing, but actually deeper,
+[00:42:18] there might be another variable that has initialized,
+[00:42:22] but logically speaking, the one you meant...
+[00:42:25] Related.
+[00:42:26] Yep.
+[00:42:26] it's like named the same, but it's a different thing.
+[00:42:30] And you forgot to initialize whatever,
+[00:42:33] some counter or some basic variable they're using.
+[00:42:36] I can tell that you've coded.
+[00:42:38] Yes.
+[00:42:39] By the way, I should mention that I use a Kinesis keyboard,
+[00:42:42] which has the backspace under the thumb.
+[00:42:45] And one of the biggest reasons I use that keyboard
+[00:42:49] is because you realize in order to use the backspace
+[00:42:53] on a usual keyboard, you have to stretch your pinky out.
+[00:42:56] and like the for most normal keyboards the backspace is under the pinky and so i don't know
+[00:43:05] if people realize the pain they go through in their life because of the backspace key being
+[00:43:11] so far away so with the kinesis it's right under the thumb so you don't have to actually move your
+[00:43:16] hands the backspace and the delete what do you do if you're ever not with your own keyboard and you
+[00:43:23] have to use someone else's PC keyboard that has a standard layout? So first of all, it turns out
+[00:43:29] that you can actually go your whole life always having the keyboard with you. So this, well,
+[00:43:35] except for that, that little tablet that you're using for note-taking right now, right? Yeah. So
+[00:43:40] it's very inefficient note-taking, but I'm not, I'm just looking stuff up. But in most cases,
+[00:43:45] I would be actually using the keyboard here right now. I just don't anticipate, you have to
+[00:43:51] calculate how much typing do you anticipate if i anticipate quite a bit then i'll just i have a
+[00:43:57] keyboard to pull it out and same same with i mean the embarrassing i've accepted being the weirdo
+[00:44:05] that i am but you know when i go on an airplane and i anticipate to do programming or a lot of
+[00:44:11] typing i will have a laptop that will pull out a kinesis keyboard in addition to the laptop
+[00:44:18] up and it's just who i am you have to you have to accept who you are um but also it's a you know
+[00:44:24] for a lot of people for me certainly there's a comfort space where there's a certain kind of
+[00:44:31] setups that are um maximize productivity and um it's like some people have a warm blanket that
+[00:44:38] they like when they watch a movie i like the kinesis keyboard takes me to a a place of focus
+[00:44:45] And I still mostly, I'm trying to make sure I use the state-of-the-art IDEs for everything, but my comfort place, just like the Kinesis keyboard, is still Emacs.
+[00:44:56] so i still use i still i mean that's one of some of the debates i have with myself
+[00:45:06] about everything from a technology perspective is how much to hold on to the tools you're
+[00:45:12] comfortable with versus how much to invest in using modern tools and the signal that the
+[00:45:18] communities provide you with is the noisy one because a lot of people year to year get excited
+[00:45:24] about new tools.
+[00:45:25] And you have to make a prediction.
+[00:45:27] Are these tools defining a new generation
+[00:45:30] or something that will transform programming?
+[00:45:32] Or is this just a fad that will pass?
+[00:45:35] Certainly with JavaScript frameworks
+[00:45:38] and front-end and back-end of the web,
+[00:45:41] there's a lot of different styles that came and went.
+[00:45:45] I remember learning, what was it called?
+[00:45:48] ActionScript.
+[00:45:48] I remember for Flash,
+[00:45:51] learning how to program in Flash.
+[00:45:54] learning how to design, do graphic animation,
+[00:45:57] all that kind of stuff with Flash.
+[00:45:58] Same with Java applets.
+[00:46:00] I remember creating quite a lot of Java applets,
+[00:46:02] thinking that this potentially defines the future of the web.
+[00:46:06] And it did not.
+[00:46:07] Well, you know, in most cases like that,
+[00:46:09] the particular technology eventually gets replaced.
+[00:46:15] But many of the concepts that the technology introduced
+[00:46:21] or made accessible first are preserved, of course.
+[00:46:28] Because, yeah, we're not using Java applets anymore,
+[00:46:31] but the notion of reactive web pages
+[00:46:34] that sort of contain little bits of code
+[00:46:38] that respond directly to something you do,
+[00:46:43] like pressing a button or a link or hovering even,
+[00:46:47] has certainly not gone away.
+[00:46:49] And that those animations that were made painfully complicated with Flash, I mean, Flash was an innovation when it first came up.
+[00:47:02] And when it was replaced by JavaScript equivalents stuff, it was a somewhat better way to do animations, but those animations are still there.
+[00:47:14] Not all of them, but sort of, again, there is an evolution and so often with technology that the sort of the technology that was eventually thrown away or replaced was still essential to sort of get started.
+[00:47:35] There wouldn't be jet planes without propeller planes, I bet you.
+[00:47:39] but from a user perspective, yes, from the feature set, yes.
+[00:47:45] But I, from a programmer perspective,
+[00:47:48] it feels like all the time I've spent with ActionScript,
+[00:47:55] all the time I've spent with Java on the applet side
+[00:47:58] for the GUI development, I, well, no, Java, I have to push back.
+[00:48:01] That was useful because it transfers,
+[00:48:04] but the Flash doesn't transfer.
+[00:48:06] So some things you learn and invest time in.
+[00:48:08] Yeah, what you learned, the skill you picked up learning ActionScript,
+[00:48:15] was sort of, it was perhaps a super valuable skill at the time you picked it up,
+[00:48:23] if you learned ActionScript early enough.
+[00:48:29] But that skill is no longer in demand.
+[00:48:35] Well, that's the calculation you have to make when you're learning new things.
+[00:48:37] Like today, people start learning programming.
+[00:48:40] Today, I'm trying to see what are the new languages to try, what are the new systems to try, what are the new ideas to try to keep improving.
+[00:48:51] That's why we start when we're young, right?
+[00:48:55] But that seems very true to me, that when you're young, you have your whole life ahead of you and you're allowed to make mistakes.
+[00:49:04] In fact, you should feel encouraged to do a bit of stupid stuff.
+[00:49:11] Try not to get yourself killed or seriously maimed,
+[00:49:14] but try stuff that deviates from what everybody else is doing.
+[00:49:21] And like nine out of 10 times,
+[00:49:24] you'll just learn why everybody else is not doing that,
+[00:49:28] or why everybody else is doing it some other way.
+[00:49:30] And one out of 10 times, you discover something that's better or that somehow works.
+[00:49:39] I mean, there are all sorts of crazy things that were invented by accident, by people trying stuff together.
+[00:49:48] That's great advice to try random stuff, make a lot of mistakes.
+[00:49:52] Once you're married with kids, you're probably going to be a little more risk averse because now there's more at stake.
+[00:49:59] and you've already hopefully had some time where you were experimenting with crazy shit.
+[00:50:05] I like how marriage and kids solidifies their choice of programming language.
+[00:50:09] How does that, the Robert Frost poem with The Road Less Taken,
+[00:50:13] which I think is misinterpreted by most people.
+[00:50:16] But anyway, I feel like the choices you make early on, especially if you go all in,
+[00:50:22] they're going to define the rest of your life's trajectory in a way that,
+[00:50:26] like you basically are picking a camp.
+[00:50:28] So, you know, if you invest a lot in PHP, if you invest a lot in .NET, if you invest a lot in JavaScript, you're going to stick there.
+[00:50:42] That's your life journey.
+[00:50:44] It's very hard to tell.
+[00:50:45] Well, only as far as that technology remains relevant.
+[00:50:51] Yes, yes.
+[00:50:52] I mean, if at age 16, you learn coding in C, and by the time you're 26, C is like a dead language, then there's still time to switch.
+[00:51:09] There's probably some kind of survivor bias or whatever it's called in sort of your observation that you pick a camp because there are many different camps to pick.
+[00:51:21] And if you pick .NET, then you can coast for the rest of your life because that technology is now so ubiquitous, of course, that even if it's bound to die, it's going to take a very long time.
+[00:51:36] Well, for me personally, I had a very difficult and in my own head brave leap that I had to take relevant to our discussion, which is most of my life I programmed in C and C++.
+[00:51:49] and so having that hammer everything looked like a nail so I would literally even do scripting in
+[00:51:58] C++ like I would create programs I do script like things and when I first came to Google and before
+[00:52:06] then it became already before TensorFlow before all of that there was a growing realization that
+[00:52:12] C++ is not the right tool for machine learning we could talk about why that is it's unclear why
+[00:52:18] that is a lot of things has to do with community and culture and how it emerges and stuff like that.
+[00:52:24] But for me, they decided to take the leap to Python, like all out,
+[00:52:29] basically switch completely from C++ except for highly performant robotics applications.
+[00:52:36] There was still a culture of C++ in the space of robotics.
+[00:52:41] That was a big leap.
+[00:52:43] like I had to
+[00:52:45] you know like
+[00:52:45] people have like existential crises
+[00:52:49] or midlife crises or whatever
+[00:52:50] you have to realize
+[00:52:51] almost like walking away from a person you love
+[00:52:55] because I was sure that C++
+[00:52:58] would have to be a lifelong companion
+[00:52:59] for a lot of problems I would want to solve
+[00:53:02] C++ would be there
+[00:53:03] and it was a question to say
+[00:53:04] well that might not be the case
+[00:53:06] because C++ is still one of the most popular languages in the world
+[00:53:10] one of the most used
+[00:53:11] one of the most dependent on
+[00:53:12] it's also still evolving quite a bit i mean that that is not a sort of a fossilizing community
+[00:53:23] yes they they are doing great innovative work actually a lot but yeah the sort of their
+[00:53:28] innovations are hard to follow if you're not already a hardcore c++ user well this was the
+[00:53:35] thing it pulls you in it's a rabbit hole i was a hardcore the all meta programming template
+[00:53:40] programming like i i would start using the modern c++ as it developed right not just the not not
+[00:53:47] just the shared pointer and the garbage collection that's you that makes it easier for you to work
+[00:53:51] with some of the flaws but the detail like the meta programming the the crazy stuff that's that's
+[00:53:57] coming out there but then you have to just empirically look and step back and say what
+[00:54:03] language am I more productive in? Sorry to say, what language do I enjoy my life with more?
+[00:54:12] And readability and able to think through and all that kind of stuff. Those questions are harder to
+[00:54:18] ask when you already have a loved one, which in my case was C++. And then there's Python,
+[00:54:26] like that meme, the grass is greener on the other side. Am I just infatuated with a new fad,
+[00:54:32] new cool thing or is this actually going to make my life better and i think a lot of people
+[00:54:37] face that kind of decision it was a difficult decision for me um when i made it at this time
+[00:54:44] it's an obvious switch if you're into machine learning but at that time it wasn't quite yet
+[00:54:49] so obvious so it was a risk and you know you have the same kind of stuff with um i still because of
+[00:54:56] my connection to WordPress,
+[00:54:58] I still do a lot of back-end programming in PHP.
+[00:55:04] And the question is, you know, Node.js, Python,
+[00:55:07] do you switch back-end to any of those programmings?
+[00:55:11] There's the case for Node.js for me,
+[00:55:13] well, more and more and more of the front-end
+[00:55:16] runs in JavaScript.
+[00:55:19] And fascinating, cool stuff is done in JavaScript.
+[00:55:23] Maybe use the same programming language
+[00:55:24] for the back-end as well.
+[00:55:26] The case for Python for the backend is, well, you're doing so much programming outside of the web in Python, so maybe use Python for the backend.
+[00:55:36] And then the case for PHP, well, most of the web still runs in PHP.
+[00:55:41] You have a lot of experience with PHP.
+[00:55:44] Why fix something that's not broken?
+[00:55:47] Those are my own personal struggles, but I think they reflect the struggles of a lot of people with different programming languages, with different problems they're trying to solve.
+[00:55:55] it's a weird one and there's not a single answer right because depending on how much time you have
+[00:56:02] to learn new stuff where you are in your life what what you're currently working on who you
+[00:56:09] want to work with what communities you like yeah there's not one right choice maybe if you if you
+[00:56:16] sort of if you can look back 20 years you can say well that whole detour through action script was a
+[00:56:23] waste of time but nobody could know that so you can't you can't beat yourself up over that
+[00:56:32] uh you just need to accept that not every choice you make is going to be perfect maybe
+[00:56:40] sort of keep a plan b in the back of your mind uh but don't don't overthink it don't don't try to
+[00:56:50] sort of don't
+[00:56:52] create a spreadsheet with
+[00:56:54] like, where you're trying
+[00:56:56] to estimate, well, if I
+[00:56:58] learn this language, I
+[00:57:00] expect to make X million dollars
+[00:57:02] in a lifetime, and if I learn that
+[00:57:04] language, I expect to
+[00:57:06] make Y million dollars in a lifetime,
+[00:57:09] and which
+[00:57:10] is higher, and which has
+[00:57:12] more risk, and where is the chance that
+[00:57:14] it's like picking a
+[00:57:16] stock.
+[00:57:16] kind of kind of but uh i think with stocks you can do diversifying your investment is good
+[00:57:28] with productivity in life boy that spreadsheet is possible to construct
+[00:57:35] like if you actually carefully analyze what your interests in life are where you think you can
+[00:57:41] maximally impact the world, there really is better and worse choices for programming language.
+[00:57:47] They're not just about the syntax, but about the community, about where you predict the
+[00:57:52] community is headed, what large systems are programmed in that.
+[00:57:57] But can you create that spreadsheet?
+[00:57:59] Because that's sort of, you're mentioning a whole bunch of inputs that go into that
+[00:58:04] spreadsheet where you have to estimate things that are very hard to measure and even harder.
+[00:58:09] I mean, they're hard to measure retroactively, and they're even harder to predict.
+[00:58:15] Like, what is the better community?
+[00:58:18] Well, better is one of those incredibly difficult words.
+[00:58:24] What's better for you is not better for someone else.
+[00:58:26] No, but we're not doing a public speech about what's better.
+[00:58:29] We're doing a personal spiritual journey.
+[00:58:32] I can determine a circle of friends, circle one and circle two,
+[00:58:37] And I can have a bunch of parties with one and a bunch of parties with two and then write down or take a mental note of what made me happier.
+[00:58:46] And that, you know, you have, if you're a machine learning person, you want to say, okay, I want to build a large company that does, that is grounded in machine learning, but also has a sexy interface that has a large impact on the world.
+[00:59:00] What languages do I use?
+[00:59:02] You look at what Facebook is using.
+[00:59:04] You look at what Twitter is using.
+[00:59:05] Then you look at performant more newer languages like Rust,
+[00:59:10] or you look at languages that have taken,
+[00:59:13] that most of the community uses in machine learning space,
+[00:59:16] that's Python.
+[00:59:17] And you can like think through,
+[00:59:18] you can hang out and think through it.
+[00:59:20] And it's always an investment.
+[00:59:22] And the level of activity of the community
+[00:59:25] is also really interesting.
+[00:59:26] Like you said, C++ and Python are super active
+[00:59:28] in terms of the development of the language itself.
+[00:59:31] but do you think that you can make objective choices there no no no but there's a gut you
+[00:59:39] build up like don't you don't you believe in that gut feeling everything is very subjective and yes
+[00:59:45] you most certainly can have a gut feeling and your gut can also be wrong that's why there are
+[00:59:50] billions of people because they're not all right i mean clearly there are more people living in the
+[00:59:56] Bay Area who have plans to sort of create a Google-sized company, then there's room in the
+[01:00:03] world for Google-sized companies. And they're going to have to duke it out in the market space.
+[01:00:10] And there's many more choices than just the programming language. Speaking of which,
+[01:00:15] let's go back to the boat with the fisherman who's tuned out long ago. Let's talk to the
+[01:00:21] programmer, let's jump around and go back to cPython that we tried to define as the reference
+[01:00:26] implementation. And one of the big things that's coming out in 3.11, what's the right way to
+[01:00:32] We tend to say 3.11 because it really was like, we went 3.8, 3.9, 3.10, 3.11, and we're planning
+[01:00:40] to go up to 3.99.
+[01:00:42] 99? What happens after 99?
+[01:00:45] Probably just 3.100.
+[01:00:47] If I make it there.
+[01:00:48] Okay. And go all the way to 4.20. I got it.
+[01:00:51] forever python v3 we'll talk about four but more for fun so 3.11 is coming out one of the big sexy
+[01:01:00] things in it is it'll be much faster so how did you beyond hiring a great team or working with a
+[01:01:08] great team make it faster what are some ideas uh that may makes it faster it has to do with
+[01:01:16] simplicity of software versus performance and so even though c is known to be a low-level language
+[01:01:24] which is great for writing sort of a high performance language interpreter
+[01:01:31] when i originally started python or c python i didn't expect there would be
+[01:01:40] great success and fame in my future uh so i i try to get something working and useful
+[01:01:53] uh in about three months and so i i sort of i cut corners
+[01:02:01] i borrowed ideas left and right when it comes to language design as well as implementation
+[01:02:09] I also wrote much of the code as simple as it could be
+[01:02:15] and there are many things that you can code more efficiently
+[01:02:24] by adding more code
+[01:02:26] it's a bit of a sort of a time space trade-off
+[01:02:31] where you can compute a certain thing
+[01:02:35] from a small number of inputs
+[01:02:38] and every time you get presented with a new input
+[01:02:43] you do the whole computation from the top
+[01:02:46] that can be simple looking code
+[01:02:49] it's easy to understand
+[01:02:51] it's easy to reason about
+[01:02:52] that you can tell quickly that it's correct
+[01:02:55] at least in the sort of mathematical sense of correct
+[01:02:59] because it's implemented in C
+[01:03:04] maybe it performs relatively well
+[01:03:06] but over time as sort of as the requirements for that code and the need for performance
+[01:03:16] go up you might be able to rewrite that same algorithm using more memory maybe remember
+[01:03:27] previous results so you don't have to recompute everything from scratch like the the classic
+[01:03:33] example is computing prime numbers like is 10 a prime number well you sort of is it divisible by
+[01:03:43] 2 is it divisible by 3 is it divisible by 4 and we go all the way to is it divisible by 9
+[01:03:50] and it is not well actually 10 is divisible by 2 so there we stop but say 11 is divisible by 10
+[01:03:58] The answer is no, 10 times in a row.
+[01:04:01] So now we know 11 is a prime number.
+[01:04:04] On the other hand, if we already know that 2, 3, 5, and 7 are prime numbers,
+[01:04:09] and you know a little bit about the mathematics of how prime numbers work,
+[01:04:14] you know that if you have a rough estimate for the square root of 11,
+[01:04:19] you don't actually have to check is it divisible by 4 or is it divisible by 5.
+[01:04:25] All you have to check in the case of 11 is, is it divisible by 2?
+[01:04:28] Is it divisible by 3?
+[01:04:31] Because take 12.
+[01:04:33] If it's divisible by 4, well, 12 divided by 4 is 3.
+[01:04:37] So you should have come across the question, is it divisible by 3 first?
+[01:04:42] So if you know basically nothing about prime numbers except the definition,
+[01:04:47] Maybe you go for x from 2 through n minus 1 is n divisible by x.
+[01:04:57] And then at the end, if you got all no's for every single one of those questions,
+[01:05:05] you know, oh, it must be a prime number.
+[01:05:07] Well, the first thing is you can stop iterating when you find a yes answer.
+[01:05:11] And the second is you can also stop iterating when you have reached the square root of n, because you know that if it has a divisor larger than the square root, it must also have a divisor smaller than the square root.
+[01:05:28] then you say oh except for two we don't need to bother with checking for even numbers because
+[01:05:34] all even numbers are divisible by two so if it's divisible by four we would already have come across
+[01:05:41] the question is it divisible by two and so now you go special case check is it divisible by two
+[01:05:47] and then you just check three five seven eleven uh and so now you you sort of reduced your search
+[01:05:54] space by 50 again by by skipping all the even numbers it kept for two if you think a bit more
+[01:06:01] about it or you just read in your book about the history of math one of the first algorithms ever
+[01:06:08] written down all you have to do is check is it divisible by any of the previous prime numbers
+[01:06:15] that are smaller than the square root and before you get to a better algorithm than that
+[01:06:22] you have to have several PhDs in discrete math.
+[01:06:30] So that's as much as I know.
+[01:06:31] So, of course, that same story applies to a lot of other algorithms.
+[01:06:35] String matching is a good example of how to come up with an efficient algorithm.
+[01:06:40] And sometimes the more efficient algorithm is not so much more complex
+[01:06:44] than the inefficient one.
+[01:06:46] But that's an art, and it's not always the case.
+[01:06:49] in the general cases, the more performant the algorithm, the more complex it's going to be.
+[01:06:56] There's a kind of trade-off. The simpler algorithms are also the ones that people
+[01:07:02] invent first. Because when you're looking for a solution, you look at the simplest way to get
+[01:07:09] there first. And so if there is a simple solution, even if it's not the best solution, not the
+[01:07:17] fastest or the most memory efficient or whatever. A simple solution, and simple is fairly subjective,
+[01:07:27] but mathematicians have also thought about sort of what is a good definition for simple in the
+[01:07:33] case of algorithms. But the simpler solutions tend to be easier to follow for other programmers who
+[01:07:44] haven't made a study of a particular field. And when I started with Python, I was a good
+[01:07:50] programmer in general. I knew sort of basic data structures. I knew the C language pretty well.
+[01:07:56] But there were many areas where I was only somewhat familiar with the state of the art.
+[01:08:06] and so i i picked in many cases the simplest way i could solve a particular sub problem because when
+[01:08:15] you when you're designing and implementing a language you have to like you have many hundreds
+[01:08:20] of little problems to solve and you have to have solutions for every one of them
+[01:08:27] before you can can sort of say i've invented the programming language
+[01:08:32] first of all so cpython what kind of things does it do it's an interpreter it takes in
+[01:08:40] this readable language that we talked about that is python what is it supposed to do
+[01:08:45] the interpreter basically it's it's sort of a recipe for understanding recipes
+[01:08:52] so instead of a recipe that says bake me a cake we have a recipe for
+[01:08:59] well given the text of a program how do we run that program and and that is sort of the recipe
+[01:09:10] for building a computer the recipe for the baker and the chef yeah what are the algorithmically
+[01:09:17] tricky things that happen to be low-hanging fruit that could be improved on maybe throughout the
+[01:09:24] history of Python, but also now, how is it possible that 3.11 in year 2022, it's possible
+[01:09:30] to get such a big performance improvement?
+[01:09:34] We focused on a few areas where we still felt there was low-hanging fruit.
+[01:09:44] The biggest one is actually the interpreter itself.
+[01:09:48] And this has to do with details of how Python is defined.
+[01:09:53] So I don't know if the fisherman is going to follow this story.
+[01:09:58] He already jumped off the boat.
+[01:10:01] He's bored.
+[01:10:03] Yeah.
+[01:10:03] This is stupid.
+[01:10:04] Python is actually, even though it's always called an interpreted language,
+[01:10:09] there's also a compiler in there.
+[01:10:11] It just doesn't compile to machine code.
+[01:10:13] It compiles to bytecode, which is sort of code for an imaginary computer
+[01:10:20] that is called the Python interpreter.
+[01:10:22] So it's compiling code that is more easily digestible by the interpreter, or is digestible at all?
+[01:10:28] It is the code that is digested by the interpreter. That's the compiler.
+[01:10:32] We tweaked very minor bits of the compiler.
+[01:10:35] Almost all the work was done in the interpreter.
+[01:10:39] Because when you have a program, you compile it once, and then you run the code a whole bunch of times.
+[01:10:47] or maybe there's one function in the code that gets run many times.
+[01:10:54] Now, I know that sort of people who know this field
+[01:10:58] are expecting me to at some point say,
+[01:11:01] we built a just-in-time compiler.
+[01:11:04] Actually, we didn't.
+[01:11:05] We just made the interpreter a little more efficient.
+[01:11:09] What's a just-in-time compiler?
+[01:11:11] That is a thing from the Java world,
+[01:11:14] although it's now applied to almost all programming languages,
+[01:11:20] especially interpreted ones.
+[01:11:21] So you see the compiler inside Python not like a just-in-time compiler,
+[01:11:26] but it's a compiler that creates bytecode that is then fed to the interpreter.
+[01:11:32] And the compiler, was there something interesting to say about the compiler?
+[01:11:36] It's interesting that you haven't changed that, tweaked that at all, or much.
+[01:11:39] We changed some parts of the bytecode, but not very much.
+[01:11:45] And so we only had to change the parts of the compiler where we decided that the breakdown of a Python program in bytecode instructions had to be slightly different.
+[01:11:57] But that didn't gain us the performance improvements.
+[01:12:05] that performance improvements were like making the interpreter faster in part by sort of removing the fat from some internal data structures used by the interpreter.
+[01:12:19] But the key idea is an adaptive specializing interpreter.
+[01:12:26] Let's go. What is adaptive about it? What is specialized about it?
+[01:12:31] Well, let me first talk about the specializing part, because the adaptive part is the sort of the second order effect, but they're both important.
+[01:12:41] So bytecode is a bunch of machine instructions, but it's an imaginary machine.
+[01:12:47] But the machine can do things like call a function, add two numbers, print a value.
+[01:12:56] Those are sort of typical instructions in Python.
+[01:12:58] and if we take the example of adding two numbers actually in python the language there's no such
+[01:13:09] thing as adding two numbers there's just an the the compiler doesn't know that you're adding two
+[01:13:17] numbers you might as well be adding two strings or two lists or two instances of some user defined
+[01:13:24] class that happened to implement this operator called add that's a very interesting and and
+[01:13:32] fairly powerful mathematical concept it's mostly a user interface trick because it means that
+[01:13:38] a certain category of functions uh can be written using a symbol single symbol the plus sign
+[01:13:47] and sort of a bunch of other functions can be written using another single symbol the
+[01:13:52] multiply sign. So if we take addition, the way traditionally in Python, the add byte code was
+[01:14:02] executed is pointers, pointers, and more pointers. So first we have two objects. An object is basically
+[01:14:13] a pointer to a bunch of memory that contains more pointers.
+[01:14:17] Pointers all the way down.
+[01:14:18] Well, not quite, but there are a lot of them.
+[01:14:21] So to simplify a bit, we look up in one of the objects,
+[01:14:27] what is the type of that object?
+[01:14:30] And does that object type define an add operation?
+[01:14:36] And so you can imagine that there is a sort of a type integer
+[01:14:41] that knows how to add itself to another integer.
+[01:14:44] And there is a type floating point number
+[01:14:47] that knows how to add itself to another floating point number.
+[01:14:51] And the integers and floating point numbers are sort of important,
+[01:14:57] I think, mostly historically, because in the first computers,
+[01:15:02] you used the same bit pattern when interpreted as a floating point number
+[01:15:08] had a very different value than when interpreted as an integer.
+[01:15:12] Can I ask a dumb question here?
+[01:15:14] Please do.
+[01:15:14] Given the basics of int and float and add,
+[01:15:17] who carries the knowledge of how to add two integers?
+[01:15:21] Is it the integer?
+[01:15:22] It's the type integer versus...
+[01:15:25] It's the type integer and the type float.
+[01:15:27] What about the operator?
+[01:15:29] Does the operator just exist as a platonic form
+[01:15:33] possessed by the integer?
+[01:15:36] The operator is more like...
+[01:15:40] it's an index in a list of functions that the integer type defines.
+[01:15:49] And so the integer type is really a collection of functions,
+[01:15:55] and there is an add function, and there's a multiply function,
+[01:15:59] and there are like 30 other functions for other operations.
+[01:16:02] There's a power function, for example.
+[01:16:04] and you can imagine that in in memory there is a distinct slot for the add operations let's say
+[01:16:15] the add operation is the first operation of a type and the multiply is the second operation of a type
+[01:16:21] so now we take the integer type and we take the floating point type
+[01:16:25] in both cases the add operation is the first slot and multiply is the second slot
+[01:16:33] but each slot contains a function and the functions are different because the the add to
+[01:16:42] integers function interprets the bit patterns as integers the add to float function interprets
+[01:16:51] the the same bit pattern as as a floating point number and then there is the string
+[01:16:57] data type which again interprets the the bit pattern as uh the address of a of a sequence
+[01:17:07] of characters there are lots of lies in that story but that's that's that's sort of a basic idea
+[01:17:14] i could tell i could tell the fact the fake news and the fabrication going on here at the table
+[01:17:19] but uh where's the optimization is it on the operator is it the different
+[01:17:23] inside the integer?
+[01:17:25] So the optimization is the observation
+[01:17:28] that in a particular line of code,
+[01:17:34] so now you write your little Python program
+[01:17:37] and you write a function
+[01:17:39] and that function sort of takes a bunch of inputs
+[01:17:43] and at some point it adds two of the inputs together.
+[01:17:47] Now I bet you even if you call your function
+[01:17:50] a thousand times that all those calls are likely all going to be about integers because maybe your
+[01:17:59] program is all about integers or maybe on that particular line of code where there's that plus
+[01:18:07] operator every time the program hits that line the variables a and b that are being added together
+[01:18:16] happen to be strings.
+[01:18:18] And so what we do is instead of having this single byte code that says,
+[01:18:24] here's an add operation and the implementation of add is fully generic.
+[01:18:28] It looks at the object from the object.
+[01:18:30] It looks at the type.
+[01:18:32] Then it takes the type and it looks up the function pointer.
+[01:18:36] Then it calls the function.
+[01:18:38] Now the function has to look at the other argument
+[01:18:41] and it has to double check that the other argument has the right type.
+[01:18:44] and then there's a bunch of error checking
+[01:18:47] before it can actually just go ahead
+[01:18:51] and add the two bit patterns in the right way.
+[01:18:54] What we do is every time we execute
+[01:18:59] an add instruction like that,
+[01:19:02] we keep a little note of in the end,
+[01:19:08] after we hit the code that did the addition
+[01:19:12] for a particular type, what type was it?
+[01:19:17] And then after a few times through that code,
+[01:19:22] if it's the same type all the time,
+[01:19:26] we say, oh, so this add operation,
+[01:19:32] even though it's the generic add operation,
+[01:19:34] it might as well be the add integer operation.
+[01:19:37] and add integer operation is much more efficient because it just says assume that a and b are
+[01:19:46] integers do the addition operation do it right there in line and produce the result
+[01:19:53] and the big lie here is that in python even if you have great evidence that in the past it was
+[01:20:03] always two integers that you were adding, at some point in the future, that same line of code could
+[01:20:08] still be hit with two floating points or two strings, or maybe a string and an integer.
+[01:20:13] It's not a great lie. That's just the fact of life.
+[01:20:16] I didn't account for what should happen in that case in the way I told the story.
+[01:20:23] There is some accounting for that.
+[01:20:25] And so what we actually have to do is when we have the add integer operation,
+[01:20:32] we still have to check, are the two arguments in fact integers?
+[01:20:39] We applied some tricks to make those checks efficient.
+[01:20:43] And we know statistically that the outcome is almost always,
+[01:20:48] yes, they are both integers.
+[01:20:52] And so we quickly make that check.
+[01:20:54] and then we proceed with the sort of add integer operation.
+[01:20:59] And then there is a fallback mechanism where we say,
+[01:21:02] oops, one of them wasn't an integer.
+[01:21:05] Now we're going to pretend that it was just the fully generic add operation.
+[01:21:09] We wasted a few cycles believing it was going to be two integers
+[01:21:15] and then we had to back up.
+[01:21:18] But we didn't waste that much time and statistically most of the time.
+[01:21:23] basically we were we're sort of hoping that most of the time we guess right because if we
+[01:21:30] if it turns out that we guessed wrong too often uh or we didn't have a good guess at all uh
+[01:21:38] things might actually end up running a little slower so someone with armed with this knowledge
+[01:21:45] and a copy of the implementation someone could easily construct a counter example where they say
+[01:21:52] oh, I have a program, and now it runs five times as slow in Python 3.11
+[01:21:57] than it did in Python 3.10.
+[01:21:59] But that's a very unrealistic program.
+[01:22:02] That's just like an extreme fluke.
+[01:22:06] It's a fun reverse engineering task, though.
+[01:22:09] Oh, yeah.
+[01:22:09] So there's...
+[01:22:10] People do that.
+[01:22:12] People like fun, yes.
+[01:22:15] So there's some presumably heuristic of what defines a momentum
+[01:22:21] of saying, you know, you seem to be working,
+[01:22:25] adding two integers, not two generic types.
+[01:22:28] So how do you figure out that heuristic?
+[01:22:31] I think that the heuristic is actually,
+[01:22:34] we assume that the weather tomorrow
+[01:22:36] is going to be the same as the weather today.
+[01:22:38] So you don't need two days of the weather?
+[01:22:40] No.
+[01:22:42] That is already so much better than guessing randomly.
+[01:22:47] So how do you find this idea
+[01:22:50] hey i wonder if instead of adding two generic types we uh start assuming that the weather
+[01:22:59] tomorrow is the same as the weather today where do you find the idea for that because that ultimately
+[01:23:05] for you to do that you have to kind of understand how people are using the language right python is
+[01:23:12] not the first language to do a thing like this this is a fairly well-known trick especially from
+[01:23:18] other interpreted languages that had reason to be sped up.
+[01:23:24] We occasionally look at papers about HHVM,
+[01:23:27] which is Facebook's efficient compiler for PHP.
+[01:23:34] There are tricks known from the JVM,
+[01:23:38] and sometimes it just comes from academia.
+[01:23:41] So the trick here is that the type itself doesn't,
+[01:23:44] the variable doesn't know what type it is.
+[01:23:46] so this is not a statically typed language
+[01:23:49] where you can
+[01:23:50] afford to have a shortcut
+[01:23:53] to saying it's ints
+[01:23:55] this is a trick that is especially important
+[01:23:57] for
+[01:23:58] interpreted languages with dynamic typing
+[01:24:02] because
+[01:24:02] if the compiler
+[01:24:05] could read in the source
+[01:24:07] these x and y
+[01:24:09] that we're adding are integers
+[01:24:11] the compiler can just insert the single
+[01:24:14] add machine code that
+[01:24:16] hardware machine instruction that exists on every cpu and ditto for floats
+[01:24:23] but because in python you don't generally declare your the types of your variables you
+[01:24:31] you don't even declare the existence of your variables they just spring into existence when
+[01:24:36] you first assign them which is really cool and and sort of helps those beginners because there
+[01:24:43] is less bookkeeping they have to learn how to do before they can start playing around with code
+[01:24:49] but it makes the the interpretation of the code less efficient and so we're we're sort of
+[01:24:56] trying to to make the interpretation more efficient without losing the the super dynamic
+[01:25:06] nature of the language. That's always the challenge. 3.5 got the PEP 484 type hints.
+[01:25:13] What is type hinting and is it used by the interpreter, the hints, or is it just syntactic
+[01:25:21] sugar? So the type hints is an optional mechanism that people can use and it's especially popular
+[01:25:29] with sort of larger companies
+[01:25:32] that have very large code bases written in Python.
+[01:25:36] Do you think of it as almost like documentation,
+[01:25:38] saying these two variables are this type?
+[01:25:40] It's more than documentation.
+[01:25:42] I mean, so it is a sub-language of Python
+[01:25:47] where you can express the types of variables.
+[01:25:51] So here's a variable and it's an integer.
+[01:25:53] And here's an argument to this function and it's a string.
+[01:25:56] and here is a function that returns a list of strings.
+[01:26:00] But that's not checked when you run the code.
+[01:26:01] But exactly.
+[01:26:03] There is a separate piece of software called a static type checker
+[01:26:08] that reads all your source code without executing it
+[01:26:11] and thinks long and hard about what it looks
+[01:26:17] from just reading the code that code might be doing
+[01:26:20] and double checks if that makes sense
+[01:26:25] if you take the types as annotated into account.
+[01:26:29] So this is something you're supposed to run as you develop.
+[01:26:31] It's like a linter, yeah.
+[01:26:33] That's definitely a development tool,
+[01:26:36] but the type annotations currently are not used
+[01:26:39] for speeding up the interpreter.
+[01:26:43] And there are a number of reasons.
+[01:26:46] Many people don't use them.
+[01:26:49] Even when they do use them,
+[01:26:51] they sometimes contain lies
+[01:26:54] where the static type checker says everything's fine i cannot prove that this integer is ever not
+[01:27:03] an integer but at runtime somehow someone manages to violate that assumption and the interpreter
+[01:27:11] ends up doing just fine if we started enforcing type annotations in python
+[01:27:18] many Python programs would no longer work
+[01:27:21] and some Python programs wouldn't even be possible
+[01:27:25] because they're too dynamic.
+[01:27:27] And so we made a choice of not using the annotations.
+[01:27:31] There is a possible future where eventually
+[01:27:35] three, four, five releases in the future
+[01:27:40] we could start using those annotations
+[01:27:43] to sort of provide hints
+[01:27:46] because we can still say,
+[01:27:50] well, the source code leads us to believe
+[01:27:53] that these X and Y are both integers
+[01:27:55] and so we can generate an add integer instruction,
+[01:28:00] but we can still have a fallback that says,
+[01:28:04] oh, if somehow the code at runtime provided something else,
+[01:28:10] maybe it provided two decimal numbers,
+[01:28:12] we can still use that generic add operation as a fallback,
+[01:28:18] but we're not there.
+[01:28:19] Is there currently a mechanism or do you see something like that
+[01:28:23] where you can almost add like an assert inside a function that says,
+[01:28:29] please check that my type hints are actually mapping to reality?
+[01:28:34] Sort of like insert manual static typing.
+[01:28:37] There are third-party libraries that are in that business.
+[01:28:43] So it's possible to do that kind of thing?
+[01:28:44] It's possible for a third-party library to take a hint and enforce it?
+[01:28:50] It seems like a tricky thing.
+[01:28:51] Well, what we actually do is, and I think this is a fairly unique feature in Python,
+[01:28:57] the type hints can be introspected at runtime.
+[01:29:01] so while the program is running they mean python is a very introspectable language
+[01:29:09] you can look at the variable and ask yourself what the what is the type of this this variable
+[01:29:15] and if that maybe that variable happens to refer to a function you can ask what are the arguments
+[01:29:21] to the function and nowadays you can also ask what are the type annotations for the function
+[01:29:28] So the type annotations are there inside the variable as it's at runtime.
+[01:29:33] They're mostly associated with the function object, not with each individual variable,
+[01:29:38] but you can sort of map from the arguments to the variables.
+[01:29:43] And that's what a third-party library can help with.
+[01:29:45] Exactly.
+[01:29:46] And the problem with that is that all that extra runtime type checking
+[01:29:50] is going to slow your code down instead of speed it up.
+[01:29:54] I think to reference this sales pitchy blog post
+[01:30:00] that says 75% of developers' time is spent on debugging,
+[01:30:04] I would say that in some cases that might be okay.
+[01:30:07] It might be okay to pay the cost of performance
+[01:30:09] for the catching of the types, the type errors.
+[01:30:13] And in most cases, doing it statically
+[01:30:18] before you ship your code to production
+[01:30:21] is more efficient than doing it at runtime piecemeal.
+[01:30:26] Yeah.
+[01:30:27] Can you tell me about mypyMyPy project?
+[01:30:33] What is it?
+[01:30:35] What's the mission?
+[01:30:36] And in general, what is the future of static typing in Python?
+[01:30:41] Well, so MyPy was started by a Finnish developer,
+[01:30:47] Yuka Lettoselo.
+[01:30:49] So many cool things out of Finland.
+[01:30:50] I gotta say. Just that part of the world.
+[01:30:53] I guess people have nothing better to do
+[01:30:55] in those long cold winters.
+[01:30:57] I don't know, I think
+[01:30:59] Yuka lived in England when he invented
+[01:31:01] that stuff actually.
+[01:31:03] But MyPy
+[01:31:04] is the original static
+[01:31:06] type checker for Python and
+[01:31:09] the type annotations
+[01:31:10] that were introduced with PEP484
+[01:31:13] were sort of
+[01:31:15] developed together
+[01:31:17] with the
+[01:31:19] static type checker.
+[01:31:20] And in fact, Yuka had first invented a different syntax that wasn't quite compatible with Python.
+[01:31:28] And Yuka and I sort of met at a Python conference in, I think, in 2013.
+[01:31:36] And we sort of came up with a compromised syntax that would not require any changes to Python.
+[01:31:46] and that would let mypy sort of be an add-on static type checker for Python.
+[01:31:53] Just out of curiosity, was it like double colon or something?
+[01:31:56] What was he proposing that would break Python?
+[01:31:58] I think he was using angular brackets for types like in C++ or Java generics.
+[01:32:06] Yeah, you can't use angular brackets in Python.
+[01:32:09] It would be too tricky for template.
+[01:32:11] Well, the key thing is that we already had a syntax for annotations.
+[01:32:19] We just didn't know what to use them for yet.
+[01:32:22] So type annotations were just the sort of most logical thing
+[01:32:27] to use that existing dummy syntax for.
+[01:32:31] But there was no syntax for defining generics
+[01:32:37] directly syntactically in the language.
+[01:32:41] MyPy literally meant my version of Python, where my refers to Yuka.
+[01:32:48] He had a parser that translated MyPy into Python by doing the type checks
+[01:32:56] and then removing the annotations and all the angular brackets
+[01:33:03] from the positions where he was using them.
+[01:33:06] but a pre-processor model doesn't work very well with the typical workflow of
+[01:33:12] python development projects that's funny i mean that could have been another major split
+[01:33:18] if it became successful like uh if you watch typescript versus javascript
+[01:33:24] it's a like a split in the community over types right that seems to be stabilizing now
+[01:33:30] It's not necessarily a split. There are certainly plenty of people who don't use TypeScript, but just use the original JavaScript notation, just like there are many people in the Python world who don't use type annotations and don't use static type checkers.
+[01:33:48] I know, but there is a bit of a split between TypeScript and old school JavaScript, ES, whatever.
+[01:33:54] Well, in the JavaScript world, transpilers are sort of the standard way of working anyway, which is why TypeScript being a transpiler itself is not a big deal.
+[01:34:06] And transpilers, for people who don't know, it's exactly the thing you said with MyPi.
+[01:34:10] It's the code, I guess you call it preprocessing code that translates from one language to the other.
+[01:34:16] And that's part of the culture, part of the workflow of the JavaScript community.
+[01:34:21] That's right.
+[01:34:21] At the same time, an interesting development in the JavaScript slash TypeScript world at the moment is that there is a proposal under consideration.
+[01:34:33] It's only a stage one proposal that proposes to add a feature to JavaScript where, just like Python, it will ignore certain syntax when running the JavaScript code.
+[01:34:48] and what it ignores is more or less a superset
+[01:34:53] of the TypeScript annotation syntax.
+[01:34:58] Interesting.
+[01:34:58] So that would mean that eventually if you wanted to,
+[01:35:03] you could take TypeScript
+[01:35:04] and you could shove it directly into a JavaScript interpreter
+[01:35:10] without transpilation.
+[01:35:13] The interesting thing in the JavaScript world,
+[01:35:16] at least the web browser world,
+[01:35:17] The web browsers have changed how they deploy and they sort of update their JavaScript engines much more quickly than they used to in the early days.
+[01:35:31] And so there's much less of a need for transpilation in JavaScript itself.
+[01:35:37] Because most browsers just support the most recent version of ECMAScript.
+[01:35:42] just a tangent of a tangent.
+[01:35:44] Do you see, if you were to recommend somebody use a thing,
+[01:35:48] would you recommend TypeScript or JavaScript?
+[01:35:51] I would recommend TypeScript.
+[01:35:54] Just because of the strictness of the typing?
+[01:35:57] It's an enormously helpful extra tool
+[01:36:00] that helps you sort of keep your head straight
+[01:36:05] about what your code is actually doing.
+[01:36:08] I mean, it helps with editing your code.
+[01:36:14] It helps with ensuring that your code is not too incorrect.
+[01:36:19] And it's actually quite compatible with JavaScript,
+[01:36:24] never mind this syntactic sort of hack that is still years in the future.
+[01:36:30] But any library that is written in pure JavaScript
+[01:36:34] can still be used from TypeScript programs.
+[01:36:36] and also the other way around you can write a library in typescript and then export it in a
+[01:36:44] form that is totally consumable by javascript that sort of compatibility is uh is sort of the
+[01:36:51] key to this to the success of typescript yeah just to look at it as almost like a biological
+[01:36:57] system that's evolving it's fascinating to see javascript evolve the way it does well maybe we
+[01:37:02] should consider that biological systems are just engineering systems too right yes just very
+[01:37:09] advanced with with more history but it's almost like the most visceral in the javascript world
+[01:37:17] because there's just so much code written in javascript that for its history was messy if
+[01:37:26] you talk about bugs per line of code i just feel like javascript eats the cake or whatever the
+[01:37:31] terminology is it beats python by a lot in terms of the number of bugs meaning like way more bugs
+[01:37:37] in javascript and then and then the obviously the browsers are developing just there's so much
+[01:37:44] active development it feels a lot more like evolution where a bunch of stuff is born and
+[01:37:49] dies and there's experimentation and debates versus python is more um all that stuff is
+[01:37:56] happening but there's just a longer history of stable working giant software systems written in
+[01:38:02] python versus javascript is just a giant beautiful i would say mess of code it's very different
+[01:38:09] culture and to some extent differences in culture are random but to some extent they
+[01:38:16] the differences have to do with the environment yeah uh and the fact that javascript is primarily
+[01:38:24] the language for developing web applications,
+[01:38:31] especially the client side,
+[01:38:33] and the fact that it's basically the only language
+[01:38:36] for developing web applications
+[01:38:38] makes that community sort of just have a different nature
+[01:38:43] than the community of other languages.
+[01:38:47] Plus the graphical component
+[01:38:49] and the fact that they're deploying it
+[01:38:53] on all kinds of shapes of screens and devices
+[01:38:57] and all that kind of stuff,
+[01:38:57] it just creates a beautiful chaos.
+[01:39:00] Anyway, back to MyPy.
+[01:39:02] So what, okay, you met,
+[01:39:03] you talked about a syntax that could work.
+[01:39:07] Where does it currently stand?
+[01:39:09] What's the future of static typing in Python?
+[01:39:12] It is still controversial,
+[01:39:13] but it is much more accepted
+[01:39:16] than when MyPy and PEP484 were young.
+[01:39:21] What's the connection between PEP484 type hints and MyPy?
+[01:39:25] MyPy was the original static type checker.
+[01:39:30] So MyPy quickly evolved from Yuka's own variant of Python
+[01:39:36] to a static type checker for Python.
+[01:39:39] And sort of PEP 484, that was a very productive year where many hundreds of messages were exchanged debating the merits of every aspect of that PEP.
+[01:39:56] And so MyPy is a static type checker for Python.
+[01:40:01] It is itself written in Python.
+[01:40:03] most additional static typing features that we introduced in the time since 3.6
+[01:40:12] were also prototyped through MyPy
+[01:40:17] MyPy being an open source project with a very small number of maintainers
+[01:40:24] it was successful enough that people said
+[01:40:28] this static type checking stuff for Python is actually worth an investment for our company.
+[01:40:35] Nice.
+[01:40:35] But somehow they chose not to support making MyPy faster, say, or adding new features to MyPy.
+[01:40:47] But both Google and Facebook and later Microsoft developed their own static type checker.
+[01:40:54] I think Facebook was one of the first they decided that they wanted to use the same technology that they had successfully used for HHVM.
+[01:41:08] Because they had a bunch of compiler writers and sort of static type checking experts who had written the HHVM compiler.
+[01:41:19] And it was a big success within the company.
+[01:41:21] and they had done it in a certain way sort of they wrote a big highly parallel application
+[01:41:30] in an obscure language named OCaml which is apparently mostly very good for writing static
+[01:41:36] type checkers interesting I have a lot of questions about how to write a static type
+[01:41:43] checker then that's very confusing Facebook wrote their version and they worked on it
+[01:41:49] in secret for about a year and then they came clean and went open source uh google in the
+[01:41:56] meantime was developing something called pi type which was mostly
+[01:42:00] interesting because it as you may have heard they have one gigantic mono repo
+[01:42:08] so all the code is checked into a single repository facebook has a different approach
+[01:42:14] So Facebook developed Pyre, which was written in OCaml,
+[01:42:19] which worked well with Facebook's development workflow.
+[01:42:25] Google developed something they called PyType,
+[01:42:28] which was actually itself written in Python.
+[01:42:32] And it was meant to sort of fit well in their static type checking needs
+[01:42:39] in Google's gigantic monorepo.
+[01:42:41] on a repo. So Google has the one giant, got it. So just to clarify, the static type checker
+[01:42:49] philosophically is a thing that's supposed to exist outside of the language itself.
+[01:42:54] And it's just a workflow, like a debugger for the programmers.
+[01:42:57] It's a linter.
+[01:42:58] For people who don't know, a linter, maybe you can correct me. But it's a thing that
+[01:43:03] runs through the code continuously, pre-processing defined issues based on style,
+[01:43:10] documentation. I mean, there's all kinds of linters, right? It can check that.
+[01:43:15] What usual things does a linter do? Maybe check that you have too many characters in a single line?
+[01:43:23] Linters often do static analysis where they try to point out things that are likely mistakes,
+[01:43:30] but not incorrect according to the language specification. Like, maybe you have a variable
+[01:43:37] that you never use.
+[01:43:38] For the compiler, that is valid.
+[01:43:42] You might be planning to use it
+[01:43:45] in a future version of the code
+[01:43:47] and the compiler might just optimize it out,
+[01:43:50] but the compiler is not going to tell you,
+[01:43:51] hey, you're never using this variable.
+[01:43:54] A linter will tell you that variable is not used.
+[01:43:57] Maybe there's a typo somewhere else
+[01:44:00] where you meant to use it,
+[01:44:01] but you accidentally used something else
+[01:44:03] or there are a number of sort of common scenarios.
+[01:44:07] And a linter is often a big collection of little heuristics
+[01:44:13] where by looking at the combination of how your code is laid out,
+[01:44:19] maybe how it's indented, maybe the comment structure,
+[01:44:23] but also just things like definition of names, use of names,
+[01:44:30] it'll tell you likely things that are wrong and in some cases linters are are really style checkers
+[01:44:38] uh for python there are a number of linters that check things like do you use the the pep 8
+[01:44:45] recommended naming scheme for your functions and classes and variables because like classes start
+[01:44:53] with an uppercase and the rest starts with a lowercase and there's like differences there
+[01:44:58] And so the linter can tell you, hey, you have a class whose first letter is not an uppercase letter.
+[01:45:06] And I just find it annoying.
+[01:45:09] If I wanted that to be an uppercase letter, I would have typed an uppercase letter.
+[01:45:13] But other people find it very comforting that if the linter is no longer complaining about their code, that they have followed all the style rules.
+[01:45:23] Maybe it's a fast way for a new developer joining a team to learn the style rules, right?
+[01:45:27] Yeah, there's definitely that. But the best use of a linter is probably not so much to sort of enforce team uniformity, but to actually help developers catch bugs that the compilers, for whatever reason, don't catch. And there's lots of that in Python.
+[01:45:48] and so uh but a static type checker focuses on a particular aspect of the linting which
+[01:45:57] i mean it my pie doesn't care how you name your classes and variables
+[01:46:02] uh but it is meticulous about when you say that there was an integer here and you're passing a
+[01:46:11] string there it will tell you hey that string is not an integer so something's wrong either
+[01:46:16] either you were incorrect when you said it was an integer or you're incorrect when you're passing
+[01:46:22] into string if this is a race of static type checkers is somebody winning as you said it's
+[01:46:28] interesting that the companies didn't choose to invest in this centralized development of my pie
+[01:46:35] is is there a future for my pie what do you see as that or will one of the companies win out and
+[01:46:42] everybody uses like uh pi type whatever google's is called well microsoft is hoping that uh
+[01:46:51] microsoft's horse in that race called pi right is going to win pi right right like r-i-g-h-t
+[01:46:59] correct yeah my my all my word processors tend to typo correct that as pi right the name of the
+[01:47:08] I don't know what it is.
+[01:47:10] Some kind of semi-precious metal.
+[01:47:13] Oh, right.
+[01:47:14] I love it.
+[01:47:15] Okay, so that's the Microsoft hope.
+[01:47:19] Okay, so let me ask the question a different way.
+[01:47:22] Is there going to be ever a future where the static type checker gets integrated into the language?
+[01:47:30] Nobody is currently excited about doing any work towards that.
+[01:47:36] That doesn't mean that five or ten years from now, the situation isn't different.
+[01:47:45] At the moment, all the static type checkers still evolve at a much higher speed than Python and its annotation syntax evolve.
+[01:48:00] You get a new release of Python once a year.
+[01:48:03] those are the only times that you can introduce new annotation syntax.
+[01:48:09] And there are always people who invent new annotation syntax
+[01:48:13] that they're trying to push.
+[01:48:17] And worse, once we've all agreed that we are going to put some new syntax in,
+[01:48:24] we can never take it back.
+[01:48:26] At least a sort of deprecating an existing feature takes many releases
+[01:48:30] because you have to assume that people started using it
+[01:48:33] as soon as we announced it.
+[01:48:36] And then you can't take it away from them right away.
+[01:48:39] You have to start telling them,
+[01:48:41] well, this will go away,
+[01:48:42] but we're not going to tell you that it's an error yet.
+[01:48:46] And then later it's going to be a warning.
+[01:48:48] And then eventually three releases in the future,
+[01:48:51] maybe we remove it.
+[01:48:53] On the other hand,
+[01:48:55] the typical static type checker
+[01:48:57] still has a release like every month, every two months,
+[01:49:05] certainly many times a year.
+[01:49:07] Some type checkers also include a bunch of experimental ideas
+[01:49:14] that aren't official standard Python syntax yet.
+[01:49:20] The static type checkers also just get better at discovering things
+[01:49:25] that sort of are unspecified by the language,
+[01:49:29] but that sort of could make sense.
+[01:49:31] And so each static type checker actually has
+[01:49:34] its sort of strong and weak points.
+[01:49:37] So it's cool.
+[01:49:38] It's like a laboratory of experiments.
+[01:49:39] Yeah.
+[01:49:40] Microsoft, Google and all, and you get to see.
+[01:49:42] And you see that everywhere, right?
+[01:49:44] Because there's not one single JavaScript engine either.
+[01:49:49] There is one in Chrome.
+[01:49:50] There is one in Safari.
+[01:49:51] There is one in Firefox.
+[01:49:52] but that said you said there's not interest i think there is a lot of interest in type hinting
+[01:49:59] right um in the pep 484 actually like how many people use that do you have a sense
+[01:50:06] how many people use because it's optional it's a sugar i can't put a number on it but
+[01:50:13] from the number of packages that do interesting things with it at runtime and the fact that there
+[01:50:20] are like now three or four very mature type checkers that each have their their segment of
+[01:50:29] the market and oh and then there is pycharm which has a sort of more heuristic based type checker
+[01:50:34] that also supports the same syntax my assumption is that many many people developing python software
+[01:50:44] professionally for some kind of production situation are using a static type checker
+[01:50:51] especially any anybody who has a continuous integration cycle probably has uh
+[01:50:59] one of the steps in in their their testing routine that that happens for basically every
+[01:51:06] every commit is run a static type checker.
+[01:51:11] And in most cases, that will be MyPy.
+[01:51:16] So I think it's a pretty popular topic.
+[01:51:20] According to this webpage,
+[01:51:23] 20 to 30% of Python 3 code bases are using type hints.
+[01:51:28] Wow. I wonder how they measured that.
+[01:51:30] Did they just scan all of GitHub?
+[01:51:33] Yeah, that's what it looks like.
+[01:51:34] They did a quick, not all, but like a random sampling.
+[01:51:40] So you mentioned PyCharm.
+[01:51:42] Let me ask you the big subjective question.
+[01:51:46] What's the best IDE for Python?
+[01:51:50] And you're extremely biased now that you're with Microsoft.
+[01:51:54] Is it PyCharm, VS Code, Vim, or Emacs?
+[01:51:59] Historically, I actually started out with using Vim,
+[01:52:03] but when it was still called VI.
+[01:52:06] For a very long time, I think from the early 80s to,
+[01:52:13] I'd say, two years ago, I was an Emacs user.
+[01:52:19] Nice.
+[01:52:20] Between, I'd say, 2013 and 2018,
+[01:52:26] I dabbled with PyCharm,
+[01:52:28] mostly because it had had a couple of features i mean pie charm is like driving an 18-wheeler
+[01:52:40] truck whereas emax is more like driving your comfortable toyota car that's that's that you've
+[01:52:51] had for a hundred thousand miles and you know what every little rattle of the car means
+[01:52:55] I was very comfortable in Emacs, but there were certain things it couldn't do.
+[01:53:01] It wasn't very good at that sort of, at least the way I had configured it.
+[01:53:07] I didn't have very good tooling in Emacs for finding the definition of a function.
+[01:53:13] Got it.
+[01:53:15] When I was at Dropbox, exploring a 5 million line Python code base,
+[01:53:21] just grabbing all that code for where is there a class foobar.
+[01:53:28] Well, it turns out that if you grab all 5 million lines of code,
+[01:53:32] there are many classes with the same name.
+[01:53:35] And so PyCharm, once you fired it up
+[01:53:39] and once it's indexed, your repository was very helpful.
+[01:53:45] But as soon as I had to edit code,
+[01:53:47] I would jump back to Emacs and do all my editing there because I could type
+[01:53:52] much faster and switch between files when I was,
+[01:53:56] when I knew which file I wanted much, much quicker.
+[01:53:59] And I never really got used to the, the whole PyCharm user interface.
+[01:54:04] Yeah.
+[01:54:04] I feel torn in that same kind of way because I've used PyCharm off and on
+[01:54:08] exactly in that same way.
+[01:54:10] And I feel like I'm just being an old grumpy man for not learning how to
+[01:54:16] quickly switch between files and all that kind of stuff.
+[01:54:18] I feel like that has to do with shortcuts.
+[01:54:20] That has to do with, I mean, you just have to get accustomed,
+[01:54:23] just like with touch typing.
+[01:54:24] Yeah, you have to just want to learn that.
+[01:54:26] I mean, if you don't need it much.
+[01:54:28] You don't need touch typing either.
+[01:54:30] You can type with two fingers just fine in the short term,
+[01:54:33] but in the long term, your life will become better psychologically
+[01:54:38] and productivity-wise if you learn how to type with 10 fingers.
+[01:54:41] If you do a lot of keyboard input.
+[01:54:44] But for everyone, emails and stuff, right?
+[01:54:46] You look at the next 20, 30 years of your life,
+[01:54:50] you have to anticipate where technology is going.
+[01:54:54] Do you want to invest in handwriting notes?
+[01:54:57] Probably not.
+[01:54:58] More and more people are doing typing versus handwriting notes.
+[01:55:02] So you can anticipate that.
+[01:55:03] So there's no reason to actually practice handwriting.
+[01:55:06] There's more reason to practice typing.
+[01:55:08] You can actually estimate, back to the spreadsheet,
+[01:55:11] the number of paragraphs, sentences, or words you'll write for the rest of your life.
+[01:55:19] You could probably ask...
+[01:55:21] You go again with the spreadsheet of my life, huh?
+[01:55:23] Yes.
+[01:55:24] All of that is not actual converted to a spreadsheet, but it's a gut feeling.
+[01:55:29] I have the same kind of gut feeling about books.
+[01:55:32] I've almost exclusively switched to Kindle now, so e-book readers.
+[01:55:35] even though I still love and probably always will the smell,
+[01:55:41] the feel of a physical book.
+[01:55:43] And the reason I switched to Kindle is like, all right,
+[01:55:47] well, this is really paving.
+[01:55:49] The future is going to be digital in terms of consuming books
+[01:55:54] and content of that nature.
+[01:55:56] So you should let your brain get accustomed to that experience.
+[01:56:01] In that same way, it feels like PyCharm or VS Code.
+[01:56:04] I think PyCharm is the most sort of sophisticated, featureful Python ID.
+[01:56:12] It feels like I should probably at some point very soon switch entire,
+[01:56:17] like I'm not allowed to use anything else for Python than this ID or VS Code.
+[01:56:22] It doesn't matter, but walk away from Emacs for this particular application.
+[01:56:26] So I think I'm limiting myself in the same way that using two fingers for typing is limiting myself.
+[01:56:32] this is a therapy session
+[01:56:34] I'm not even asking the question
+[01:56:36] but I'm sure a lot of people
+[01:56:38] are thinking this one right
+[01:56:39] I'm not going to stop you
+[01:56:40] I think that sort of
+[01:56:43] everybody has to decide for themselves
+[01:56:46] which one they want to
+[01:56:48] invest more time in
+[01:56:49] I actually
+[01:56:51] ended up giving
+[01:56:54] VS Code a very tentative
+[01:56:56] try when I started
+[01:56:58] out at Microsoft and really
+[01:57:00] liking it
+[01:57:01] and it sort of it took me a while before i realized why that was but and and i think that
+[01:57:10] actually the founders of vs code may not necessarily agree with me on this but to me
+[01:57:17] vs code is in a sense the spiritual successor of emacs because as you probably know as an old emacs
+[01:57:28] hack the the key part of emacs is that it it's mostly written in in lisp and that that sort of
+[01:57:37] new features of of emacs usually update all the list packages and add new list packages
+[01:57:45] and oh yeah there's also some very obscure thing improved in the part that's not in lisp
+[01:57:53] but that's usually not why you would upgrade to a new version of Emacs.
+[01:57:58] There's a core implementation that sort of can read a file
+[01:58:05] and it can put bits on the screen
+[01:58:07] and it can sort of manage memory and buffers
+[01:58:10] and then what makes it an editor full of features
+[01:58:15] is all the list packages
+[01:58:16] and of course the design of how the list packages interact with each other
+[01:58:22] and with that sort of that base layer of the core immutable engine.
+[01:58:29] But almost everything in that core engine in Emacs case
+[01:58:32] can still be overridden or replaced.
+[01:58:37] And so VS Code has a similar architecture
+[01:58:43] where there is like a base engine that you have no control over.
+[01:58:51] I mean, it's open source, but nobody except the people who work on that part changes it much.
+[01:59:01] And it has sort of a package manager and a whole series of interfaces for packages and an additional series of conventions for how packages should interact with the lower layers and with each other.
+[01:59:17] and powerful primitive operations that let you move the cursor around
+[01:59:24] or select pieces of text or delete pieces of text
+[01:59:29] or interact with the keyboard and the mouse and whatever peripherals you have.
+[01:59:36] And so the extreme extensibility and the package ecosystem
+[01:59:42] that you see in VS Code is a mirror of very similar
+[01:59:48] architectural features in Emacs.
+[01:59:51] Well, I'll have to give it a serious try
+[01:59:53] because as far as sort of the hype and the excitement
+[01:59:57] in the general programming community, VS Code seems to dominate.
+[02:00:01] The interesting thing about PyCharm and what is it,
+[02:00:06] PHP Storm, which are these JetBrains specific IDs
+[02:00:11] that are designed for one programming language.
+[02:00:13] It's interesting when an ID is specialized, right?
+[02:00:18] They're usually actually just specializations of IntelliJ
+[02:00:23] because underneath it's all the same editing engine
+[02:00:27] with different veneer on top.
+[02:00:32] Where in VS Code, many things you do require loading
+[02:00:40] third-party extensions.
+[02:00:43] In PyCharm, it is possible to have third-party extensions,
+[02:00:47] but it is a struggle to create one.
+[02:00:52] Yes, and it's not part of the culture, all that kind of stuff.
+[02:00:54] Yeah, I remember that, it might have been five years ago or so,
+[02:00:59] we were trying to get some better MyPy integration into PyCharm,
+[02:01:04] because MyPy is sort of Python tooling and PyCharm had its own type checking heuristic thing that we wanted to replace with something based on MyPy
+[02:01:19] because that was what we were using in the company.
+[02:01:22] And for the guy who was writing that PyCharm extension, it was really a struggle to sort of find documentation and get the development workflow going and debug his code and all that.
+[02:01:40] So that was not a pleasant experience.
+[02:01:43] Let me talk to you about parallelism.
+[02:01:45] in your post titled Reasoning About AsyncIO Semaphore,
+[02:01:50] you talk about a fast food restaurant in Silicon Valley
+[02:01:53] that has only one table.
+[02:01:54] Is this a real thing?
+[02:01:55] I just wanted to ask you about that.
+[02:01:57] Is that just like a metaphor you're using
+[02:01:59] or is that an actual restaurant in Silicon Valley?
+[02:02:02] It was a metaphor, of course.
+[02:02:04] Okay.
+[02:02:05] I can imagine such a restaurant.
+[02:02:07] So for people who don't then read the thing,
+[02:02:09] you should, but it was an idea of a restaurant
+[02:02:14] where there's only one table and you show up one at a time
+[02:02:18] and you're prepared.
+[02:02:20] And I actually looked it up
+[02:02:21] and there's restaurants like this throughout the world.
+[02:02:25] And it just seems like a fascinating idea.
+[02:02:28] You stand in line, you show up, there's one table.
+[02:02:31] They ask you all kinds of questions.
+[02:02:34] They cook just for you.
+[02:02:35] That's fascinating.
+[02:02:36] It sounds like you'd find places like that in Tokyo.
+[02:02:39] It sounds like a very Japanese thing.
+[02:02:42] Or in the Bay Area, there are popular places
+[02:02:44] that probably more or less work like that.
+[02:02:45] I've never eaten at such a place.
+[02:02:48] The fascinating thing is you propose the fast food.
+[02:02:50] This is all for a burger.
+[02:02:51] It was one of my rare sort of more literary or poetic moments
+[02:02:58] where I thought I'll just open with a crazy example
+[02:03:02] to catch your attention.
+[02:03:04] And the rest is very dry stuff about locks and semaphores
+[02:03:08] and how a semaphore is a generalization of a lock.
+[02:03:12] well it was very poetic and well delivered and it actually made me wonder if it's real or not
+[02:03:16] because you don't make that explicit and it feels like it could be true and in fact i wouldn't be
+[02:03:22] surprised if somebody like listens to this and knows exactly a restaurant like this in silicon
+[02:03:26] valley anyway can we step back and can you just talk about parallelism concurrency threading
+[02:03:33] asynchronous all of these different terms what is it sort of a high philosophical level the uh the
+[02:03:40] fisherman is back in the boat well the idea is if the fisherman has uh two fishing rods
+[02:03:46] since fishing is mostly a matter of waiting for a fish to nibble well it depends on how you do it
+[02:03:54] actually but if you had two if if you're doing the style of fishing where you sort of you you
+[02:03:59] throw it out and then you let it sit for a while until maybe you see a nibble one fisherman can
+[02:04:05] easily run two or three or four fishing rods and so as long as you can afford the equipment you can
+[02:04:13] catch four times as many fish by a small investment in four fishing rods and so since your time you
+[02:04:22] sort of say you have all saturday to go fishing if you can catch four times as much fish you have
+[02:04:28] much higher productivity and that's actually i think how deep sea fishing is done you could just
+[02:04:33] have a rod and you put in a hole so you can have many rods uh what is there an interesting difference
+[02:04:39] between parallelism and concurrency and asynchronous is there one subset of the other to you
+[02:04:46] like how do you think about these terms in the computer world there is a big difference
+[02:04:51] when people are talking about parallelism uh like a parallel computer
+[02:04:57] that's usually really several complete CPUs
+[02:05:04] that are sort of tied together
+[02:05:07] and share something like memory or an I.O. bus.
+[02:05:14] Concurrency can be a much more abstract concept
+[02:05:18] where you have the illusion that things happen simultaneously
+[02:05:25] But what the computer actually does is it spends a little time running this program for a while, and then it spends some time running that program for a while, and then spending some time for the third program for a while.
+[02:05:40] So parallelism is the reality and concurrency is part reality, part illusion.
+[02:05:46] Yeah, parallelism typically implies that there is multiple copies of the hardware.
+[02:05:52] You write that implementing synchronization primitives is hard in that blog post.
+[02:05:58] And you talk about locks and semaphores.
+[02:06:01] Why is it hard to implement synchronization primitives?
+[02:06:04] Because at the conscious level, our brains are not trained to sort of keep track of multiple
+[02:06:13] things at the same time.
+[02:06:16] Like, obviously, you can walk and chew gum at the same time.
+[02:06:20] because they're both activities that require only a little bit of your conscious activity.
+[02:06:28] But try balancing your checkbook and watching a murder mystery on TV.
+[02:06:35] You'll mix up the digits or you'll miss an essential clue in the TV show.
+[02:06:40] So why does it matter that the programmer, the human, is bad?
+[02:06:46] Because the programmer is, at least with the current state of the art, is responsible for writing the code correctly.
+[02:06:55] And it's hard enough to keep track of a recipe that you just execute one step at a time.
+[02:07:05] Chop the carrots, then peel the potatoes, mix the icing.
+[02:07:10] you need your whole brain when you're when you're reading a piece of code what what is going on
+[02:07:18] okay we're we're we're loading the number of mermaids in variable a and the number of mermen
+[02:07:25] in variable b and uh now we take the average or whatever uh i like how we're just jumping from
+[02:07:32] metaphor to metaphor i like it you have to keep in your head what is in a what is in b what is in c
+[02:07:39] hopefully you have better names
+[02:07:41] and that is challenging enough
+[02:07:44] if you have two different
+[02:07:48] pieces of code that are
+[02:07:50] sort of being executed
+[02:07:53] simultaneously whether it's using the parallel
+[02:07:57] or the concurrent approach
+[02:08:00] if like
+[02:08:02] A is the number of fishermen and B is the number
+[02:08:06] of programmers. But in another part of the code, A is the number of mermaids and B is the number
+[02:08:12] of mermen. And somehow that's the same variable. If you do it sequentially, if first you do your
+[02:08:20] mermaid-merpeople computation and then you do your people-in-the-boat computation, it doesn't
+[02:08:26] matter that the variables are called A and B and that is literally the same variable because you're
+[02:08:32] done with one use of that variable but when you mix them together suddenly the number of more
+[02:08:39] people replaces the number of fishermen and your computation goes dramatically wrong and there's
+[02:08:46] all kinds of ordering of operations that could result in the assignment of those variables and
+[02:08:52] so you have to anticipate all possible orderings and you think you're smart and you'll put a lock
+[02:08:57] around it and in practice in terms of bugs per line of per a thousand lines of code this is an
+[02:09:06] area where everything is worse so a lock is a mechanism by which you forbid only one chef
+[02:09:15] can access the oven at a time something like that and then semaphores allow you to do what
+[02:09:22] Multiple ovens.
+[02:09:23] That's not a bad idea because if you're sort of, if you're preparing, if you're baking cakes and you have multiple people all baking cakes, but there's only one oven.
+[02:09:34] Yeah.
+[02:09:34] Then maybe you can tell that the oven is in use, but maybe it's preheating.
+[02:09:39] And so you have to, maybe you make a sign that says oven in use and you flip the sign over and it says oven is free when you're done baking your cake.
+[02:09:50] That's a lock.
+[02:09:51] And what do you do when you have two ovens or maybe you have ten ovens?
+[02:09:58] You can put a separate sign on each oven or maybe you can sort of someone who comes in wants to see at a glance.
+[02:10:06] And maybe there's an electronic sign that says there are still five ovens available.
+[02:10:13] Or maybe there are already three people waiting for an oven.
+[02:10:18] So if you see an oven that's not in use, it's already reserved for someone else who got in line first.
+[02:10:27] And that's sort of what the restaurant metaphor was trying to explain.
+[02:10:31] Yeah, and so you're now tasked, you're sitting as a designer of Python with a team of brilliant core developers
+[02:10:38] and have to try to figure out to what degree can any of these ideas be integrated and not.
+[02:10:43] So maybe this is a good time to ask, what is async IO and how has it evolved since Python 3.4?
+[02:10:53] Wow, yeah.
+[02:10:54] So we had this really old library for doing things concurrently, especially things that had to do with IO.
+[02:11:05] And networking IO was especially sort of a popular topic.
+[02:11:10] and in the python standard library we had a brief period where there was lots of development
+[02:11:21] and i think it was late 90s maybe early 2000s and like two little modules were added that were the
+[02:11:31] state of the art of doing asynchronous io or sort of non-blocking a io which means that you can
+[02:11:37] keep multiple network connections open and sort of service them all in parallel like a typical web
+[02:11:44] server does so ios input and outputs you're writing either to the network yes from a network
+[02:11:50] connection or reading and writing to a hard drive to storage also possible and you can do
+[02:11:56] the ideas you could do to multiple while also doing computation so running some code that does
+[02:12:04] some fancy stuff.
+[02:12:05] Yeah, like when you're writing a web server,
+[02:12:08] when a request comes in,
+[02:12:10] a user sort of needs to see a particular web page.
+[02:12:15] You have to find that page maybe in the database
+[02:12:17] and format it properly and send it back to the client.
+[02:12:21] And there's a lot of waiting, waiting for the database,
+[02:12:25] waiting for the network.
+[02:12:26] And so you can handle hundreds or thousands
+[02:12:28] or millions of requests concurrently on one machine.
+[02:12:33] Anyway, ways of doing that in Python were kind of stagnated.
+[02:12:38] And I forget, it might have been around 2012, 2014,
+[02:12:45] when someone for the umpteenth time actually said,
+[02:12:50] these async chat and async core modules that you have in the standard library
+[02:12:55] are not quite enough to solve my particular problem.
+[02:12:59] Can we add one tiny little feature?
+[02:13:03] And everybody said, no, you're not supposed to use that stuff.
+[02:13:08] Write your own using a third-party library.
+[02:13:11] And then everybody started a debate about what the right third-party library was.
+[02:13:16] And somehow I felt that there was actually a cue for, well, maybe we need a better state-of-the-art module in the standard library
+[02:13:30] for multiplexing input-output from different sources.
+[02:13:34] You could say that it spiraled out of control a little bit.
+[02:13:38] It was, at the time, it was the largest Python enhancement proposal
+[02:13:42] that was ever proposed.
+[02:13:44] And you were deeply involved with that.
+[02:13:46] At the time, I was very much involved with that.
+[02:13:49] I was like the lead architect.
+[02:13:52] I ended up talking to people who had already developed
+[02:13:57] serious third-party libraries that did similar things and sort of taking ideas from them and
+[02:14:04] getting their feedback on my design and eventually we put it in the standard library and after a few
+[02:14:12] years I got distracted I think the thing the big thing that distracted me was actually type
+[02:14:17] annotations but other people kept it alive and kicking and it's been quite successful actually
+[02:14:25] in the world of Python web clients.
+[02:14:29] So initially, what are some of the design challenges there
+[02:14:32] in that debate for the PEP?
+[02:14:34] And what are some things that got rejected?
+[02:14:36] What are some things that got accepted to stand out to you?
+[02:14:39] There are a couple of different ways you can handle parallel IO.
+[02:14:44] And this happens sort of at an architectural level
+[02:14:47] in operating systems as well.
+[02:14:49] Like Windows prefers to do it one way
+[02:14:51] and Unix prefers to do it the other way.
+[02:14:54] you sort of you have an object that represents a network endpoint say a connection with a web
+[02:15:02] browser that your client and say you're you're you're waiting for an incoming request two
+[02:15:09] fundamental approaches are okay i'm waiting for an incoming request i'm doing something else
+[02:15:17] come wake me up or of course sort of come tell me when uh something interesting happened like a
+[02:15:22] packet came in on that network connection and the other paradigm is we're on a team of a whole bunch
+[02:15:32] of people with maybe a little mind and we we can only manage one web connection at a time so
+[02:15:39] i'm just sitting
+[02:15:42] looking at this this web connection and i'm just blocked until something comes in and then uh
+[02:15:52] I'm already waiting for it.
+[02:15:56] I get the data, I process the data,
+[02:15:59] and then I go back to the top and say,
+[02:16:01] no, sort of, I'm waiting for the next packet.
+[02:16:04] Those are about the two paradigms.
+[02:16:06] One is a paradigm where there is sort of notionally
+[02:16:11] a thread of control,
+[02:16:13] whether it's an actual operating system thread
+[02:16:15] or more an abstraction in AsyncIO,
+[02:16:17] we call them tasks.
+[02:16:18] but a task in async io or a thread in other contexts is devoted to one thing and it has logic
+[02:16:28] for all the stages like when it's a web request like first wait wait for the first line of the
+[02:16:35] web request parse it because then you know if it's a get or a post or a put or whatever or an error
+[02:16:43] then wait until you have a bunch of lines until there's a blank line then parse that as headers
+[02:16:49] and then interpret that and then wait for the rest of the data to come in if there is any more
+[02:16:56] that you request expect that sort of standard web stuff and the other thing is and there's always
+[02:17:04] endless debate about which approach is more efficient and which approach is more error prone
+[02:17:09] where I just have a whole bunch of stacks in front of me.
+[02:17:14] And whenever a packet comes in,
+[02:17:18] I sort of look at the number of the packet,
+[02:17:21] that there's some number on the packet and I say,
+[02:17:23] oh, that packet goes on this pile.
+[02:17:26] And then I can do a little bit.
+[02:17:29] And then sort of that pile provides my context.
+[02:17:32] And as soon as I'm done with the processing,
+[02:17:35] I sort of, I can forget everything about what's going on
+[02:17:39] because the next packet will come in from some random other client,
+[02:17:43] and it's that pile or it's this pile.
+[02:17:46] And every time a pile is maybe empty or full or whatever the criteria is,
+[02:17:51] I can toss it away or use it for a new space.
+[02:17:54] But several traditional third-party libraries for asynchronous I.O.
+[02:18:00] processing in Python chose the model of a callback.
+[02:18:04] And that's the idea where you have a bunch of different stacks of paper
+[02:18:09] in front of you and every time someone gives you a piece gives you a new sheet you decide which
+[02:18:14] stack it belongs to and that leads to a certain style of spaghetti code that I find sort of
+[02:18:24] aesthetically not pleasing and I was sort of never very successful and I had heard many stories about
+[02:18:33] people who were also sort of complaining about that style of coding. It was very prevalent in
+[02:18:41] JavaScript at the time, at least, because it was like how the JavaScript event loop basically works.
+[02:18:49] And so I thought, well, the task-based model where each task has a bunch of logic,
+[02:18:56] we had mechanisms in the Python language that we could easily reuse for that.
+[02:19:03] And I thought, I want to build a whole library for asynchronous networking IO
+[02:19:08] and all the other things that may need to be done asynchronously based on that paradigm.
+[02:19:17] And so I just chose a paradigm and tried to see how far I could get with that.
+[02:19:23] And it turns out that it's a pretty good paradigm.
+[02:19:26] So people enjoy that kind of paradigm programming for asynchronous IO relative to callbacks.
+[02:19:34] Okay, beautiful.
+[02:19:36] So how does that all interplay with the infamous GIL, the global interpreter lock?
+[02:19:44] Maybe can you say what the GIL is and how does it dance beautifully with async IO?
+[02:19:49] The global interpreter lock solves the problem that Python originally was not written with either asynchronous or parallelism in mind at all.
+[02:20:02] There was no concurrency in the language.
+[02:20:04] There was no parallelism.
+[02:20:05] There were no threads.
+[02:20:07] Only a small number of years into Python's initial development,
+[02:20:12] all the new cool operating systems like sunOS and silicon graphics irix and then eventually
+[02:20:22] posix and windows all came with threading libraries that let you do multiple things
+[02:20:29] in parallel and there is a certain certain sort of principle which is the operating system handles
+[02:20:37] the threads for you and the program can pretend that there are as many cpus as as there are threads
+[02:20:48] in the program and those cpus work completely independently and if you don't have enough cpus
+[02:20:57] the operating system sort of simulates those extra cpus on the other hand if you have enough cpus
+[02:21:05] You can get a lot of work done by deploying those multiple CPUs.
+[02:21:11] But Python wasn't written to do that.
+[02:21:18] And so as libraries for multithreading were added to C,
+[02:21:27] but every operating system vendor was adding their own version of that,
+[02:21:31] we thought and maybe we were wrong but at the time we thought well we quickly want to be able
+[02:21:38] to support these multiple threads because they seemed at the time in the early 90s when they
+[02:21:45] were new at least to me they seemed a cool interesting programming paradigm and one of
+[02:21:52] the things that that python at least at the time felt was nice about the language was that we could
+[02:21:58] give a safe version of all kinds of cool new operating system toys to the python programmer
+[02:22:07] like i remember one or two years before threading i i had spent some time adding networking sockets
+[02:22:17] uh to python and they were very literal translation of the networking sockets that
+[02:22:24] were in the BSD operating system, so Unix BSD. But the nice thing was if you were using sockets
+[02:22:31] from Python, then all the things you can do wrong with sockets in C would automatically give you a
+[02:22:38] clear error message instead of just ending up with a malfunctioning hanging program. And so we thought,
+[02:22:44] well, we'll do the same thing with threading. But we didn't really want to rewrite the interpreter
+[02:22:52] to be thread safe because that was like,
+[02:22:58] that would be a very complex refactoring
+[02:23:01] of all the interpreter code and all the runtime code
+[02:23:04] because all the objects were written with the assumption
+[02:23:07] that there's only one thread.
+[02:23:09] And so we said, okay, well, we'll take our losses,
+[02:23:13] we'll provide something that looks like threads,
+[02:23:17] and as long as you only have a single CPU on your computer,
+[02:23:20] which most computers at the time did, it feels just like threads
+[02:23:26] because the whole idea of multiple threads in the OS was that
+[02:23:32] even if your computer only had one CPU, you could still fire up
+[02:23:36] as many threads as you wanted.
+[02:23:38] Well, within reason, maybe 10 or 12, not 5,000.
+[02:23:41] and so we thought we had conquered the the abstraction of threads pretty well because
+[02:23:52] multi-core cpus were were not in in most python programmers hands anyway and then of course a
+[02:24:02] couple of more iterations of Moore's law and computer is getting faster and at some point
+[02:24:08] the chip designers decided that they couldn't make the cpus faster but they could still make
+[02:24:16] them smaller and so they could put multiple cpus on one chip and suddenly there was all this pressure
+[02:24:23] about do things in parallel and that's where the the solution we had in python didn't work
+[02:24:31] and that's that's sort of the moment that the gill became became infamous because the gill the gill
+[02:24:40] was the solution we used to sort of take this single interpreter and share it between all the
+[02:24:48] different operating system threads that you could create and so as long as the the hardware
+[02:24:55] physically only had one CPU
+[02:24:57] that was all fine.
+[02:24:59] And then as hardware vendors
+[02:25:01] were suddenly telling us all,
+[02:25:03] oh, you got to paralyze.
+[02:25:05] Everything's got to be paralyzed.
+[02:25:07] People started saying,
+[02:25:09] oh, but we can use multiple threads in Python.
+[02:25:13] And then they discovered,
+[02:25:15] oh, but actually all threads run on a single core.
+[02:25:19] Yeah.
+[02:25:20] I mean, is there a way,
+[02:25:21] is there ideas in the future to remove
+[02:25:24] the global interpreter log gil like maybe multiple sub interpreters some tricky
+[02:25:30] interpreters on top of interpreters kind of thing yeah there there are a couple of possible uh
+[02:25:38] futures there the the most likely future is that we'll get multiple sub interpreters
+[02:25:45] which each run a completely independent python program nice uh but they're they're still
+[02:25:54] some benefit of sort of faster communication between those programs.
+[02:26:02] But it's also managing for you this running a multiple Python programs.
+[02:26:08] Yeah.
+[02:26:08] So it's hidden from you, right?
+[02:26:10] It's hidden from you, but you have to spend more time communicating
+[02:26:15] between those programs because the sort of the attractive thing
+[02:26:20] about the multi-threaded model is that the threads can share objects at the same time that's also the
+[02:26:28] downfall of the multi-threaded programming model because when you do share objects you weren't and
+[02:26:36] you didn't necessarily intend to share them or there were aspects of those objects that
+[02:26:42] that were not reusable,
+[02:26:45] you get all kinds of concurrency bugs.
+[02:26:49] And so the reason I wrote that little blog post
+[02:26:53] about semaphores was that
+[02:26:55] concurrency bugs are just harder.
+[02:26:58] It would be nice if Python had
+[02:27:00] no global interpreter lock
+[02:27:03] and it had the so-called free threading,
+[02:27:06] but it would also cause a lot more software bugs.
+[02:27:12] The interesting thing is that there is still a possible future where we are actually going to, or where we could experiment at least with that.
+[02:27:23] Because there is a guy working for Facebook who has developed a fork of CPython that he called the no-gil interpreter,
+[02:27:36] where he removed the gill and made a whole bunch of optimizations
+[02:27:42] so that the single-threaded case doesn't run too much slower
+[02:27:46] and multi-threaded case will actually use all the cores that you have.
+[02:27:55] And so that would be an interesting possibility
+[02:27:59] if we would be willing as Python core developers
+[02:28:05] to actually maintain that code indefinitely.
+[02:28:12] And if we're willing to put up with the additional complexity
+[02:28:16] of the interpreter and the additional sort of overhead
+[02:28:20] for the single threaded case.
+[02:28:22] And I'm personally not convinced that there are enough people
+[02:28:31] needing the speed of multiple threads with their python programs that it's worth to sort of
+[02:28:42] take that performance hit and that complexity hit and i i feel that the gill actually is a pretty
+[02:28:49] nice goldilocks point between no threads and uh all threads all the time but not everybody agrees
+[02:28:58] on that so that is definitely a possible future the sub interpreters look like a fairly safe bet
+[02:29:05] for 3.12 so say a year from now a year so the goal is to do a new version every year
+[02:29:12] yeah for python let me ask you perhaps a fun question but there's a philosophy to it too
+[02:29:19] will there ever be a python 4.0 now before you say it's currently a joke and probably not we're
+[02:29:27] going to go to 3.99 or 3.999.
+[02:29:31] Can you imagine possible features that Python 4.0 might have that would
+[02:29:41] necessitate the creation of the new 4.0,
+[02:29:47] given the amount of pain and joy,
+[02:29:51] suffering and triumph that was involved in the move between version two and
+[02:29:56] version three?
+[02:29:57] Yeah, well, as a community and as a core development team, we have a large amount of painful memories about the Python 3 transition.
+[02:30:14] which is one reason that sort of everybody is happy that we've decided there's not going to
+[02:30:23] be a 4.0 at least not anytime soon and if there is going to be one it will sort of plan the
+[02:30:31] transition very differently because clearly we underestimated the pain the transition
+[02:30:38] caused for our users in the Python 3 case.
+[02:30:43] And had we known,
+[02:30:46] we could have sort of designed Python 3
+[02:30:50] somewhat differently without making it any worse.
+[02:30:54] We just thought that we had a good plan,
+[02:30:57] but we underestimated what sort of the users
+[02:31:03] were capable of when it comes to that kind of transition.
+[02:31:06] By the way, I think we talked way before, like a year and a half before the Python 2 officially.
+[02:31:15] End of life.
+[02:31:16] End of life.
+[02:31:17] Oh, yeah.
+[02:31:18] What was that?
+[02:31:19] What was your memory of the end of life?
+[02:31:21] Did you shed a tear on January 1st, 2020?
+[02:31:24] Was there, were you standing alone?
+[02:31:26] Everyone on the core team had basically moved on years before.
+[02:31:31] Yeah.
+[02:31:31] It was purely a little symbolic moment to signal to the remaining users that there was no longer going to be any new releases or support for Python 2.7.
+[02:31:51] Did you shed a single tear while looking out over the horizon?
+[02:31:55] I'm not a very poetic person and I don't shed tears like that, but no.
+[02:32:03] We actually had planned a party, but the party was planned for the US Python conference that year, which never happened, of course, because of the pandemic.
+[02:32:15] Oh, was it like in March or something?
+[02:32:17] Yeah, the conference was going to be, I think, late April that year.
+[02:32:22] Oh.
+[02:32:22] so that that was a very difficult decision to cancel it but
+[02:32:26] they did so anyway if we're going to have a python 4 we're going to have to have both a different
+[02:32:34] reason for for having that and a different process for managing the transition can you
+[02:32:41] imagine a possible process that so so i think you're implying that if there is a 4.0 in some
+[02:32:49] ways it would break back compatibility well so here is here is a concrete thought i've had
+[02:32:58] and i'm not unique but not everyone agrees with this so this is definitely a personal opinion
+[02:33:03] if we were to try something like that no guild python
+[02:33:09] my expectation is that it would feel just different enough
+[02:33:21] at least for the the part of the python ecosystem that is heavily based on c extensions
+[02:33:31] and that is like the entire machine learning data science scientific python world is all based on
+[02:33:41] c extensions for python and so those people would likely feel the pain the most because they
+[02:33:53] even if we don't change anything about the syntax of the language and the semantics of the language
+[02:34:00] when you're writing Python code.
+[02:34:03] We could even say, suppose that after Python, say, 3.19 instead of 3.20,
+[02:34:09] we'll have 4.0.
+[02:34:11] Suppose that's the time when we flip the switch to 4.0,
+[02:34:16] we'll not have a gil.
+[02:34:18] Imagine it was like that.
+[02:34:21] So I would probably say that particular year,
+[02:34:26] year the release that we name 4.0 will be syntactically it will not have any new syntactical
+[02:34:35] features no new modules in the standard library no new built-in functions everything will be
+[02:34:43] at the python level will be purely compatible with python 3.19 however extension modules
+[02:34:53] will have to make a change.
+[02:34:57] They will have to be recompiled.
+[02:34:59] They will not have the same binary interface.
+[02:35:06] The semantics and APIs for some things
+[02:35:12] that are frequently accessed by C extensions
+[02:35:15] will be different.
+[02:35:17] And so for a pure Python user, 4.0 would be a breeze.
+[02:35:23] except that there are very few pure Python users left,
+[02:35:27] because everybody who is using Python for something significant
+[02:35:31] is using third-party extensions.
+[02:35:34] There are like, I don't know, several hundreds of thousands
+[02:35:37] of third-party extensions on the PyPI service.
+[02:35:43] And I'm not saying they're all good,
+[02:35:46] but there is a large list of extensions that would have to do work.
+[02:35:50] And some of those extensions are currently already low on maintainers, and they're struggling to keep afloat.
+[02:36:01] So there you can give a huge heads up to them if you go to 4.0 to really keep developing it.
+[02:36:07] Yeah, we'd probably have to do something like several years before, who knows, maybe five years earlier, like 3.15, we would have to say, and I'm just making the specific numbers up, but at some point we'd have to say the no-gill Python could be an option.
+[02:36:29] it might be a compile time option uh if you want to use no gil python you have to recompile python
+[02:36:39] from source for your platform using your tool set all you have to do is change one configuration
+[02:36:46] variable and then you just run make or configure and make and it will build it for you
+[02:36:52] but now you also have to use the the no gil compatible versions of all extension modules
+[02:37:00] you want to use and so as long as many extension modules don't have fully functional
+[02:37:07] sort of variants that work in the no gil world that's not a very practical thing for python
+[02:37:16] users but it would allow extension developers to test the waters see what they need to
+[02:37:25] syntactically to be able to compile at all maybe they're using functions that are defined by the
+[02:37:33] python 3 runtime that won't be in the python 4 runtime those functions will not work they'll have
+[02:37:38] to find an alternative but they can experiment with that and sort of write test applications
+[02:37:46] And that would be a way to transition.
+[02:37:48] And that could be a series of releases where Python 4 is more and more imminent.
+[02:37:57] We have supported more and more third-party extension modules to have solid support that works for NoGill Python for that new API.
+[02:38:09] and then sort of
+[02:38:13] Python 4.0 is like the official
+[02:38:17] moment that the mayor comes out and cuts the ribbon and now
+[02:38:21] Python, now the sort of no gil mode is the
+[02:38:25] default and maybe the only mode there is.
+[02:38:28] The internet wants to know from Reddit
+[02:38:31] it's a small and fun question. There's many fun questions but
+[02:38:37] out of the PyPy packages, PyPI packages.
+[02:38:43] Do you have ones you like?
+[02:38:46] In your opinion, are there must-have PyPy libraries
+[02:38:50] or ones you use all the time constantly?
+[02:38:52] Oh my, I should really have a standard answer
+[02:38:57] for that question, but like a positive standard answer.
+[02:39:01] But my current standard answer is that
+[02:39:03] I'm not a big user of third-party packages.
+[02:39:06] When I write Python code, I'm usually developing some tooling around building Python itself.
+[02:39:16] And the last thing we want is dependencies on third-party packages.
+[02:39:21] So I tend to just use the standard library.
+[02:39:24] That's where your focus is.
+[02:39:25] That's where your mind is.
+[02:39:27] But do you keep an eye on what's out there to understand where the standard library could be moving, should be moving?
+[02:39:35] It's a good kind of landscape of what's missing from the standard library.
+[02:39:40] Well, usually when something's missing from the standard library nowadays,
+[02:39:44] it is a relatively new idea.
+[02:39:51] And there is a third-party implementation
+[02:39:54] or maybe possibly multiple third-party implementations,
+[02:39:59] but they evolve at a much higher rate than they could when they're in the standard library.
+[02:40:05] So it would be a big reduction in activity to incorporate things like that in the standard
+[02:40:15] library.
+[02:40:15] So I like that there is a lively package ecosystem and that sort of recent trends in the standard
+[02:40:22] library are actually that we're doing the occasional spring cleaning where we're just
+[02:40:27] we're
+[02:40:30] choosing some
+[02:40:33] modules that have not
+[02:40:36] had a lot of change
+[02:40:38] in a long time and
+[02:40:40] that maybe
+[02:40:41] would be better
+[02:40:44] off not existing at all at this
+[02:40:46] point because there might be a better
+[02:40:47] third party alternative
+[02:40:50] anyway and we're sort of
+[02:40:52] slowly removing those
+[02:40:54] often those are things that
+[02:40:56] I spiked somewhere in 1992 or 1993.
+[02:41:02] If you look through the commit history, it's very sad.
+[02:41:07] All cosmetic changes, like changes in the indentation style
+[02:41:12] or the name of this other standard library module got changed.
+[02:41:18] Nothing of any substance.
+[02:41:20] The API is identical to what it was 20 years ago.
+[02:41:23] So speaking of packages, they have a lot of impact on a lot of people's lives.
+[02:41:31] Does it make sense to you why Python has become the primary,
+[02:41:35] the dominant language for the machine learning community?
+[02:41:38] So packages like PyTorch, TensorFlow, SecondLearn,
+[02:41:42] and even like the lower level stuff like NumPy, SciPy, Pandas,
+[02:41:46] Matplotlib with visualization.
+[02:41:47] Can you like, does it make sense to you why it permeated the entire data science, machine learning, AI community?
+[02:41:58] Well, part of it is an effect that's as simple as we're all driving on the right side of the road, right?
+[02:42:08] It's compatibility.
+[02:42:10] Yeah.
+[02:42:11] And part of it is not quite as fundamental as driving on the right side of the road, which you have to do for safety reasons.
+[02:42:24] I mean, you have to agree on something.
+[02:42:27] They could have picked JavaScript or Perl.
+[02:42:29] There was a time in the early 2000s that it really looked like Perl was going to dominate like biosciences.
+[02:42:36] because DNA search was all based on regular expressions,
+[02:42:41] and Perl has the fastest and most comprehensive
+[02:42:43] regular expression engine, still does.
+[02:42:47] I spent quite a long time with Perl.
+[02:42:49] That was another letting go.
+[02:42:51] Letting go of this kind of data processing system.
+[02:42:56] The reasons why Python became the lingua franca
+[02:43:01] of scientific code and machine learning in particular
+[02:43:09] and data science, it really had a lot to do with
+[02:43:14] anything was better than C or C++.
+[02:43:19] Recently, a guy who worked at Lawrence Livermore
+[02:43:23] National Laboratories in the sort of computing division
+[02:43:28] wrote me his memoirs
+[02:43:32] and he had his own view of
+[02:43:35] how he helped something he called
+[02:43:39] computational steering into existence.
+[02:43:43] And this was the idea that you take libraries
+[02:43:47] that in his days were written in Fortran
+[02:43:50] that solved universal mathematical problems.
+[02:43:56] And those libraries still work,
+[02:43:58] But the scientists that use the libraries use them to solve continuously different specific applications and answer different questions.
+[02:44:12] And so those poor scientists were required to use, say, Fortran, because Fortran was the language that the library was written in.
+[02:44:24] And then the scientist would have to write an application that sort of uses the library to solve a particular equation or answer a set of questions.
+[02:44:37] And the same for C++.
+[02:44:40] Because there's interoperability.
+[02:44:43] So the dusty decks are written either in C++ or Fortran.
+[02:44:48] and so Paul Dubois was one of the people who
+[02:44:53] I think in the mid 90s
+[02:44:56] saw that you needed a higher level language
+[02:45:01] for the scientists
+[02:45:03] to sort of tie together
+[02:45:07] the fundamental mathematical algorithms
+[02:45:10] of linear algebra and other stuff
+[02:45:13] and so
+[02:45:15] gradually some libraries started appearing that did very fundamental stuff with arrays of numbers
+[02:45:25] in python i mean when i first created python i was not expecting it to be used for arrays of
+[02:45:32] numbers much i thought that was like an outdated data type and everything was like objects and
+[02:45:39] strings and like python was good and fast at string manipulation and objects obviously but
+[02:45:45] arrays of numbers were not very efficient and the multi-dimensional arrays didn't even exist in the
+[02:45:51] language at all but there were people who realized that python had extensibility
+[02:45:59] that was flexible enough that they could write third-party packages that did support
+[02:46:09] large arrays of numbers and operations on them very efficiently and somehow they got a foothold
+[02:46:16] through sort of different parts of the scientific community i i remembered that the hubble space
+[02:46:24] telescope people in baltimore were somehow big python fans in the late 90s and at various points
+[02:46:32] small improvements were made and more people got in touch with using python to derive these libraries
+[02:46:42] of interesting algorithms and like once once you have a bunch of scientists who are working
+[02:46:51] on similar problems say they're all working on stuff that that come data that comes in from the
+[02:46:56] hubble space telescope but they're looking at different things some some are looking at stars
+[02:47:01] in this galaxy others are looking at galaxies the math is completely different but the
+[02:47:06] underlying libraries are still the same and so they exchange code they say well i wrote this
+[02:47:16] python program or i wrote a python library to solve this class of problems and the other guys
+[02:47:23] either say oh i can use that library too or if you make a few changes i can use that library too
+[02:47:29] why write why start from scratch in pearl or javascript where there's not that infrastructure
+[02:47:36] for arrays of numbers yet whereas in python you have it and so more and more scientists
+[02:47:44] at different places doing different work,
+[02:47:49] discovered Python.
+[02:47:50] And then people who had an idea
+[02:47:53] for an important new fundamental library decided,
+[02:47:57] oh, Python is actually already known to our users.
+[02:48:02] So let's use Python as the user interface.
+[02:48:06] I think that's how TensorFlow,
+[02:48:07] I imagine at least that's how TensorFlow
+[02:48:09] ended up with Python as the user interface.
+[02:48:13] Right.
+[02:48:13] But with TensorFlow, there's a deeper history of what the community, so it's not just like what packages it needs, it's like what the community leans on for programming language.
+[02:48:26] because TensorFlow had a prior library that was internal to Google,
+[02:48:32] but there was also competing machine learning frameworks
+[02:48:36] like Theano, Cafe that were in Python.
+[02:48:40] There was some Scala, some other languages,
+[02:48:44] but Python was really dominating it.
+[02:48:47] And it's interesting because there's other languages
+[02:48:50] from the engineering space like MATLAB that a lot of people used.
+[02:48:56] But different design choices by the company, by the core developers, led to it not spreading.
+[02:49:03] And one of the choices with MATLAB by MathWorks is to not make it open source, right?
+[02:49:09] Or not having people pay.
+[02:49:12] It was a very expensive product.
+[02:49:14] And so universities especially disliked it because it was a price per seat, I remember hearing.
+[02:49:21] Yeah, but I think that's not why it failed or failed to spread.
+[02:49:28] I think the universities didn't like it, but they would still pay for it.
+[02:49:32] The thing is, it didn't feed into that GitHub open source packages culture.
+[02:49:40] And that's somehow a precondition for viral spreading, the hacker culture, like the tinkerer culture.
+[02:49:47] with python it feels like you can build a package from scratch or solve a particular problem
+[02:49:53] and get excited about sharing that package with others and that creates an excitement about a
+[02:49:59] language i tend to like python's approach to open source in particular because it's sort of
+[02:50:04] it's almost egalitarian uh there's there's little hierarchy there's there's obviously some because
+[02:50:14] like you all need to decide whether you drive on the left or the right side of the road sometimes
+[02:50:19] but there is a lot of access for people with little power you don't have to work for a big
+[02:50:26] tech company to make a difference in the python world uh we have affordable events that really
+[02:50:35] care about community and support people and sort of the community is is is like a big deal at our
+[02:50:45] conferences and in in the psf when the psf funds events it's always about growing the community
+[02:50:54] the psf funds very little development they that they do some but most of the develop most of the
+[02:51:04] money that the PSF forks out is to community fostering things.
+[02:51:13] So speaking of egalitarian, last time we talked four years ago, it was just after you stepped
+[02:51:19] down from your role as the benevolent dictator for life, BDFL. Looking back, what are your
+[02:51:26] insights and lessons you learned from that experience about Python developer community,
+[02:51:32] about human nature, about human civilization, life itself?
+[02:51:38] Oh, my.
+[02:51:40] I probably held on to the position too long.
+[02:51:45] I remember being just extremely stressed for a long time,
+[02:51:54] and it wasn't very clear to me what was leading,
+[02:51:59] what was causing the stress.
+[02:52:02] and looking back,
+[02:52:06] I should have sort of relinquished
+[02:52:12] my central role as BDFL sooner.
+[02:52:17] What were the pros and cons of the BDFL role?
+[02:52:20] Like what were the, you not relinquishing it,
+[02:52:23] what are the benefits of that for the community?
+[02:52:25] And what are the drawbacks?
+[02:52:28] Well, the benefits for the community
+[02:52:30] would be things like clarity of vision
+[02:52:38] and sort of a clear direction
+[02:52:43] because I had certain ideas in mind when I created Python
+[02:52:49] and while I sort of let myself be influenced
+[02:52:53] by many other ideas as Python evolved
+[02:52:57] and became more successful and more complex and more used,
+[02:53:05] I also stuck to certain principles.
+[02:53:08] And it's still hard to say what are Python's core principles.
+[02:53:12] But the fact that I was playing that role
+[02:53:17] and sort of always very active
+[02:53:20] grew the community in a certain way.
+[02:53:24] it modeled to the community how to think about how to how to solve a certain problem well
+[02:53:33] that was a source of stress but it was also beneficial it was a source of stress for me
+[02:53:37] personally but it was beneficial for the community because uh people people sort of
+[02:53:44] over time had learned how i was thinking and could predict
+[02:53:50] but how I would decide about a particular issue
+[02:53:56] and not always perfectly of course
+[02:53:57] but there was like
+[02:53:58] there wasn't a lot of jerking around
+[02:54:02] like this year we're all
+[02:54:04] this year the Democrats are in power
+[02:54:06] and we're doing these kind of things
+[02:54:08] and now the Republicans are in power
+[02:54:10] and they roll all that back and do those kind of things
+[02:54:13] there is a clear fairly straight path ahead
+[02:54:17] And so fortunately, the successor structure with the steering council has sort of found a similar way of leading the community in a fairly steady direction without stagnating.
+[02:54:36] And for me personally, it's more fun because there are things I can just ignore.
+[02:54:42] Yeah.
+[02:54:42] Oh, yeah.
+[02:54:43] There's a bug in multiprocessing.
+[02:54:44] Let someone else decide whether that's important to solve or not.
+[02:54:50] I'll stick to typing in the ASYNCIO and the faster interpreter.
+[02:54:56] Yeah, it allows you to focus a little bit more.
+[02:54:58] Yeah.
+[02:55:00] What are interesting differences in culture, if you can comment on,
+[02:55:03] between Google, Dropbox, and Microsoft from a Python programming perspective,
+[02:55:08] all places you've been to?
+[02:55:09] The positive.
+[02:55:10] Mm-hmm.
+[02:55:11] Is there a difference or is it just about people?
+[02:55:14] and there's great people everywhere?
+[02:55:17] Or is there culture differences?
+[02:55:20] So Dropbox is much smaller than the other two in your list.
+[02:55:25] Yeah.
+[02:55:25] So that is a big difference.
+[02:55:30] The set of products they provide is narrower,
+[02:55:33] so they're more focused, smaller code-based.
+[02:55:35] Yeah, and Dropbox sort of, at least during the time I was there,
+[02:55:40] had the tendency of sort of making a big plan,
+[02:55:46] putting the whole company behind that plan for a year,
+[02:55:49] and then evaluate, and then suddenly find that
+[02:55:53] everything was wrong about the plan,
+[02:55:57] and then they had to do something completely different.
+[02:56:01] So there was like the annual engineering reorg
+[02:56:05] was sort of an unpleasant tradition at Dropbox
+[02:56:09] because like, oh, there's a new VP of engineering.
+[02:56:12] And so now all the directors are being reshuffled.
+[02:56:14] And this guy was in charge of infrastructure one year
+[02:56:20] and the next year he was made in charge of,
+[02:56:23] I don't know, product development.
+[02:56:26] It's fascinating because like,
+[02:56:27] you don't think about these companies internally,
+[02:56:29] but I, you know, Dropbox to me from the very beginning
+[02:56:32] was one of my favorite services.
+[02:56:34] There's certain like programs and online services
+[02:56:37] that make me happy, make me more efficient,
+[02:56:41] and all that kind of stuff.
+[02:56:42] But one of the powers of those kinds of services,
+[02:56:45] they disappear.
+[02:56:46] You're not supposed to think about how it all works.
+[02:56:48] But it's incredible to me that you can sync stuff effortlessly
+[02:56:52] across so many machines so quickly
+[02:56:55] and don't have to worry about conflicts.
+[02:56:59] They take care of the...
+[02:57:00] As a person that comes from version repositories
+[02:57:04] and all that kind of stuff,
+[02:57:05] or merge is super difficult.
+[02:57:07] And just keeping different versions of different files is very tricky.
+[02:57:11] The fact that they could take care of that is just, I don't know.
+[02:57:14] The engineering behind the scenes must be super difficult,
+[02:57:17] both on the computer infrastructure and the software.
+[02:57:20] A lot of internal sort of hand-wringing about things like that.
+[02:57:26] But the product itself always worked very smoothly.
+[02:57:31] Yeah.
+[02:57:32] But there's probably a lot of lessons to that.
+[02:57:34] You can have a lot of turmoil inside on the engineering side,
+[02:57:37] but if the product is good, the product is good.
+[02:57:40] And maybe don't mess with that either.
+[02:57:43] When it's good, it's like with Google,
+[02:57:46] focus on the search and the ads.
+[02:57:50] And the money will come.
+[02:57:51] Yeah, and make sure that's done extremely well.
+[02:57:54] And don't forget what you do extremely well.
+[02:57:56] In what ways do you provide value and happiness to the world?
+[02:58:01] Make sure you do that well.
+[02:58:04] Is there something else to say about Google and Microsoft?
+[02:58:07] Microsoft has had a very fascinating shift recently
+[02:58:09] with a new CEO,
+[02:58:13] with recent CEO,
+[02:58:15] with purchasing GitHub,
+[02:58:17] embracing open source culture,
+[02:58:19] embracing the developer culture.
+[02:58:20] It's pretty interesting to see.
+[02:58:22] That's like why I joined Microsoft.
+[02:58:25] I mean, after retiring
+[02:58:26] and thinking that I would stay retired
+[02:58:30] for the rest of my life,
+[02:58:31] which of course was a ridiculous thought,
+[02:58:33] but i was i was i was done working for a bit and then the pandemic made me realize that work
+[02:58:39] work can also provide a source of fulfillment keep you keep you out of trouble
+[02:58:46] uh microsoft is a very interesting company because it has this incredible very long and
+[02:58:56] varied history and this amazing catalog of products that many of which also date way back
+[02:59:06] i mean i've been been talking to a bunch of excel people lately and excel is like 35 years old yeah
+[02:59:17] and they can still read spreadsheets that that they might find on an old floppy drive
+[02:59:23] yeah
+[02:59:25] there's so many incredible tools
+[02:59:29] through the years
+[02:59:29] Excel, one of the great
+[02:59:32] shames of my life
+[02:59:35] is that I've never
+[02:59:37] learned how to use Excel well
+[02:59:39] I mean it just always felt like
+[02:59:41] so many features are there
+[02:59:42] it's similar with ADEs like PyCharm
+[02:59:45] it feels like
+[02:59:46] I converge quickly to the
+[02:59:49] dumbest way to use a thing to get the job done
+[02:59:51] when clearly there's so much more
+[02:59:53] power your fingertips.
+[02:59:55] Yeah.
+[02:59:56] But I do think there's probably expert users of Excel.
+[02:59:59] Oh, Excel is a cash cow, actually.
+[03:00:03] Oh, it actually brings in money.
+[03:00:04] Oh, yeah.
+[03:00:06] A lot of the engineering, sort of, if you look deep inside Excel, there's some very
+[03:00:13] good engineering, very, very impressive stuff.
+[03:00:17] Okay, now I need to definitely learn Excel a little better.
+[03:00:19] I had issues because I'm a keyboard person, so I had issues coming up with shortcuts.
+[03:00:25] And Microsoft sometimes, it's changed over the years, but sometimes they kind of want to make things easier for you on the surface,
+[03:00:33] and therefore make it harder for people that like to have shortcuts and all that kind of stuff to optimize their workflow.
+[03:00:42] Now, Excel is probably, people are probably yelling at me, it's like, no, Excel probably has a lot of ways to optimize a workflow.
+[03:00:48] In fact, I keep discovering that there are many features in Excel
+[03:00:52] that only exist at keyboard shortcuts.
+[03:00:56] Yeah, that's the sense I have.
+[03:00:58] And now, like, I'm embarrassed that it's just...
+[03:01:01] You just have to know what they are.
+[03:01:03] That's like, there's no logic or reason to the assignment
+[03:01:08] of the keyboard shortcuts because they go back even longer than 35 years.
+[03:01:14] Can you maybe comment about Sachin Adela
+[03:01:16] and how hard it is for a CEO to sort of pivot a company
+[03:01:20] towards open source, towards developer culture?
+[03:01:23] Is there something you could see about like,
+[03:01:25] what's the role of leadership in such a pivot
+[03:01:29] and definition of a new vision?
+[03:01:31] I've never met him, but I hear he's just a really sharp thinker,
+[03:01:41] but he also has an incredible business sense.
+[03:01:45] he took the organization that had very solid pieces but that was also struggling
+[03:01:53] with all sorts of shameful things especially the Steve Ballmer time I imagine in part through his
+[03:02:03] personal charm and thinking and of course the the great trust that that the the rest of the
+[03:02:09] leadership has in him, he managed to really turn the company around and sort of change it from
+[03:02:17] openly hostile to open source, to actively embracing open source. And that doesn't mean
+[03:02:25] that suddenly Excel is going to go open source. But that means that there's room for a product
+[03:02:31] like VS Code, which is open source. Yeah, it's fascinating. It gives me faith that
+[03:02:37] large companies with good leadership can grow, can expand, can change and pivot and so on,
+[03:02:44] develop. Because it gets harder and harder as the company gets large.
+[03:02:49] You wrote a blog post in response to a person looking for advice about whether with a CS degree
+[03:02:54] to choose a nine to five job or to become an entrepreneur. It's an interesting question.
+[03:03:00] If you just think from first principles right now, somebody has took a few years in programming,
+[03:03:06] has loved software engineering.
+[03:03:08] In some sense, creating Python is an entrepreneurial endeavor.
+[03:03:13] That's a choice that a lot of people
+[03:03:16] that are good programmers have to make.
+[03:03:18] Do I work for a big company or do I create something new?
+[03:03:25] Or you can work for a big company
+[03:03:27] and create something new there.
+[03:03:30] Oh, inside the...
+[03:03:32] Yeah.
+[03:03:32] I mean, big companies have individuals who create new stuff that eventually grows big all the time.
+[03:03:41] And if you're the person that creates a new thing and grows big, you'll have a chance to move up quickly in the company to run that thing.
+[03:03:48] if that's your aspiration but what what can also happen is that someone is a brilliant engineer and
+[03:03:57] sort of builds a great first version of a product and has no aspirations to then become a manager
+[03:04:07] and grow the team from five people to 20 people to 100 people to a thousand people and
+[03:04:13] be in charge of hiring and meetings and they move on to inventing another crazy thing inside the
+[03:04:23] same company or sometimes they they found a startup or they moved to a different great
+[03:04:31] large or small company there's all sorts of models and sometimes people sort of do have this
+[03:04:39] whole trajectory from engineer buckling down writing code not nine to five but more like
+[03:04:48] noon till midnight seven days a week and coming up with the product and sort of
+[03:04:57] staying in charge i mean if you take drew hauston dropbox's founder he is still the ceo
+[03:05:06] and at least when when i was there he had not checked out or anything he was he was good ceo
+[03:05:14] but he had started out as the technical inventor or co-inventor yeah and so he was someone who
+[03:05:22] i don't know if he always aspired that i think when when he was 16 he already started a company
+[03:05:29] So maybe he did, but he sort of, it turned out that he did have the personal sort of skill set needed to grow and stay on top.
+[03:05:43] And other people sort of are brilliant engineers and horrible at management.
+[03:05:49] I count myself at least in the second category.
+[03:05:53] So your first love and still your love is to be the quote-unquote individual contributor, so the programmer.
+[03:06:02] Do you have advice for a programming beginner on how to learn Python the right way?
+[03:06:13] Find something you actually want to do with it.
+[03:06:18] if you say i want to learn skill x that's not enough motivation you need to pick something
+[03:06:27] and it can be it can be a crazy problem you want to solve it can be completely unrealistic
+[03:06:34] but something that that challenges you in into actually learning coding in in some language
+[03:06:48] And there's so many projects out there you can look for.
+[03:06:51] That doesn't have to be some big ambitious thing.
+[03:06:53] It could be writing a small bot.
+[03:06:56] If you're into social media, you can write a Reddit bot or a Twitter bot
+[03:06:59] or some aspect of automating something that you do every single day,
+[03:07:06] processing files, all that kind of stuff.
+[03:07:08] Nowadays, you can take machine learning components
+[03:07:11] and sort of plug those things together, do cool stuff with them.
+[03:07:17] So that's actually a really good example.
+[03:07:19] So if you're interested in machine learning,
+[03:07:21] the state of machine learning is such that a tutorial that takes an hour
+[03:07:26] can get you to start using pre-trained models to do something super cool.
+[03:07:32] And that's a good way to learn Python
+[03:07:33] because you learn just enough to run this model,
+[03:07:36] and that's like a sneaky way to get in there to figure out how to import stuff,
+[03:07:41] how to write basic I.O., how to run functions.
+[03:07:47] I'm not sure if it's the best way to learn the basics in Python,
+[03:07:50] but it could be nice to just fall in love first
+[03:07:53] and then figure out the basics, right?
+[03:07:54] Yeah, you can't expect to learn Python from a one-hour video.
+[03:08:00] I'm blanking out on the name of someone
+[03:08:03] who wrote a very funny blog post where he said,
+[03:08:10] I see all these ads for things like,
+[03:08:13] learn Python in 10 days or so.
+[03:08:17] And he said the goal should be learn Python in 10 years.
+[03:08:22] That's hilarious, but I completely disagree with that.
+[03:08:26] I think the criticism behind that is that the places,
+[03:08:31] just like the blog post from earlier,
+[03:08:33] the places that tell you learn Python in five minutes or 10 minutes,
+[03:08:36] they're actually usually really bad tutorials.
+[03:08:38] So the thing is, I do believe that you can learn a thing
+[03:08:42] in an hour to like get some interesting quick like it hooks you i mean this but it just takes
+[03:08:51] a tremendous amount of skill to be that kind of educator richard fineman was able to condense a
+[03:08:55] lot of ideas in physics in a very short amount of time but that takes a deep deep understanding
+[03:09:00] and so yes of course the actual i think the 10 the 10 years is about the experience
+[03:09:06] the pain along the way and there's well you have to practice you can memorize the syntax
+[03:09:12] but well i couldn't but maybe maybe someone else can but that doesn't make you a coder
+[03:09:19] yeah actually coding has changed in fascinating ways because so much of uh coding is copying
+[03:09:26] pastings from stack overflow and then adjusting which is another way of coding and i don't want
+[03:09:31] to talk down to that kind of style of coding because it's kind of nicely efficient but you
+[03:09:36] know where that is going a code generation no seriously get up copilot yeah copilot i use it
+[03:09:44] every day and it really yeah it writes a lot of code for me and usually it's slightly wrong but
+[03:09:51] it still saves me typing because all i have to do is like change one word in a line of text that
+[03:09:58] otherwise it it generated perfectly and like how many times are you looking for like oh what was
+[03:10:06] I doing this morning? I was looking for a begin
+[03:10:08] marker and I was looking for an
+[03:10:10] end marker. And so
+[03:10:12] begin is
+[03:10:14] blah blah blah search for
+[03:10:16] begin
+[03:10:18] this is the begin token
+[03:10:19] and then the next line
+[03:10:22] I type E and it
+[03:10:24] completes the whole line
+[03:10:26] with end instead of begin.
+[03:10:28] That's a very simple example.
+[03:10:30] Sometimes it sort of
+[03:10:31] if I name my function right it writes
+[03:10:34] a 5 or 10 line function.
+[03:10:36] and you know Python enough to very quickly then detect the issues.
+[03:10:44] So it becomes a really good dance partner then.
+[03:10:46] It doesn't save me a lot of thinking, but since I'm a poor typist,
+[03:10:50] I'm very much appreciative of all the typing it does for me.
+[03:10:57] Much better, actually, than the previous generation of suggestions
+[03:11:01] that are also still built in VS Code,
+[03:11:04] where when you hit like a dot,
+[03:11:08] it tries to guess what the type is of the variable
+[03:11:12] to the left of the dot,
+[03:11:13] and then it gives you a list,
+[03:11:15] a pop-down menu of what the attributes of that object are.
+[03:11:19] But Copilot is much, much smoother than that.
+[03:11:22] Well, it's fascinating to hear that you use GitHub Copilot.
+[03:11:26] Do you think, do you worry about the future of that?
+[03:11:29] did the automatic code generation,
+[03:11:33] the increasing amount of that kind of capability,
+[03:11:37] are programmers' jobs threatened
+[03:11:40] or is there still a significant role for humans?
+[03:11:43] Are programmers' jobs threatened
+[03:11:44] by the existence of stack overflow?
+[03:11:48] I don't think so.
+[03:11:49] It helps you take care of the boring stuff
+[03:11:52] and you shouldn't try to use it to do something
+[03:11:56] that you have no way of understanding what you're doing yet.
+[03:12:01] A tool like that is always best
+[03:12:04] when the question you're asking is,
+[03:12:07] please remind me of how I do this,
+[03:12:10] which I could do, I could look up how to do it,
+[03:12:15] but right now I've forgotten
+[03:12:18] whether the method is called foo or bar
+[03:12:21] or what the shape of the API is.
+[03:12:24] Does it use a builder object or a constructor or a factory or something else?
+[03:12:33] And what are the parameters?
+[03:12:35] It serves that role.
+[03:12:36] It's like a great assistant.
+[03:12:39] But the creative work of sort of deciding what you want the code to do is totally yours.
+[03:12:48] What do you think is the future of Python in the next 10, 20, 50 years, 100 years?
+[03:12:52] You look forward.
+[03:12:53] you ever think about you ever imagine a future of human civilization living inside the metaverse
+[03:12:59] on mars humanoid robots everywhere what part does python play in that
+[03:13:06] it'll eventually become sort of a legacy language uh that plays an important role but that that
+[03:13:15] most people have never heard of and uh don't need to know about just like all kinds of
+[03:13:21] basic structures in biology, like mitochondria.
+[03:13:29] So it permeates all of life, all of digital life,
+[03:13:33] but people just build on top of it.
+[03:13:35] And they only know the stuff that's on top of it.
+[03:13:37] Yeah.
+[03:13:38] Because you build layers of abstractions.
+[03:13:40] I mean, most programmers nowadays rarely need to do binary arithmetic, right?
+[03:13:48] yeah or even think about it or even learn about it or they could go quite far without knowing
+[03:13:56] i started building little digital circuits out of nand gates that i built myself with
+[03:14:04] transistors and resistors so i'd sort of i feel very blessed that with with that start when i was
+[03:14:12] a teenager i i learned some of the basic at least concepts that that go into building a computer
+[03:14:23] and i sort of every part i have some understanding what what it's for and why it's there and how it
+[03:14:33] works and i can't forget about all that most of the time but i sort of i enjoy knowing oh if you
+[03:14:41] go deeper you at some point you get to uh nand gates and half adders and shift registers and
+[03:14:49] when it comes to the point of how do you how do you actually make a chip out of silicon i have no
+[03:14:55] idea that's just magic to me but you enjoy knowing that you can walk a while towards the lower and
+[03:15:02] lower layers but you don't need to it's nice the other day as a sort of a mental exercise i was
+[03:15:10] trying to figure out if I could build a flip-flop circuit out of relays.
+[03:15:20] I was just sort of trying to remember, oh, how does a relay work?
+[03:15:26] Yeah, there's like this electromagnetic force that pulls a switch open or shut.
+[03:15:34] And you can have like, it can open one switch and shut another.
+[03:15:39] and you can have multiple contacts that go at once
+[03:15:44] and how many relays do I really need to sort of represent
+[03:15:48] one bit of information?
+[03:15:50] Can the relay just feed on itself?
+[03:15:52] And it was, I don't think I got to the final solution,
+[03:15:56] but it was fun that I could still do a little bit
+[03:16:00] of problem solving and thinking at that level.
+[03:16:04] And it's cool how we build on top of each other.
+[03:16:06] So there's people that are just, you stood on the shoulders of giants,
+[03:16:11] and there's others that will stand on your shoulders,
+[03:16:13] and it's a giant, beautiful hierarchy.
+[03:16:15] Yeah, I feel I sort of covered this middle layer of the technology stack
+[03:16:21] where it sort of peters out below the level of NAND gates.
+[03:16:28] And at the top, I sort of lose track when it gets to machine learning.
+[03:16:33] and then eventually the machine learning will build higher and higher layers
+[03:16:37] that will help us understand the lowest layer of the physics
+[03:16:41] and thereby the universe figures out how it itself works
+[03:16:47] maybe maybe not
+[03:16:49] yeah I did I mean it's it's possible I mean
+[03:16:52] if you think of human consciousness if that's even the right concept
+[03:16:57] it's it's interesting that that sort of we have this
+[03:17:02] super parallel brain that does all these incredible parallel operations like image recognition
+[03:17:10] i recognize your face does huge amount of processing that goes on in parallel there's
+[03:17:17] lots of nerves between my eyes and my brain and the brain does a whole bunch of stuff all at once
+[03:17:23] because it's actually really slow circuits but there are many of them that all work together
+[03:17:28] on the other hand when I'm speaking everything is completely sequential I have to sort of string
+[03:17:38] words together one at a time and when I'm thinking about stuff when I'm understanding the world
+[03:17:46] I'm also thinking of everything like one step at a time and so we've sort of we've got all this
+[03:17:56] this incredible parallel circuitry in our brains and eventually we use that to simulate
+[03:18:03] a single threaded much much higher level interpreter
+[03:18:09] it's exactly i mean that's the illusion of it that's the illusion
+[03:18:14] of it for us that it's a single sequential set of thoughts and all of that came from a single cell
+[03:18:22] through the process of embryogenesis.
+[03:18:25] So DNA is the code.
+[03:18:28] DNA holds the entirety of the code,
+[03:18:30] the information and how to use that information
+[03:18:33] to build up an organism.
+[03:18:35] The entire like, the arms, the legs.
+[03:18:38] How is it built?
+[03:18:39] Yeah.
+[03:18:39] The brain.
+[03:18:40] So you don't buy a computer.
+[03:18:43] You buy like a...
+[03:18:44] You buy a seed, a diagram.
+[03:18:47] And then you plant the computer
+[03:18:48] and it builds itself in almost the same way.
+[03:18:52] and then does the computation
+[03:18:54] and then eventually dies.
+[03:18:59] It gets stale,
+[03:19:00] but gives birth to young computers more and more
+[03:19:03] and gives them lessons,
+[03:19:05] but they figure stuff out on their own.
+[03:19:07] And over time, it goes on that way.
+[03:19:09] And those computers, when they go to college,
+[03:19:12] try to figure out how to program
+[03:19:13] and they built their own little computers.
+[03:19:16] They're increasingly more intelligent,
+[03:19:18] increasingly higher and higher levels of abstractions.
+[03:19:21] Isn't it interesting that you see the same thing appearing at different levels, though?
+[03:19:29] Because you have cells that create new cells, and eventually that builds a whole organism.
+[03:19:39] But then the animal or the plant or the human has its own mechanism of replication that is sort of connected in a very complicated way to the mechanism of replication of the cells.
+[03:19:57] And then if you look inside the cell, if you see how DNA and proteins are connected, then there is yet another completely different mechanism whereby proteins are mass produced using enzymes and a little bit of code from DNA.
+[03:20:17] And of course, viruses break into it at that level.
+[03:20:20] And while the mechanisms might be different, it seems like the nature of the mechanism is the same.
+[03:20:29] And it carries across natural languages and programming languages, humans, maybe even human civilizations or intelligent civilizations, and then all the way down to the single cell organism.
+[03:20:44] It is fascinating to see what abstraction levels are built on top of individual humans.
+[03:20:52] Yeah.
+[03:20:53] And how you have like whole societies that sort of have a similar self-preservation.
+[03:21:02] I don't know what it is.
+[03:21:04] Instinct, nature, abstraction as the individuals have and the cells have.
+[03:21:11] And they self-replicate and breed in different ways.
+[03:21:13] it's hard for us humans to introspect it
+[03:21:16] because we were very focused
+[03:21:17] on our particular layer of abstraction.
+[03:21:20] But from an alien perspective,
+[03:21:22] looking on earth,
+[03:21:23] they'll probably see the higher level organism
+[03:21:27] of human civilization
+[03:21:28] as part of this bigger organism
+[03:21:31] of life on earth itself.
+[03:21:33] In fact, that could be an organism just alone,
+[03:21:35] just life, life, life on earth.
+[03:21:38] This has been a wild,
+[03:21:41] both philosophical and technical conversation
+[03:21:43] Guido, you're an amazing human being.
+[03:21:46] You were gracious enough to talk to me
+[03:21:48] when I was first doing this podcast
+[03:21:50] and one of the earliest first people I've talked to,
+[03:21:54] somebody I admired for a long time.
+[03:21:56] It's just a huge honor that you did it at that time
+[03:21:58] and you do it again.
+[03:21:59] You're awesome.
+[03:21:59] Thank you, Lex.
+[03:22:01] Thanks for listening to this conversation
+[03:22:03] with Guido Ben-Rossam.
+[03:22:04] To support this podcast,
+[03:22:06] please check out our sponsors in the description.
+[03:22:08] And now let me leave you some words from Oscar Wilde.
+[03:22:11] experience is the name that everyone gives to their mistakes. Thank you for listening and hope
+[03:22:17] to see you next time.

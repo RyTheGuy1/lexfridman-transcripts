@@ -1,0 +1,5447 @@
+{
+ "id": "2020-06-27_david-patterson",
+ "title": "#104 – David Patterson: Computer Architecture and Data Storage",
+ "date": "2020-06-27",
+ "page": "https://lexfridman.com/david-patterson",
+ "audio_url": "https://media.blubrry.com/takeituneasy/content.blubrry.com/takeituneasy/lex_ai_david_patterson.mp3",
+ "duration": 6619,
+ "official_url": null,
+ "source": "lexicap (Andrej Karpathy, Whisper large; huggingface.co/datasets/nmac/lex_fridman_podcast)",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.44,
+   "text": "The following is a conversation with David Patterson, touring award winner and professor"
+  },
+  {
+   "start": 5.44,
+   "end": 10.8,
+   "text": "of computer science at Berkeley. He's known for pioneering contributions to RISC processor"
+  },
+  {
+   "start": 10.8,
+   "end": 18.8,
+   "text": "architecture used by 99% of new chips today and for co creating RAID storage. The impact that"
+  },
+  {
+   "start": 18.8,
+   "end": 25.04,
+   "text": "these two lines of research and development have had in our world is immeasurable. He's also one of"
+  },
+  {
+   "start": 25.04,
+   "end": 30.16,
+   "text": "the great educators of computer science in the world. His book with John Hennessy is how I first"
+  },
+  {
+   "start": 30.16,
+   "end": 58.88,
+   "text": "learned about and was humbled by the inner workings of machines at the lowest level."
+  },
+  {
+   "start": 81.12,
+   "end": 84.4,
+   "text": "This episode is supported by the Jordan Harbinger Show."
+  },
+  {
+   "start": 84.4,
+   "end": 90.8,
+   "text": "Go to Jordan Harbinger.com slash Lex. It's how he knows I sent you on that page. There's links"
+  },
+  {
+   "start": 90.8,
+   "end": 96.56,
+   "text": "to subscribe to it on Apple podcast, Spotify, and everywhere else. I've been binging on this podcast."
+  },
+  {
+   "start": 96.56,
+   "end": 101.6,
+   "text": "It's amazing. Jordan is a great human being. He gets the best out of his guests, dives deep,"
+  },
+  {
+   "start": 101.6,
+   "end": 106.08,
+   "text": "calls them out when it's needed, and makes the whole thing fun to listen to. He's interviewed"
+  },
+  {
+   "start": 106.08,
+   "end": 112.56,
+   "text": "Kobe Bryant, Mark Cuban, Neil deGrasse Tyson, Garry Kasparov, and many more. I recently listened"
+  },
+  {
+   "start": 112.56,
+   "end": 118.08,
+   "text": "to his conversation with Frank Abagnale, author of Catch Me If You Can, and one of the world's"
+  },
+  {
+   "start": 118.08,
+   "end": 125.12,
+   "text": "most famous con men. Perfect podcast length and topic for a recent long distance run that I did."
+  },
+  {
+   "start": 125.84,
+   "end": 132.72,
+   "text": "Again, go to Jordan Harbinger.com slash Lex to give him my love and to support this podcast."
+  },
+  {
+   "start": 133.52,
+   "end": 137.04,
+   "text": "Subscribe also on Apple podcast, Spotify, and everywhere else."
+  },
+  {
+   "start": 137.04,
+   "end": 143.28,
+   "text": "This show is presented by Cash App, the greatest sponsor of this podcast ever, and the number one"
+  },
+  {
+   "start": 143.28,
+   "end": 149.2,
+   "text": "finance app in the App Store. When you get it, use code LEX PODCAST. Cash App lets you send money"
+  },
+  {
+   "start": 149.2,
+   "end": 155.04,
+   "text": "to friends, buy Bitcoin, and invest in the stock market with as little as $1. Since Cash App allows"
+  },
+  {
+   "start": 155.04,
+   "end": 159.04,
+   "text": "you to buy Bitcoin, let me mention that cryptocurrency in the context of the history"
+  },
+  {
+   "start": 159.04,
+   "end": 164.08,
+   "text": "of money is fascinating. I recommend Ascent of Money as a great book on this history."
+  },
+  {
+   "start": 164.08,
+   "end": 170.24,
+   "text": "Also, the audiobook is amazing. Debits and credits on Ledger started around 30,000 years ago."
+  },
+  {
+   "start": 170.24,
+   "end": 175.76,
+   "text": "The US dollar created over 200 years ago, and the first decentralized cryptocurrency released just"
+  },
+  {
+   "start": 175.76,
+   "end": 180.72,
+   "text": "over 10 years ago. So given that history, cryptocurrency is still very much in its early"
+  },
+  {
+   "start": 180.72,
+   "end": 186.16,
+   "text": "days of development, but it's still aiming to and just might redefine the nature of money."
+  },
+  {
+   "start": 186.88,
+   "end": 192.64,
+   "text": "So again, if you get Cash App from the App Store or Google Play, and use the code LEX PODCAST,"
+  },
+  {
+   "start": 192.64,
+   "end": 199.44,
+   "text": "you get $10, and Cash App will also donate $10 to FIRST, an organization that is helping to"
+  },
+  {
+   "start": 199.44,
+   "end": 205.36,
+   "text": "advance robotics and STEM education for young people around the world. And now, here's my"
+  },
+  {
+   "start": 205.36,
+   "end": 212.48,
+   "text": "conversation with David Patterson. Let's start with the big historical question. How have computers"
+  },
+  {
+   "start": 212.48,
+   "end": 218.4,
+   "text": "changed in the past 50 years at both the fundamental architectural level and in general, in your eyes?"
+  },
+  {
+   "start": 218.4,
+   "end": 222.96,
+   "text": "David Patterson Well, the biggest thing that happened was the invention of the microprocessor."
+  },
+  {
+   "start": 222.96,
+   "end": 232.24,
+   "text": "So computers that used to fill up several rooms could fit inside your cell phone. And not only"
+  },
+  {
+   "start": 232.24,
+   "end": 237.6,
+   "text": "did they get smaller, they got a lot faster. So they're a million times faster than they were"
+  },
+  {
+   "start": 238.16,
+   "end": 246.32,
+   "text": "50 years ago, and they're much cheaper, and they're ubiquitous. There's 7.8 billion people"
+  },
+  {
+   "start": 246.32,
+   "end": 250.96,
+   "text": "on this planet. Probably half of them have cell phones right now, which is remarkable."
+  },
+  {
+   "start": 250.96,
+   "end": 254.8,
+   "text": "Soterios Johnson That's probably more microprocessors than there are people."
+  },
+  {
+   "start": 254.8,
+   "end": 256.8,
+   "text": "David Patterson Sure. I don't know what the ratio is,"
+  },
+  {
+   "start": 256.8,
+   "end": 261.52,
+   "text": "but I'm sure it's above one. Maybe it's 10 to 1 or some number like that."
+  },
+  {
+   "start": 261.52,
+   "end": 263.76,
+   "text": "Soterios Johnson What is a microprocessor?"
+  },
+  {
+   "start": 263.76,
+   "end": 267.52,
+   "text": "David Patterson So a way to say what a microprocessor is,"
+  },
+  {
+   "start": 267.52,
+   "end": 272.24,
+   "text": "is to tell you what's inside a computer. So a computer forever has classically had"
+  },
+  {
+   "start": 272.24,
+   "end": 278.64,
+   "text": "five pieces. There's input and output, which kind of naturally, as you'd expect, is input is like"
+  },
+  {
+   "start": 278.64,
+   "end": 288.88,
+   "text": "speech or typing, and output is displays. There's a memory, and like the name sounds, it remembers"
+  },
+  {
+   "start": 288.88,
+   "end": 294.48,
+   "text": "things. So it's integrated circuits whose job is you put information in, then when you ask for it,"
+  },
+  {
+   "start": 294.48,
+   "end": 300.4,
+   "text": "it comes back out. That's memory. And the third part is the processor, where the microprocessor"
+  },
+  {
+   "start": 300.4,
+   "end": 307.12,
+   "text": "comes from. And that has two pieces as well. And that is the control, which is kind of the brain"
+  },
+  {
+   "start": 307.92,
+   "end": 315.44,
+   "text": "of the processor. And what's called the arithmetic unit, it's kind of the brawn of the computer. So"
+  },
+  {
+   "start": 315.44,
+   "end": 319.68,
+   "text": "if you think of the, as a human body, the arithmetic unit, the thing that does the"
+  },
+  {
+   "start": 319.68,
+   "end": 325.28,
+   "text": "number crunching is the body and the control is the brain. So those five pieces, input, output,"
+  },
+  {
+   "start": 325.28,
+   "end": 334.08,
+   "text": "memory, arithmetic unit, and control are, have been in computers since the very dawn. And the"
+  },
+  {
+   "start": 334.08,
+   "end": 339.44,
+   "text": "last two are considered the processor. So a microprocessor simply means a processor that"
+  },
+  {
+   "start": 339.44,
+   "end": 346.24,
+   "text": "fits on a microchip. And that was invented about, you know, 40 years ago, was the first microprocessor."
+  },
+  {
+   "start": 346.24,
+   "end": 352.32,
+   "text": "It's interesting that you refer to the arithmetic unit as the, like you connected to the body and"
+  },
+  {
+   "start": 352.32,
+   "end": 357.44,
+   "text": "the controllers of the brain. So I guess, I never thought of it that way. It's a nice way to think"
+  },
+  {
+   "start": 357.44,
+   "end": 365.12,
+   "text": "of it because most of the actions the microprocessor does in terms of literally sort of computation,"
+  },
+  {
+   "start": 365.12,
+   "end": 370.16,
+   "text": "but the microprocessor does computation. It processes information. And most of the thing it"
+  },
+  {
+   "start": 370.16,
+   "end": 376.08,
+   "text": "does is basic arithmetic operations. What are the operations, by the way?"
+  },
+  {
+   "start": 376.08,
+   "end": 382.72,
+   "text": "It's a lot like a calculator. So there are add instructions, subtract instructions,"
+  },
+  {
+   "start": 382.72,
+   "end": 392.24,
+   "text": "multiply and divide. And kind of the brilliance of the invention of the computer or the processor"
+  },
+  {
+   "start": 392.96,
+   "end": 399.12,
+   "text": "is that it performs very trivial operations, but it just performs billions of them per second."
+  },
+  {
+   "start": 399.12,
+   "end": 404.88,
+   "text": "And what we're capable of doing is writing software that can take these very trivial instructions"
+  },
+  {
+   "start": 404.88,
+   "end": 409.44,
+   "text": "and have them create tasks that can do things better than human beings can do today."
+  },
+  {
+   "start": 409.44,
+   "end": 415.36,
+   "text": "Just looking back through your career, did you anticipate the kind of how good we would be able"
+  },
+  {
+   "start": 415.36,
+   "end": 423.28,
+   "text": "to get at doing these small, basic operations? How many surprises along the way where you just"
+  },
+  {
+   "start": 423.28,
+   "end": 429.2,
+   "text": "kind of sat back and said, wow, I didn't expect it to go this fast, this good?"
+  },
+  {
+   "start": 429.2,
+   "end": 437.28,
+   "text": "MG Well, the fundamental driving force is what's called Moore's law, which was named after Gordon"
+  },
+  {
+   "start": 437.28,
+   "end": 443.36,
+   "text": "Moore, who's a Berkeley alumnus. And he made this observation very early in what are called"
+  },
+  {
+   "start": 443.36,
+   "end": 449.12,
+   "text": "semiconductors. And semiconductors are these ideas, you can build these very simple switches,"
+  },
+  {
+   "start": 449.12,
+   "end": 454.24,
+   "text": "and you can put them on these microchips. And he made this observation over 50 years ago."
+  },
+  {
+   "start": 454.24,
+   "end": 458.32,
+   "text": "He looked at a few years and said, I think what's going to happen is the number of these little"
+  },
+  {
+   "start": 458.32,
+   "end": 464.96,
+   "text": "switches called transistors is going to double every year for the next decade. And he said this"
+  },
+  {
+   "start": 464.96,
+   "end": 471.76,
+   "text": "in 1965. And in 1975, he said, well, maybe it's going to double every two years. And that what"
+  },
+  {
+   "start": 471.76,
+   "end": 478.72,
+   "text": "other people since named that Moore's law guided the industry. And when Gordon Moore made that"
+  },
+  {
+   "start": 478.72,
+   "end": 488.72,
+   "text": "prediction, he wrote a paper back in, I think, in the 70s and said, not only did this going to happen,"
+  },
+  {
+   "start": 488.72,
+   "end": 493.12,
+   "text": "he wrote, what would be the implications of that? And in this article from 1965,"
+  },
+  {
+   "start": 493.12,
+   "end": 501.52,
+   "text": "he shows ideas like computers being in cars and computers being in something that you would buy"
+  },
+  {
+   "start": 501.52,
+   "end": 506.8,
+   "text": "in the grocery store and stuff like that. So he kind of not only called his shot, he called the"
+  },
+  {
+   "start": 506.8,
+   "end": 513.28,
+   "text": "implications of it. So if you were in the computing field, and if you believed Moore's prediction,"
+  },
+  {
+   "start": 513.28,
+   "end": 521.36,
+   "text": "he kind of said what would be happening in the future. So it's not kind of, it's at one sense,"
+  },
+  {
+   "start": 521.36,
+   "end": 526.32,
+   "text": "this is what was predicted. And you could imagine it was easy to believe that Moore's law was going"
+  },
+  {
+   "start": 526.32,
+   "end": 531.2,
+   "text": "to continue. And so this would be the implications. On the other side, there are these kind of"
+  },
+  {
+   "start": 531.2,
+   "end": 539.52,
+   "text": "shocking events in your life. Like I remember driving in Marin across the Bay in San Francisco"
+  },
+  {
+   "start": 539.52,
+   "end": 546.56,
+   "text": "and seeing a bulletin board at a local civic center and it had a URL on it. And it was like,"
+  },
+  {
+   "start": 547.68,
+   "end": 553.76,
+   "text": "for the people at the time, these first URLs and that's the, you know, www select stuff with the"
+  },
+  {
+   "start": 553.76,
+   "end": 562.96,
+   "text": "HTTP. People thought it looked like alien writing, right? You'd see these advertisements and"
+  },
+  {
+   "start": 562.96,
+   "end": 566.56,
+   "text": "commercials or bulletin boards that had this alien writing on it. So for the lay people, it's like,"
+  },
+  {
+   "start": 566.56,
+   "end": 570.72,
+   "text": "what the hell is going on here? And for those people in the industry, it was, oh my God,"
+  },
+  {
+   "start": 572.0,
+   "end": 577.2,
+   "text": "this stuff is getting so popular, it's actually leaking out of our nerdy world into the real"
+  },
+  {
+   "start": 577.2,
+   "end": 582.32,
+   "text": "world. So that, I mean, there was events like that. I think another one was, I remember in the"
+  },
+  {
+   "start": 582.32,
+   "end": 586.8,
+   "text": "early days of the personal computer, when we started seeing advertisements in magazines"
+  },
+  {
+   "start": 586.8,
+   "end": 592.48,
+   "text": "for personal computers, like it's so popular that it's made the newspapers. So at one hand,"
+  },
+  {
+   "start": 592.48,
+   "end": 596.72,
+   "text": "you know, Gordon Moore predicted it and you kind of expected it to happen, but when it really hit"
+  },
+  {
+   "start": 596.72,
+   "end": 605.2,
+   "text": "and you saw it affecting society, it was shocking. So maybe taking a step back and looking both"
+  },
+  {
+   "start": 605.2,
+   "end": 611.52,
+   "text": "the engineering and philosophical perspective, what do you see as the layers of abstraction"
+  },
+  {
+   "start": 611.52,
+   "end": 616.08,
+   "text": "in the computer? Do you see a computer as a set of layers of abstractions?"
+  },
+  {
+   "start": 616.08,
+   "end": 619.6,
+   "text": "Dr. Justin Marchegiani Yeah, I think that's one of the things that computer science"
+  },
+  {
+   "start": 620.88,
+   "end": 626.88,
+   "text": "fundamentals is the, these things are really complicated in the way we cope with complicated"
+  },
+  {
+   "start": 626.88,
+   "end": 632.88,
+   "text": "software and complicated hardware is these layers of abstraction. And that simply means that we,"
+  },
+  {
+   "start": 633.84,
+   "end": 639.52,
+   "text": "you know, suspend disbelief and pretend that the only thing you know is that layer,"
+  },
+  {
+   "start": 639.52,
+   "end": 644.24,
+   "text": "and you don't know anything about the layer below it. And that's the way we can make very complicated"
+  },
+  {
+   "start": 644.24,
+   "end": 650.72,
+   "text": "things. And probably it started with hardware that that's the way it was done, but it's been"
+  },
+  {
+   "start": 650.72,
+   "end": 656.4,
+   "text": "proven extremely useful. And, you know, I would say in a modern computer today, there might be"
+  },
+  {
+   "start": 656.4,
+   "end": 662.88,
+   "text": "10 or 20 layers of abstraction, and they're all trying to kind of enforce this contract is all"
+  },
+  {
+   "start": 662.88,
+   "end": 669.84,
+   "text": "you know is this interface. There's a set of commands that you can, are allowed to use,"
+  },
+  {
+   "start": 669.84,
+   "end": 673.84,
+   "text": "and you stick to those commands, and we will faithfully execute that. And it's like peeling"
+  },
+  {
+   "start": 673.84,
+   "end": 679.2,
+   "text": "the air layers of a London, of an onion, you get down, there's a new set of layers and so forth."
+  },
+  {
+   "start": 679.2,
+   "end": 686.32,
+   "text": "So for people who want to study computer science, the exciting part about it is you can"
+  },
+  {
+   "start": 687.04,
+   "end": 692.0,
+   "text": "keep peeling those layers. You take your first course, and you might learn to program in Python,"
+  },
+  {
+   "start": 692.0,
+   "end": 697.68,
+   "text": "and then you can take a follow on course, and you can get it down to a lower level language like C,"
+  },
+  {
+   "start": 697.68,
+   "end": 702.0,
+   "text": "and you know, you can go and then you can, if you want to, you can start getting into the hardware"
+  },
+  {
+   "start": 702.0,
+   "end": 707.84,
+   "text": "layers, and you keep getting down all the way to that transistor that I talked about that Gordon"
+  },
+  {
+   "start": 707.84,
+   "end": 713.68,
+   "text": "Moore predicted. And you can understand all those layers all the way up to the highest level"
+  },
+  {
+   "start": 713.68,
+   "end": 722.32,
+   "text": "application software. So it's a very kind of magnetic field. If you're interested, you can go"
+  },
+  {
+   "start": 722.32,
+   "end": 727.6,
+   "text": "into any depth and keep going. In particular, what's happening right now, or it's happened"
+  },
+  {
+   "start": 728.24,
+   "end": 732.48,
+   "text": "in software the last 20 years and recently in hardware, there's getting to be open source"
+  },
+  {
+   "start": 732.48,
+   "end": 738.96,
+   "text": "versions of all of these things. So what open source means is what the engineer, the programmer"
+  },
+  {
+   "start": 738.96,
+   "end": 746.32,
+   "text": "designs, it's not secret, the belonging to a company, it's out there on the worldwide web,"
+  },
+  {
+   "start": 746.32,
+   "end": 753.6,
+   "text": "so you can see it. So you can look at, for lots of pieces of software that you use, you can see"
+  },
+  {
+   "start": 753.6,
+   "end": 759.28,
+   "text": "exactly what the programmer does if you want to get involved. That used to stop at the hardware."
+  },
+  {
+   "start": 759.92,
+   "end": 766.24,
+   "text": "Recently, there's been an effort to make open source hardware and those interfaces open,"
+  },
+  {
+   "start": 766.24,
+   "end": 770.24,
+   "text": "so you can see that. So instead of before you had to stop at the hardware, you can now start going"
+  },
+  {
+   "start": 771.12,
+   "end": 776.48,
+   "text": "layer by layer below that and see what's inside there. So it's a remarkable time that for the"
+  },
+  {
+   "start": 776.48,
+   "end": 781.92,
+   "text": "interested individual can really see in great depth what's really going on in the computers"
+  },
+  {
+   "start": 781.92,
+   "end": 787.68,
+   "text": "that power everything that we see around us. Are you thinking also when you say open source at"
+  },
+  {
+   "start": 787.68,
+   "end": 794.56,
+   "text": "the hardware level, is this going to the design architecture instruction set level or is it going"
+  },
+  {
+   "start": 794.56,
+   "end": 804.96,
+   "text": "to literally the manufacturer of the actual hardware, of the actual chips, whether that's ASIC"
+  },
+  {
+   "start": 804.96,
+   "end": 810.0,
+   "text": "specialized to a particular domain or the general? Yeah, so let's talk about that a little bit."
+  },
+  {
+   "start": 810.0,
+   "end": 818.64,
+   "text": "So when you get down to the bottom layer of software, the way software talks to hardware"
+  },
+  {
+   "start": 818.64,
+   "end": 825.12,
+   "text": "is in a vocabulary. And what we call that vocabulary, we call that, the words of that"
+  },
+  {
+   "start": 825.12,
+   "end": 830.72,
+   "text": "vocabulary are called instructions. And the technical term for the vocabulary is instruction"
+  },
+  {
+   "start": 830.72,
+   "end": 835.6,
+   "text": "set. So those instructions are like we talked about earlier, that can be instructions like"
+  },
+  {
+   "start": 835.6,
+   "end": 841.92,
+   "text": "add, subtract and multiply, divide. There's instructions to put data into memory, which"
+  },
+  {
+   "start": 841.92,
+   "end": 845.52,
+   "text": "is called a store instruction and to get data back, which is called the load instructions."
+  },
+  {
+   "start": 845.52,
+   "end": 852.8,
+   "text": "And those simple instructions go back to the very dawn of computing in 1950, the commercial"
+  },
+  {
+   "start": 852.8,
+   "end": 856.8,
+   "text": "computer had these instructions. So that's the instruction set that we're talking about."
+  },
+  {
+   "start": 857.6,
+   "end": 863.44,
+   "text": "So up until, I'd say 10 years ago, these instruction sets were all proprietary. So"
+  },
+  {
+   "start": 863.44,
+   "end": 869.84,
+   "text": "a very popular one is owned by Intel, the one that's in the cloud and in all the PCs in the"
+  },
+  {
+   "start": 869.84,
+   "end": 876.32,
+   "text": "world. Intel owns that instruction set. It's referred to as the x86. There've been a sequence"
+  },
+  {
+   "start": 876.32,
+   "end": 881.92,
+   "text": "of ones that the first number was called 8086. And since then, there's been a lot of numbers,"
+  },
+  {
+   "start": 881.92,
+   "end": 887.92,
+   "text": "but they all end in 86. So there's been that kind of family of instruction sets."
+  },
+  {
+   "start": 887.92,
+   "end": 889.44,
+   "text": "And that's proprietary."
+  },
+  {
+   "start": 889.44,
+   "end": 895.92,
+   "text": "That's proprietary. The other one that's very popular is from ARM. That kind of powers all"
+  },
+  {
+   "start": 895.92,
+   "end": 902.0,
+   "text": "the cell phones in the world, all the iPads in the world, and a lot of things that are so called"
+  },
+  {
+   "start": 902.0,
+   "end": 909.6,
+   "text": "Internet of Things devices. ARM and that one is also proprietary. ARM will license it to people"
+  },
+  {
+   "start": 909.6,
+   "end": 916.16,
+   "text": "for a fee, but they own that. So the new idea that got started at Berkeley kind of unintentionally"
+  },
+  {
+   "start": 916.16,
+   "end": 925.68,
+   "text": "10 years ago is early in my career, we pioneered a way to do these vocabularies instruction sets"
+  },
+  {
+   "start": 925.68,
+   "end": 931.6,
+   "text": "that was very controversial at the time. At the time in the 1980s, conventional wisdom was these"
+  },
+  {
+   "start": 932.32,
+   "end": 938.8,
+   "text": "vocabularies instruction sets should have powerful instructions. So polysyllabic kind of words,"
+  },
+  {
+   "start": 938.8,
+   "end": 944.56,
+   "text": "you can think of that. And so instead of just add, subtract, and multiply, they would have"
+  },
+  {
+   "start": 944.56,
+   "end": 951.2,
+   "text": "polynomial, divide, or sort a list. And the hope was of those powerful vocabularies,"
+  },
+  {
+   "start": 951.2,
+   "end": 957.76,
+   "text": "that'd make it easier for software. So we thought that didn't make sense for microprocessors. There"
+  },
+  {
+   "start": 957.76,
+   "end": 963.6,
+   "text": "was people at Berkeley and Stanford and IBM who argued the opposite. And what we called that was"
+  },
+  {
+   "start": 963.6,
+   "end": 970.48,
+   "text": "a reduced instruction set computer. And the abbreviation was RISC. And typical for computer"
+  },
+  {
+   "start": 970.48,
+   "end": 975.92,
+   "text": "people, we use the abbreviation start pronouncing it. So risk was the thing. So we said for"
+  },
+  {
+   "start": 975.92,
+   "end": 981.44,
+   "text": "microprocessors, which with Gordon's Moore is changing really fast, we think it's better to have"
+  },
+  {
+   "start": 981.44,
+   "end": 988.48,
+   "text": "a pretty simple set of instructions, reduced set of instructions. That that would be a better way"
+  },
+  {
+   "start": 988.48,
+   "end": 992.8,
+   "text": "to build microprocessors since they're going to be changing so fast due to Moore's law. And then"
+  },
+  {
+   "start": 992.8,
+   "end": 1001.12,
+   "text": "we'll just use standard software to cover the use, generate more of those simple instructions. And"
+  },
+  {
+   "start": 1001.12,
+   "end": 1005.76,
+   "text": "one of the pieces of software that's in that software stack going between these layers of"
+  },
+  {
+   "start": 1005.76,
+   "end": 1010.4,
+   "text": "abstractions is called a compiler. And it's basically translates, it's a translator between"
+  },
+  {
+   "start": 1010.4,
+   "end": 1017.2,
+   "text": "levels. We said the translator will handle that. So the technical question was, well, since there"
+  },
+  {
+   "start": 1017.2,
+   "end": 1021.92,
+   "text": "are these reduced instructions, you have to execute more of them. Yeah, that's right. But"
+  },
+  {
+   "start": 1021.92,
+   "end": 1025.84,
+   "text": "maybe you could execute them faster. Yeah, that's right. They're simpler so they could go faster,"
+  },
+  {
+   "start": 1025.84,
+   "end": 1032.08,
+   "text": "but you have to do more of them. So what's that trade off look like? And it ended up that we ended"
+  },
+  {
+   "start": 1032.08,
+   "end": 1039.04,
+   "text": "up executing maybe 50% more instructions, maybe a third more instructions, but they ran four times"
+  },
+  {
+   "start": 1039.04,
+   "end": 1046.0,
+   "text": "faster. So this risk, controversial risk ideas proved to be maybe factors of three or four"
+  },
+  {
+   "start": 1046.0,
+   "end": 1053.28,
+   "text": "better. I love that this idea was controversial and almost kind of like rebellious. So that's"
+  },
+  {
+   "start": 1053.28,
+   "end": 1059.28,
+   "text": "in the context of what was more conventional is the complex instructional set computing. So"
+  },
+  {
+   "start": 1060.08,
+   "end": 1065.84,
+   "text": "how would you pronounce that? CISC. CISC versus risk. Risk versus CISC. And believe it or not,"
+  },
+  {
+   "start": 1066.4,
+   "end": 1074.72,
+   "text": "this sounds very, who cares about this? It was violently debated at several conferences. It's"
+  },
+  {
+   "start": 1074.72,
+   "end": 1081.28,
+   "text": "like, what's the right way to go? And people thought risk was a deevolution. We're going to"
+  },
+  {
+   "start": 1081.28,
+   "end": 1087.2,
+   "text": "make software worse by making those instructions simpler. And there are fierce debates at several"
+  },
+  {
+   "start": 1087.2,
+   "end": 1094.4,
+   "text": "conferences in the 1980s. And then later in the 80s, it kind of settled to these benefits."
+  },
+  {
+   "start": 1094.4,
+   "end": 1098.4,
+   "text": "It's not completely intuitive to me why risk has, for the most part, won."
+  },
+  {
+   "start": 1099.6,
+   "end": 1104.24,
+   "text": "Yeah. So why did that happen? Yeah. Yeah. And maybe I can sort of say a bunch of dumb things"
+  },
+  {
+   "start": 1104.24,
+   "end": 1110.64,
+   "text": "that could lay the land for further commentary. So to me, this is kind of an interesting thing."
+  },
+  {
+   "start": 1110.64,
+   "end": 1116.96,
+   "text": "If you look at C++ versus C, with modern compilers, you really could write faster code"
+  },
+  {
+   "start": 1116.96,
+   "end": 1124.16,
+   "text": "with C++. So relying on the compiler to reduce your complicated code into something simple and"
+  },
+  {
+   "start": 1124.16,
+   "end": 1133.36,
+   "text": "fast. So to me, comparing risk, maybe this is a dumb question, but why is it that focusing the"
+  },
+  {
+   "start": 1133.36,
+   "end": 1140.24,
+   "text": "definition of the design of the instruction set on very few simple instructions in the long run"
+  },
+  {
+   "start": 1140.24,
+   "end": 1149.92,
+   "text": "provide faster execution versus coming up with, like you said, a ton of complicated instructions"
+  },
+  {
+   "start": 1149.92,
+   "end": 1156.16,
+   "text": "that over time, you know, years, maybe decades, you come up with compilers that can reduce those"
+  },
+  {
+   "start": 1156.16,
+   "end": 1161.6,
+   "text": "into simple instructions for you. Yeah. So let's try and split that into two pieces."
+  },
+  {
+   "start": 1162.64,
+   "end": 1169.12,
+   "text": "So if the compiler can do that for you, if the compiler can take, you know, a complicated program"
+  },
+  {
+   "start": 1169.12,
+   "end": 1177.12,
+   "text": "and produce simpler instructions, then the programmer doesn't care, right? I don't care just"
+  },
+  {
+   "start": 1177.12,
+   "end": 1183.52,
+   "text": "how fast is the computer I'm using, how much does it cost? And so what happened kind of in the"
+  },
+  {
+   "start": 1183.52,
+   "end": 1190.56,
+   "text": "software industry is right around before the 1980s, critical pieces of software were still written"
+  },
+  {
+   "start": 1190.56,
+   "end": 1197.6,
+   "text": "not in languages like C or C++, they were written in what's called assembly language, where there's"
+  },
+  {
+   "start": 1197.6,
+   "end": 1204.32,
+   "text": "this kind of humans writing exactly at the instructions at the level that a computer can"
+  },
+  {
+   "start": 1204.32,
+   "end": 1210.4,
+   "text": "understand. So they were writing add, subtract, multiply, you know, instructions. It's very tedious."
+  },
+  {
+   "start": 1211.04,
+   "end": 1217.44,
+   "text": "But the belief was to write this lowest level of software that people use, which are called operating"
+  },
+  {
+   "start": 1217.44,
+   "end": 1222.0,
+   "text": "systems, they had to be written in assembly language because these high level languages were just too"
+  },
+  {
+   "start": 1222.0,
+   "end": 1231.6,
+   "text": "inefficient. They were too slow, or the programs would be too big. So that changed with a famous"
+  },
+  {
+   "start": 1231.6,
+   "end": 1237.04,
+   "text": "operating system called Unix, which is kind of the grandfather of all the operating systems today."
+  },
+  {
+   "start": 1237.68,
+   "end": 1243.28,
+   "text": "So Unix demonstrated that you could write something as complicated as an operating system in a"
+  },
+  {
+   "start": 1243.28,
+   "end": 1251.76,
+   "text": "language like C. So once that was true, then that meant we could hide the instruction set from the"
+  },
+  {
+   "start": 1251.76,
+   "end": 1258.0,
+   "text": "programmer. And so that meant then it didn't really matter. The programmer didn't have to write"
+  },
+  {
+   "start": 1258.48,
+   "end": 1262.96,
+   "text": "lots of these simple instructions, that was up to the compiler. So that was part of our arguments"
+  },
+  {
+   "start": 1262.96,
+   "end": 1267.44,
+   "text": "for risk is, if you were still writing assembly language, there's maybe a better case for CISC"
+  },
+  {
+   "start": 1267.44,
+   "end": 1273.84,
+   "text": "instructions. But if the compiler can do that, it's going to be, you know, that's done once the"
+  },
+  {
+   "start": 1273.84,
+   "end": 1279.28,
+   "text": "computer translates at once. And then every time you run the program, it runs at this potentially"
+  },
+  {
+   "start": 1279.28,
+   "end": 1286.96,
+   "text": "simpler instructions. And so that was the debate, right? And people would acknowledge that the"
+  },
+  {
+   "start": 1286.96,
+   "end": 1293.04,
+   "text": "simpler instructions could lead to a faster computer. You can think of monosyllabic instructions,"
+  },
+  {
+   "start": 1293.04,
+   "end": 1296.72,
+   "text": "you could say them, you know, if you think of reading, you can probably read them faster or say"
+  },
+  {
+   "start": 1296.72,
+   "end": 1301.44,
+   "text": "them faster than long instructions. The same thing, that analogy works pretty well for hardware."
+  },
+  {
+   "start": 1302.08,
+   "end": 1306.88,
+   "text": "And as long as you didn't have to read a lot more of those instructions, you could win. So that's"
+  },
+  {
+   "start": 1306.88,
+   "end": 1313.6,
+   "text": "kind of, that's the basic idea for risk. But it's interesting that in that discussion of Unix and C,"
+  },
+  {
+   "start": 1314.16,
+   "end": 1322.08,
+   "text": "that there's only one step of levels of abstraction from the code that's really the closest to the"
+  },
+  {
+   "start": 1322.08,
+   "end": 1329.84,
+   "text": "machine to the code that's written by human. It's, at least to me again, perhaps a dumb intuition,"
+  },
+  {
+   "start": 1329.84,
+   "end": 1336.0,
+   "text": "but it feels like there might've been more layers, sort of different kinds of humans stacked on top"
+  },
+  {
+   "start": 1336.0,
+   "end": 1345.68,
+   "text": "of each other. So what's true and not true about what you said is several of the layers of software,"
+  },
+  {
+   "start": 1347.12,
+   "end": 1352.56,
+   "text": "like, so the, if you, two layers would be, suppose we just talked about two layers,"
+  },
+  {
+   "start": 1352.56,
+   "end": 1358.24,
+   "text": "that would be the operating system, like you get from Microsoft or from Apple, like iOS,"
+  },
+  {
+   "start": 1358.24,
+   "end": 1364.56,
+   "text": "or the Windows operating system. And let's say applications that run on top of it, like Word"
+  },
+  {
+   "start": 1364.56,
+   "end": 1372.4,
+   "text": "or Excel. So both the operating system could be written in C and the application could be written"
+  },
+  {
+   "start": 1372.4,
+   "end": 1378.88,
+   "text": "in C. But you could construct those two layers and the applications absolutely do call upon the"
+  },
+  {
+   "start": 1378.88,
+   "end": 1384.72,
+   "text": "operating system. And the change was that both of them could be written in higher level languages."
+  },
+  {
+   "start": 1384.72,
+   "end": 1390.16,
+   "text": "So it's one step of a translation, but you can still build many layers of abstraction"
+  },
+  {
+   "start": 1390.16,
+   "end": 1396.96,
+   "text": "of software on top of that. And that's how things are done today. So still today,"
+  },
+  {
+   "start": 1397.52,
+   "end": 1403.6,
+   "text": "many of the layers that you'll deal with, you may deal with debuggers, you may deal with linkers,"
+  },
+  {
+   "start": 1405.6,
+   "end": 1414.08,
+   "text": "there's libraries. Many of those today will be written in C++, say, even though that language is"
+  },
+  {
+   "start": 1414.08,
+   "end": 1421.12,
+   "text": "pretty ancient. And even the Python interpreter is probably written in C or C++. So lots of"
+  },
+  {
+   "start": 1421.12,
+   "end": 1427.28,
+   "text": "layers there are probably written in these, some old fashioned efficient languages that"
+  },
+  {
+   "start": 1428.08,
+   "end": 1436.24,
+   "text": "still take one step to produce these instructions, produce RISC instructions, but they're composed,"
+  },
+  {
+   "start": 1436.24,
+   "end": 1442.8,
+   "text": "each layer of software invokes one another through these interfaces. And you can get 10 layers of"
+  },
+  {
+   "start": 1442.8,
+   "end": 1448.72,
+   "text": "software that way. So in general, the RISC was developed here at Berkeley? It was kind of the"
+  },
+  {
+   "start": 1448.72,
+   "end": 1454.48,
+   "text": "three places that were these radicals that advocated for this against the rest of community"
+  },
+  {
+   "start": 1454.48,
+   "end": 1464.4,
+   "text": "were IBM, Berkeley, and Stanford. You're one of these radicals. And how radical did you feel?"
+  },
+  {
+   "start": 1464.4,
+   "end": 1471.68,
+   "text": "How confident did you feel? How doubtful were you that RISC might be the right approach? Because"
+  },
+  {
+   "start": 1471.68,
+   "end": 1477.44,
+   "text": "it may, you can also intuit that is kind of taking a step back into simplicity, not forward into"
+  },
+  {
+   "start": 1477.44,
+   "end": 1484.08,
+   "text": "simplicity. Yeah, no, it was easy to make, yeah, it was easy to make the argument against it. Well,"
+  },
+  {
+   "start": 1484.88,
+   "end": 1490.0,
+   "text": "this was my colleague, John Hennessy at Stanford Nine. We were both assistant professors. And"
+  },
+  {
+   "start": 1490.64,
+   "end": 1497.04,
+   "text": "for me, I just believed in the power of our ideas. I thought what we were saying made sense."
+  },
+  {
+   "start": 1497.04,
+   "end": 1503.2,
+   "text": "Moore's law is going to move fast. The other thing that I didn't mention is one of the surprises of"
+  },
+  {
+   "start": 1503.2,
+   "end": 1508.24,
+   "text": "these complex instruction sets. You could certainly write these complex instructions"
+  },
+  {
+   "start": 1508.24,
+   "end": 1513.44,
+   "text": "if the programmer is writing them themselves. It turned out to be kind of difficult for the"
+  },
+  {
+   "start": 1513.44,
+   "end": 1518.24,
+   "text": "compiler to generate those complex instructions. Kind of ironically, you'd have to find the right"
+  },
+  {
+   "start": 1518.24,
+   "end": 1522.88,
+   "text": "circumstances that just exactly fit this complex instruction. It was actually easier for the"
+  },
+  {
+   "start": 1522.88,
+   "end": 1528.72,
+   "text": "compiler to generate these simple instructions. So not only did these complex instructions make"
+  },
+  {
+   "start": 1528.72,
+   "end": 1534.16,
+   "text": "the hardware more difficult to build, often the compiler wouldn't even use them. And so"
+  },
+  {
+   "start": 1535.28,
+   "end": 1540.32,
+   "text": "it's harder to build. The compiler doesn't use them that much. The simple instructions go better"
+  },
+  {
+   "start": 1540.32,
+   "end": 1546.32,
+   "text": "with Moore's law. The number of transistors is doubling every two years. So we're going to have,"
+  },
+  {
+   "start": 1546.32,
+   "end": 1551.36,
+   "text": "you want to reduce the time to design the microprocessor, that may be more important"
+  },
+  {
+   "start": 1551.36,
+   "end": 1558.16,
+   "text": "than these number of instructions. So I think we believed that we were right, that this was"
+  },
+  {
+   "start": 1558.16,
+   "end": 1563.84,
+   "text": "the best idea. Then the question became in these debates, well, yeah, that's a good technical idea,"
+  },
+  {
+   "start": 1563.84,
+   "end": 1568.0,
+   "text": "but in the business world, this doesn't matter. There's other things that matter. It's like"
+  },
+  {
+   "start": 1568.72,
+   "end": 1574.64,
+   "text": "arguing that if there's a standard with the railroad tracks and you've come up with a better"
+  },
+  {
+   "start": 1574.64,
+   "end": 1580.24,
+   "text": "width, but the whole world is covered in railroad tracks, so your ideas have no chance of success."
+  },
+  {
+   "start": 1580.24,
+   "end": 1585.44,
+   "text": "Right. Commercial success. It was technically right, but commercially it'll be insignificant."
+  },
+  {
+   "start": 1585.44,
+   "end": 1592.64,
+   "text": "Yeah, it's kind of sad that this world, the history of human civilization is full of good ideas that"
+  },
+  {
+   "start": 1593.28,
+   "end": 1599.04,
+   "text": "lost because somebody else came along first with a worse idea. And it's good that in the"
+  },
+  {
+   "start": 1599.04,
+   "end": 1603.6,
+   "text": "computing world, at least some of these have, well, you could, I mean, there's probably still"
+  },
+  {
+   "start": 1603.6,
+   "end": 1610.64,
+   "text": "CISC people that say, yeah, there still are. And what happened was, what was interesting, Intel,"
+  },
+  {
+   "start": 1610.64,
+   "end": 1617.36,
+   "text": "a bunch of the CISC companies with CISC instruction sets of vocabulary, they gave up,"
+  },
+  {
+   "start": 1617.36,
+   "end": 1626.32,
+   "text": "but not Intel. What Intel did to its credit, because Intel's vocabulary was in the personal"
+  },
+  {
+   "start": 1626.32,
+   "end": 1631.76,
+   "text": "computer. And so that was a very valuable vocabulary because the way we distribute software"
+  },
+  {
+   "start": 1631.76,
+   "end": 1635.84,
+   "text": "is in those actual instructions. It's in the instructions of that instruction set. So"
+  },
+  {
+   "start": 1637.28,
+   "end": 1642.48,
+   "text": "you don't get that source code, what the programmers wrote. You get, after it's been translated into"
+  },
+  {
+   "start": 1642.48,
+   "end": 1647.44,
+   "text": "the lowest level, that's if you were to get a floppy disk or download software, it's in the"
+  },
+  {
+   "start": 1647.44,
+   "end": 1653.68,
+   "text": "instructions of that instruction set. So the x86 instruction set was very valuable. So what Intel"
+  },
+  {
+   "start": 1653.68,
+   "end": 1660.96,
+   "text": "did cleverly and amazingly is they had their chips in hardware do a translation step."
+  },
+  {
+   "start": 1660.96,
+   "end": 1665.28,
+   "text": "They would take these complex instructions and translate them into essentially in RISC instructions"
+  },
+  {
+   "start": 1665.28,
+   "end": 1672.72,
+   "text": "in hardware on the fly, at gigahertz clock speeds. And then any good idea that RISC people had,"
+  },
+  {
+   "start": 1672.72,
+   "end": 1681.2,
+   "text": "they could use, and they could still be compatible with this really valuable PC software base,"
+  },
+  {
+   "start": 1681.2,
+   "end": 1689.04,
+   "text": "which also had very high volumes, 100 million personal computers per year. So the CISC architecture"
+  },
+  {
+   "start": 1689.04,
+   "end": 1699.28,
+   "text": "in the business world was actually won in this PC era. So just going back to the"
+  },
+  {
+   "start": 1700.48,
+   "end": 1707.68,
+   "text": "time of designing RISC, when you design an instruction set architecture, do you think"
+  },
+  {
+   "start": 1707.68,
+   "end": 1713.2,
+   "text": "like a programmer? Do you think like a microprocessor engineer? Do you think like a"
+  },
+  {
+   "start": 1713.2,
+   "end": 1720.24,
+   "text": "artist, a philosopher? Do you think in software and hardware? I mean, is it art? Is it science?"
+  },
+  {
+   "start": 1720.24,
+   "end": 1726.72,
+   "text": "Yeah, I'd say, I think designing a good instruction set is an art. And I think you're trying to"
+  },
+  {
+   "start": 1727.76,
+   "end": 1737.6,
+   "text": "balance the simplicity and speed of execution with how well easy it will be for compilers"
+  },
+  {
+   "start": 1737.6,
+   "end": 1743.12,
+   "text": "to use it. You're trying to create an instruction set that everything in there can be used by"
+  },
+  {
+   "start": 1743.12,
+   "end": 1749.28,
+   "text": "compilers. There's not things that are missing that'll make it difficult for the program to run."
+  },
+  {
+   "start": 1750.72,
+   "end": 1756.16,
+   "text": "They run efficiently, but you want it to be easy to build as well. So I'd say you're thinking"
+  },
+  {
+   "start": 1756.16,
+   "end": 1764.32,
+   "text": "hardware, trying to find a hardware software compromise that'll work well. And it's a matter"
+  },
+  {
+   "start": 1764.32,
+   "end": 1770.88,
+   "text": "of taste. It's kind of fun to build instruction sets. It's not that hard to build an instruction"
+  },
+  {
+   "start": 1770.88,
+   "end": 1778.0,
+   "text": "set, but to build one that catches on and people use, you have to be fortunate to be"
+  },
+  {
+   "start": 1778.0,
+   "end": 1783.2,
+   "text": "the right place in the right time or have a design that people really like. Are you using metrics?"
+  },
+  {
+   "start": 1783.2,
+   "end": 1789.2,
+   "text": "So is it quantifiable? Because you kind of have to anticipate the kind of programs that people"
+  },
+  {
+   "start": 1789.2,
+   "end": 1796.08,
+   "text": "write ahead of time. So can you use numbers? Can you use metrics? Can you quantify something ahead"
+  },
+  {
+   "start": 1796.08,
+   "end": 1800.96,
+   "text": "of time? Or is this, again, that's the art part where you're kind of anticipating? No, it's a big"
+  },
+  {
+   "start": 1800.96,
+   "end": 1807.04,
+   "text": "change. Kind of what happened, I think from Hennessy's and my perspective in the 1980s,"
+  },
+  {
+   "start": 1807.04,
+   "end": 1817.04,
+   "text": "what happened was going from kind of really, you know, taste and hunches to quantifiable. And in"
+  },
+  {
+   "start": 1817.04,
+   "end": 1822.88,
+   "text": "fact, he and I wrote a textbook at the end of the 1980s called Computer Architecture, A Quantitative"
+  },
+  {
+   "start": 1822.88,
+   "end": 1830.32,
+   "text": "Approach. I heard of that. And it's the thing, it had a pretty big impact in the field because we"
+  },
+  {
+   "start": 1830.32,
+   "end": 1836.32,
+   "text": "went from textbooks that kind of listed, so here's what this computer does, and here's the pros and"
+  },
+  {
+   "start": 1836.32,
+   "end": 1840.56,
+   "text": "cons, and here's what this computer does and pros and cons to something where there were formulas"
+  },
+  {
+   "start": 1840.56,
+   "end": 1847.68,
+   "text": "and equations where you could measure things. So specifically for instruction sets, what we do"
+  },
+  {
+   "start": 1847.68,
+   "end": 1852.96,
+   "text": "and some other fields do is we agree upon a set of programs, which we call benchmarks,"
+  },
+  {
+   "start": 1853.68,
+   "end": 1860.96,
+   "text": "and a suite of programs, and then you develop both the hardware and the compiler and you get"
+  },
+  {
+   "start": 1860.96,
+   "end": 1869.36,
+   "text": "numbers on how well your computer does given its instruction set and how well you implemented it in"
+  },
+  {
+   "start": 1869.36,
+   "end": 1874.96,
+   "text": "your microprocessor and how good your compilers are. In computer architecture, you know, using"
+  },
+  {
+   "start": 1874.96,
+   "end": 1879.76,
+   "text": "professor's terms, we grade on a curve rather than grade on an absolute scale. So when you say,"
+  },
+  {
+   "start": 1880.4,
+   "end": 1884.64,
+   "text": "you know, these programs run this fast, well, that's kind of interesting, but how do you know"
+  },
+  {
+   "start": 1884.64,
+   "end": 1889.84,
+   "text": "it's better? Well, you compare it to other computers at the same time. So the best way we"
+  },
+  {
+   "start": 1889.84,
+   "end": 1897.68,
+   "text": "know how to turn it into a kind of more science and experimental and quantitative is to compare"
+  },
+  {
+   "start": 1897.68,
+   "end": 1901.92,
+   "text": "yourself to other computers of the same era that have the same access to the same kind of technology"
+  },
+  {
+   "start": 1901.92,
+   "end": 1904.94,
+   "text": "on commonly agreed benchmark programs."
+  },
+  {
+   "start": 1904.94,
+   "end": 1911.52,
+   "text": "So maybe to toss up two possible directions we can go. One is what are the different tradeoffs"
+  },
+  {
+   "start": 1911.52,
+   "end": 1916.64,
+   "text": "in designing architectures? We've been already talking about SISC and RISC, but maybe a little"
+  },
+  {
+   "start": 1916.64,
+   "end": 1923.12,
+   "text": "bit more detail in terms of specific features that you were thinking about. And the other side is"
+  },
+  {
+   "start": 1923.68,
+   "end": 1928.16,
+   "text": "what are the metrics that you're thinking about when looking at these tradeoffs?"
+  },
+  {
+   "start": 1928.16,
+   "end": 1934.16,
+   "text": "Yeah, let's talk about the metrics. So during these debates, we actually had kind of a hard"
+  },
+  {
+   "start": 1934.16,
+   "end": 1940.24,
+   "text": "time explaining, convincing people the ideas, and partly we didn't have a formula to explain it."
+  },
+  {
+   "start": 1940.24,
+   "end": 1946.0,
+   "text": "And a few years into it, we hit upon a formula that helped explain what was going on. And"
+  },
+  {
+   "start": 1947.6,
+   "end": 1954.08,
+   "text": "I think if we can do this, see how it works orally to do this. So if I can do a formula"
+  },
+  {
+   "start": 1954.08,
+   "end": 1960.72,
+   "text": "orally, let's see. So fundamentally, the way you measure performance is how long does it take a"
+  },
+  {
+   "start": 1960.72,
+   "end": 1967.36,
+   "text": "program to run? A program, if you have 10 programs, and typically these benchmarks were sweet because"
+  },
+  {
+   "start": 1967.36,
+   "end": 1971.6,
+   "text": "you'd want to have 10 programs so they could represent lots of different applications. So for"
+  },
+  {
+   "start": 1971.6,
+   "end": 1976.08,
+   "text": "these 10 programs, how long does it take to run? Well now, when you're trying to explain why it"
+  },
+  {
+   "start": 1976.08,
+   "end": 1981.12,
+   "text": "took so long, you could factor how long it takes a program to run into three factors."
+  },
+  {
+   "start": 1981.12,
+   "end": 1986.24,
+   "text": "One of the first one is how many instructions did it take to execute? So that's the what we've been"
+  },
+  {
+   "start": 1986.24,
+   "end": 1991.36,
+   "text": "talking about, you know, the instructions of Alchemy. How many did it take? All right. The"
+  },
+  {
+   "start": 1991.36,
+   "end": 1997.84,
+   "text": "next question is how long did each instruction take to run on average? So you multiply the number"
+  },
+  {
+   "start": 1997.84,
+   "end": 2003.52,
+   "text": "of instructions times how long it took to run, and that gets you time. Okay, so that's, but now let's"
+  },
+  {
+   "start": 2003.52,
+   "end": 2008.24,
+   "text": "look at this metric of how long did it take the instruction to run. Well, it turns out,"
+  },
+  {
+   "start": 2008.24,
+   "end": 2013.28,
+   "text": "the way we could build computers today is they all have a clock, and you've seen this when you,"
+  },
+  {
+   "start": 2013.28,
+   "end": 2019.76,
+   "text": "if you buy a microprocessor, it'll say 3.1 gigahertz or 2.5 gigahertz, and more gigahertz is"
+  },
+  {
+   "start": 2019.76,
+   "end": 2027.6,
+   "text": "good. Well, what that is is the speed of the clock. So 2.5 gigahertz turns out to be 4 billionths of"
+  },
+  {
+   "start": 2027.6,
+   "end": 2034.16,
+   "text": "instruction or 4 nanoseconds. So that's the clock cycle time. But there's another factor, which is"
+  },
+  {
+   "start": 2034.16,
+   "end": 2039.84,
+   "text": "what's the average number of clock cycles it takes per instruction? So it's number of instructions,"
+  },
+  {
+   "start": 2039.84,
+   "end": 2045.76,
+   "text": "average number of clock cycles, and the clock cycle time. So in these risk sis debates, they"
+  },
+  {
+   "start": 2045.76,
+   "end": 2052.8,
+   "text": "would concentrate on, but risk needs to take more instructions, and we'd argue maybe the clock cycle"
+  },
+  {
+   "start": 2052.8,
+   "end": 2057.68,
+   "text": "is faster, but what the real big difference was was the number of clock cycles per instruction."
+  },
+  {
+   "start": 2057.68,
+   "end": 2065.92,
+   "text": "Per instruction, that's fascinating. What about the mess of, the beautiful mess of parallelism in the"
+  },
+  {
+   "start": 2065.92,
+   "end": 2071.28,
+   "text": "whole picture? Parallelism, which has to do with, say, how many instructions could execute in parallel"
+  },
+  {
+   "start": 2071.28,
+   "end": 2075.44,
+   "text": "and things like that, you could think of that as affecting the clock cycles per instruction,"
+  },
+  {
+   "start": 2075.44,
+   "end": 2079.28,
+   "text": "because it's the average clock cycles per instruction. So when you're running a program,"
+  },
+  {
+   "start": 2079.28,
+   "end": 2085.84,
+   "text": "if it took 100 billion instructions, and on average it took two clock cycles per instruction,"
+  },
+  {
+   "start": 2085.84,
+   "end": 2089.84,
+   "text": "and they were four nanoseconds, you could multiply that out and see how long it took to run."
+  },
+  {
+   "start": 2089.84,
+   "end": 2093.52,
+   "text": "And there's all kinds of tricks to try and reduce the number of clock cycles per instruction."
+  },
+  {
+   "start": 2095.44,
+   "end": 2100.4,
+   "text": "But it turned out that the way they would do these complex instructions is they would actually"
+  },
+  {
+   "start": 2100.4,
+   "end": 2105.84,
+   "text": "build what we would call an interpreter in a simpler, a very simple hardware interpreter."
+  },
+  {
+   "start": 2105.84,
+   "end": 2110.72,
+   "text": "But it turned out that for the sis constructions, if you had to use one of those interpreters,"
+  },
+  {
+   "start": 2110.72,
+   "end": 2116.16,
+   "text": "it would be like 10 clock cycles per instruction, where the risk constructions could be two. So"
+  },
+  {
+   "start": 2116.16,
+   "end": 2121.28,
+   "text": "there'd be this factor of five advantage in clock cycles per instruction. We have to execute, say,"
+  },
+  {
+   "start": 2121.28,
+   "end": 2125.44,
+   "text": "25 or 50 percent more instructions, so that's where the win would come. And then you could"
+  },
+  {
+   "start": 2125.44,
+   "end": 2130.08,
+   "text": "make an argument whether the clock cycle times are the same or not. But pointing out that we"
+  },
+  {
+   "start": 2130.08,
+   "end": 2136.0,
+   "text": "could divide the benchmark results time per program into three factors, and the biggest"
+  },
+  {
+   "start": 2136.0,
+   "end": 2140.64,
+   "text": "difference between RISC and SIS was the clock cycles per, you execute a few more instructions,"
+  },
+  {
+   "start": 2140.64,
+   "end": 2146.0,
+   "text": "but the clock cycles per instruction is much less. And that was what this debate, once we"
+  },
+  {
+   "start": 2146.0,
+   "end": 2153.28,
+   "text": "made that argument, then people said, oh, okay, I get it. And so we went from, it was outrageously"
+  },
+  {
+   "start": 2153.28,
+   "end": 2159.52,
+   "text": "controversial in, you know, 1982 that maybe probably by 1984 or so, people said, oh, yeah,"
+  },
+  {
+   "start": 2159.52,
+   "end": 2165.68,
+   "text": "technically, they've got a good argument. What are the instructions in the RISC instruction set,"
+  },
+  {
+   "start": 2165.68,
+   "end": 2173.6,
+   "text": "just to get an intuition? Okay. 1995, I was asked to predict the future of what microprocessor"
+  },
+  {
+   "start": 2173.6,
+   "end": 2180.24,
+   "text": "could future. So I, and I'd seen these predictions and usually people predict something outrageous"
+  },
+  {
+   "start": 2180.24,
+   "end": 2185.92,
+   "text": "just to be entertaining, right? And so my prediction for 2020 was, you know, things are"
+  },
+  {
+   "start": 2185.92,
+   "end": 2190.08,
+   "text": "going to be pretty much, they're going to look very familiar to what they are. And they are,"
+  },
+  {
+   "start": 2190.08,
+   "end": 2194.4,
+   "text": "and if you were to read the article, you know, the things I said are pretty much true. The"
+  },
+  {
+   "start": 2194.4,
+   "end": 2198.88,
+   "text": "instructions that have been around forever are kind of the same. And that's the outrageous"
+  },
+  {
+   "start": 2198.88,
+   "end": 2202.16,
+   "text": "prediction, actually. Yeah. Given how fast computers have been going. Well, and you know,"
+  },
+  {
+   "start": 2202.16,
+   "end": 2207.84,
+   "text": "Moore's law was going to go on, we thought for 25 more years, you know, who knows, but kind of the"
+  },
+  {
+   "start": 2207.84,
+   "end": 2215.12,
+   "text": "surprising thing, in fact, you know, Hennessy and I, you know, won the ACM, AM, Turing award for"
+  },
+  {
+   "start": 2215.12,
+   "end": 2220.16,
+   "text": "both the RISC instruction set contributions and for that textbook I mentioned. But, you know,"
+  },
+  {
+   "start": 2220.16,
+   "end": 2230.4,
+   "text": "we're surprised that here we are 35, 40 years later after we did our work and the conventionalism"
+  },
+  {
+   "start": 2230.4,
+   "end": 2235.12,
+   "text": "of the best way to do instruction sets is still those RISC instruction sets that looked very"
+  },
+  {
+   "start": 2235.12,
+   "end": 2241.2,
+   "text": "similar to what we looked like, you know, we did in the 1980s. So those, surprisingly, there hasn't"
+  },
+  {
+   "start": 2241.2,
+   "end": 2246.88,
+   "text": "been some radical new idea, even though we have, you know, a million times as many transistors as"
+  },
+  {
+   "start": 2246.88,
+   "end": 2252.72,
+   "text": "we had back then. But what are the basic constructions and how do they change over the"
+  },
+  {
+   "start": 2252.72,
+   "end": 2259.2,
+   "text": "years? So we're talking about addition, subtraction, these are the specific. So the things that are in"
+  },
+  {
+   "start": 2259.2,
+   "end": 2264.64,
+   "text": "a calculator are in a computer. So any of the buttons that are in the calculator in the computer,"
+  },
+  {
+   "start": 2264.64,
+   "end": 2270.16,
+   "text": "so the, so if there's a memory function key, and like I said, those are, turns into putting"
+  },
+  {
+   "start": 2270.16,
+   "end": 2274.72,
+   "text": "something in memory is called a store, bring something back to load. Just a quick tangent."
+  },
+  {
+   "start": 2274.72,
+   "end": 2280.4,
+   "text": "When you say memory, what does memory mean? Well, I told you there were five pieces of a computer."
+  },
+  {
+   "start": 2280.4,
+   "end": 2284.72,
+   "text": "And if you remember in a calculator, there's a memory key. So you want to have intermediate"
+  },
+  {
+   "start": 2284.72,
+   "end": 2289.68,
+   "text": "calculation and bring it back later. So you'd hit the memory plus key M plus maybe, and it would"
+  },
+  {
+   "start": 2289.68,
+   "end": 2294.32,
+   "text": "put that into memory and then you'd hit an RM like recurrence section and then bring it back"
+  },
+  {
+   "start": 2294.32,
+   "end": 2297.36,
+   "text": "on the display. So you don't have to type it. You don't have to write it down and bring it back"
+  },
+  {
+   "start": 2297.36,
+   "end": 2302.88,
+   "text": "again. So that's exactly what memory is. You can put things into it as temporary storage and bring"
+  },
+  {
+   "start": 2302.88,
+   "end": 2308.16,
+   "text": "it back when you need it later. So that's memory and loads and stores. But the big thing, the"
+  },
+  {
+   "start": 2308.16,
+   "end": 2315.44,
+   "text": "difference between a computer and a calculator is that the computer can make decisions. And"
+  },
+  {
+   "start": 2315.44,
+   "end": 2321.6,
+   "text": "amazingly, decisions are as simple as, is this value less than zero? Or is this value bigger"
+  },
+  {
+   "start": 2321.6,
+   "end": 2327.44,
+   "text": "than that value? And those instructions, which are called conditional branch instructions,"
+  },
+  {
+   "start": 2327.44,
+   "end": 2333.2,
+   "text": "is what give computers all its power. If you were in the early days of computing before"
+  },
+  {
+   "start": 2333.2,
+   "end": 2338.56,
+   "text": "what's called the general purpose microprocessor, people would write these instructions kind of in"
+  },
+  {
+   "start": 2338.56,
+   "end": 2344.32,
+   "text": "hardware, but it couldn't make decisions. It would do the same thing over and over again."
+  },
+  {
+   "start": 2345.52,
+   "end": 2349.68,
+   "text": "With the power of having branch instructions, it can look at things and make decisions"
+  },
+  {
+   "start": 2349.68,
+   "end": 2355.2,
+   "text": "automatically. And it can make these decisions billions of times per second. And amazingly"
+  },
+  {
+   "start": 2355.2,
+   "end": 2360.64,
+   "text": "enough, we can get, thanks to advanced machine learning, we can create programs that can do"
+  },
+  {
+   "start": 2360.64,
+   "end": 2365.04,
+   "text": "something smarter than human beings can do. But if you go down that very basic level, it's the"
+  },
+  {
+   "start": 2365.6,
+   "end": 2370.96,
+   "text": "instructions are the keys on the calculator, plus the ability to make decisions, these conditional"
+  },
+  {
+   "start": 2370.96,
+   "end": 2374.96,
+   "text": "branch instructions. And all decisions fundamentally can be reduced down to these"
+  },
+  {
+   "start": 2374.96,
+   "end": 2382.24,
+   "text": "branch instructions. Yeah. So in fact, and so going way back in the stack back to,"
+  },
+  {
+   "start": 2382.24,
+   "end": 2387.2,
+   "text": "we did four RISC projects at Berkeley in the 1980s. They did a couple at Stanford"
+  },
+  {
+   "start": 2387.2,
+   "end": 2394.8,
+   "text": "in the 1980s. In 2010, we decided we wanted to do a new instruction set learning from the mistakes"
+  },
+  {
+   "start": 2394.8,
+   "end": 2400.64,
+   "text": "of those RISC architectures in the 1980s. And that was done here at Berkeley almost exactly"
+  },
+  {
+   "start": 2400.64,
+   "end": 2407.2,
+   "text": "10 years ago. And the people who did it, I participated, but Krzysztof Sanowicz and others"
+  },
+  {
+   "start": 2407.2,
+   "end": 2413.2,
+   "text": "drove it. They called it RISC 5 to honor those RISC, the four RISC projects of the 1980s."
+  },
+  {
+   "start": 2413.84,
+   "end": 2421.2,
+   "text": "So what does RISC 5 involve? So RISC 5 is another instruction set of vocabulary. It's learned from"
+  },
+  {
+   "start": 2421.2,
+   "end": 2425.68,
+   "text": "the mistakes of the past, but it still has, if you look at the, there's a core set of instructions"
+  },
+  {
+   "start": 2425.68,
+   "end": 2431.28,
+   "text": "that's very similar to the simplest architectures from the 1980s. And the big difference about RISC"
+  },
+  {
+   "start": 2431.28,
+   "end": 2441.92,
+   "text": "5 is it's open. So I talked early about proprietary versus open software. So this is an instruction"
+  },
+  {
+   "start": 2441.92,
+   "end": 2447.92,
+   "text": "set. So it's a vocabulary, it's not hardware, but by having an open instruction set, we can have"
+  },
+  {
+   "start": 2447.92,
+   "end": 2454.96,
+   "text": "open source implementations, open source processors that people can use. Where do you see that"
+  },
+  {
+   "start": 2454.96,
+   "end": 2460.08,
+   "text": "going? It's a really exciting possibility, but you're just like in the scientific American,"
+  },
+  {
+   "start": 2460.08,
+   "end": 2467.04,
+   "text": "if you were to predict 10, 20, 30 years from now, that kind of ability to utilize open source"
+  },
+  {
+   "start": 2467.84,
+   "end": 2473.6,
+   "text": "instruction set architectures like RISC 5, what kind of possibilities might that unlock?"
+  },
+  {
+   "start": 2473.6,
+   "end": 2480.32,
+   "text": "Yeah. And so just to make it clear, because this is confusing, the specification of RISC 5 is"
+  },
+  {
+   "start": 2480.32,
+   "end": 2486.32,
+   "text": "something that's like in a textbook, there's books about it. So that's defining an interface."
+  },
+  {
+   "start": 2487.52,
+   "end": 2493.28,
+   "text": "There's also the way you build hardware is you write it in languages that are kind of like C,"
+  },
+  {
+   "start": 2493.28,
+   "end": 2498.88,
+   "text": "but they're specialized for hardware that gets translated into hardware. And so these"
+  },
+  {
+   "start": 2499.44,
+   "end": 2504.96,
+   "text": "implementations of this specification are the open source. So they're written in something"
+  },
+  {
+   "start": 2504.96,
+   "end": 2512.56,
+   "text": "that's called Verilog or VHDL, but it's put up on the web, just like you can see the C++ code for"
+  },
+  {
+   "start": 2513.12,
+   "end": 2520.56,
+   "text": "Linux on the web. So that's the open instruction set enables open source implementations of RISC 5."
+  },
+  {
+   "start": 2520.56,
+   "end": 2523.36,
+   "text": "So you can literally build a processor using this instruction set."
+  },
+  {
+   "start": 2524.08,
+   "end": 2529.36,
+   "text": "People are, people are. So what happened to us that the story was this was developed here for"
+  },
+  {
+   "start": 2529.36,
+   "end": 2535.44,
+   "text": "our use to do our research. And we made it, we licensed under the Berkeley Software Distribution"
+  },
+  {
+   "start": 2535.44,
+   "end": 2539.76,
+   "text": "License, like a lot of things get licensed here. So other academics use it, they wouldn't be afraid"
+  },
+  {
+   "start": 2539.76,
+   "end": 2547.2,
+   "text": "to use it. And then about 2014, we started getting complaints that we were using it in our research"
+  },
+  {
+   "start": 2547.2,
+   "end": 2552.16,
+   "text": "and in our courses. And we got complaints from people in industries, why did you change your"
+  },
+  {
+   "start": 2552.16,
+   "end": 2557.84,
+   "text": "instruction set between the fall and the spring semester? And well, we get complaints from"
+  },
+  {
+   "start": 2557.84,
+   "end": 2562.4,
+   "text": "industrial time. Why the hell do you care what we do with our instruction set? And then when we"
+  },
+  {
+   "start": 2562.4,
+   "end": 2566.96,
+   "text": "talked to him, we found out there was this thirst for this idea of an open instruction set"
+  },
+  {
+   "start": 2566.96,
+   "end": 2571.6,
+   "text": "architecture. And they had been looking for one. They stumbled upon ours at Berkeley, thought it"
+  },
+  {
+   "start": 2571.6,
+   "end": 2578.4,
+   "text": "was, boy, this looks great. We should use this one. And so once we realized there is this need"
+  },
+  {
+   "start": 2578.4,
+   "end": 2582.96,
+   "text": "for an open instruction set architecture, we thought that's a great idea. And then we started"
+  },
+  {
+   "start": 2582.96,
+   "end": 2588.72,
+   "text": "supporting it and tried to make it happen. So this was kind of, we accidentally stumbled into this"
+  },
+  {
+   "start": 2589.6,
+   "end": 2594.8,
+   "text": "and to this need and our timing was good. And so it's really taking off. There's,"
+  },
+  {
+   "start": 2596.48,
+   "end": 2600.8,
+   "text": "you know, universities are good at starting things, but they're not good at sustaining things. So like"
+  },
+  {
+   "start": 2600.8,
+   "end": 2606.64,
+   "text": "Linux has a Linux foundation, there's a RISC 5 foundation that we started. There's an annual"
+  },
+  {
+   "start": 2606.64,
+   "end": 2612.72,
+   "text": "conferences. And the first one was done, I think, January of 2015. And the one that was just last"
+  },
+  {
+   "start": 2612.72,
+   "end": 2618.08,
+   "text": "December in it, you know, it had 50 people at it. And this one last December had, I don't know,"
+  },
+  {
+   "start": 2618.88,
+   "end": 2624.88,
+   "text": "1700 people were at it and the companies excited all over the world. So if predicting into the"
+  },
+  {
+   "start": 2624.88,
+   "end": 2631.04,
+   "text": "future, you know, if we were doing 25 years, I would predict that RISC 5 will be, you know,"
+  },
+  {
+   "start": 2631.04,
+   "end": 2637.12,
+   "text": "possibly the most popular instruction set architecture out there, because it's a pretty"
+  },
+  {
+   "start": 2637.12,
+   "end": 2643.44,
+   "text": "good instruction set architecture and it's open and free. And there's no reason lots of people"
+  },
+  {
+   "start": 2643.44,
+   "end": 2650.0,
+   "text": "shouldn't use it. And there's benefits just like Linux is so popular today compared to 20 years"
+  },
+  {
+   "start": 2650.0,
+   "end": 2657.36,
+   "text": "ago. And, you know, the fact that you can get access to it for free, you can modify it, you can"
+  },
+  {
+   "start": 2657.36,
+   "end": 2662.48,
+   "text": "improve it for all those same arguments. And so people collaborate to make it a better system"
+  },
+  {
+   "start": 2662.48,
+   "end": 2666.64,
+   "text": "for everybody to use. And that works in software. And I expect the same thing will happen in"
+  },
+  {
+   "start": 2666.64,
+   "end": 2673.04,
+   "text": "hardware. So if you look at ARM, Intel, MIPS, if you look at just the lay of the land,"
+  },
+  {
+   "start": 2674.08,
+   "end": 2682.0,
+   "text": "and what do you think, just for me, because I'm not familiar how difficult this kind of transition"
+  },
+  {
+   "start": 2682.0,
+   "end": 2688.72,
+   "text": "would, how much challenges this kind of transition would entail, do you see,"
+  },
+  {
+   "start": 2690.4,
+   "end": 2692.24,
+   "text": "let me ask my dumb question in another way."
+  },
+  {
+   "start": 2692.24,
+   "end": 2697.28,
+   "text": "No, that's, I know where you're headed. Well, there's a bunch, I think the thing you point out,"
+  },
+  {
+   "start": 2697.28,
+   "end": 2702.4,
+   "text": "there's these very popular proprietary instruction sets, the x86."
+  },
+  {
+   "start": 2702.4,
+   "end": 2709.04,
+   "text": "And so how do we move to RISC 5 potentially in sort of in the span of 5, 10, 20 years,"
+  },
+  {
+   "start": 2709.04,
+   "end": 2715.36,
+   "text": "a kind of unification, given that the devices, the kind of way we use devices,"
+  },
+  {
+   "start": 2715.36,
+   "end": 2720.08,
+   "text": "IoT, mobile devices, and the cloud keeps changing?"
+  },
+  {
+   "start": 2720.08,
+   "end": 2727.92,
+   "text": "Well, part of it, a big piece of it is the software stack. And right now, looking forward,"
+  },
+  {
+   "start": 2727.92,
+   "end": 2734.72,
+   "text": "there seem to be three important markets. There's the cloud. And the cloud is simply"
+  },
+  {
+   "start": 2734.72,
+   "end": 2742.72,
+   "text": "companies like Alibaba and Amazon and Google, Microsoft, having these giant data centers with"
+  },
+  {
+   "start": 2742.72,
+   "end": 2748.8,
+   "text": "tens of thousands of servers in maybe a hundred of these data centers all over the world."
+  },
+  {
+   "start": 2748.8,
+   "end": 2754.56,
+   "text": "And that's what the cloud is. So the computer that dominates the cloud is the x86 instruction set."
+  },
+  {
+   "start": 2754.56,
+   "end": 2763.04,
+   "text": "So the instruction sets used in the cloud are the x86, almost 100% of that today is x86."
+  },
+  {
+   "start": 2763.04,
+   "end": 2768.64,
+   "text": "The other big thing are cell phones and laptops. Those are the big things today."
+  },
+  {
+   "start": 2768.64,
+   "end": 2774.48,
+   "text": "I mean, the PC is also dominated by the x86 instruction set, but those sales are dwindling."
+  },
+  {
+   "start": 2774.48,
+   "end": 2781.6,
+   "text": "You know, there's maybe 200 million PCs a year, and there's one and a half billion phones a year."
+  },
+  {
+   "start": 2781.6,
+   "end": 2786.8,
+   "text": "There's numbers like that. So for the phones, that's dominated by ARM."
+  },
+  {
+   "start": 2786.8,
+   "end": 2793.92,
+   "text": "And now, and a reason that I talked about the software stacks, and the third category is"
+  },
+  {
+   "start": 2793.92,
+   "end": 2798.16,
+   "text": "Internet of Things, which is basically embedded devices, things in your cars and your microwaves"
+  },
+  {
+   "start": 2798.16,
+   "end": 2805.36,
+   "text": "everywhere. So what's different about those three categories is for the cloud, the software that"
+  },
+  {
+   "start": 2805.36,
+   "end": 2811.6,
+   "text": "runs in the cloud is determined by these companies, Alibaba, Amazon, Google, Microsoft. So they"
+  },
+  {
+   "start": 2811.6,
+   "end": 2818.32,
+   "text": "control that software stack. For the cell phones, there's both for Android and Apple, the software"
+  },
+  {
+   "start": 2818.32,
+   "end": 2823.76,
+   "text": "they supply, but both of them have marketplaces where anybody in the world can build software."
+  },
+  {
+   "start": 2823.76,
+   "end": 2831.68,
+   "text": "And that software is translated or, you know, compiled down and shipped in the vocabulary of ARM."
+  },
+  {
+   "start": 2831.68,
+   "end": 2838.56,
+   "text": "So that's what's referred to as binary compatible because the actual, it's the instructions are"
+  },
+  {
+   "start": 2838.56,
+   "end": 2841.76,
+   "text": "turned into numbers, binary numbers, and shipped around the world."
+  },
+  {
+   "start": 2841.76,
+   "end": 2849.12,
+   "text": "And sorry, just a quick interruption. So ARM, what is ARM? ARM is an instruction set, like a risk based..."
+  },
+  {
+   "start": 2849.12,
+   "end": 2855.6,
+   "text": "Yeah, it's a risk based instruction set. It's a proprietary one. ARM stands for Advanced Risk"
+  },
+  {
+   "start": 2856.4,
+   "end": 2861.04,
+   "text": "Machine. ARM is the name where the company is. So it's a proprietary risk architecture."
+  },
+  {
+   "start": 2861.04,
+   "end": 2870.0,
+   "text": "So, and it's been around for a while and it's, you know, the, surely the most popular instruction set"
+  },
+  {
+   "start": 2870.0,
+   "end": 2876.8,
+   "text": "in the world right now. They, every year, billions of chips are using the ARM design in this post PC"
+  },
+  {
+   "start": 2876.8,
+   "end": 2883.12,
+   "text": "era. Was it one of the early risk adopters of the risk idea? Yeah. The first ARM goes back,"
+  },
+  {
+   "start": 2883.12,
+   "end": 2889.84,
+   "text": "I don't know, 86 or so. So Berkeley instead did their work in the early 80s. The ARM guys needed"
+  },
+  {
+   "start": 2889.84,
+   "end": 2897.36,
+   "text": "an instruction set and they read our papers and it heavily influenced them. So getting back to my"
+  },
+  {
+   "start": 2897.36,
+   "end": 2901.6,
+   "text": "story, what about Internet of Things? Well, software is not shipped in Internet of Things. It's the"
+  },
+  {
+   "start": 2902.96,
+   "end": 2909.68,
+   "text": "embedded device people control that software stack. So the opportunities for risk five,"
+  },
+  {
+   "start": 2909.68,
+   "end": 2914.64,
+   "text": "everybody thinks, is in the Internet of Things embedded things because there's no dominant"
+  },
+  {
+   "start": 2914.64,
+   "end": 2921.92,
+   "text": "player like there is in the cloud or the smartphones. And, you know, it's, it's,"
+  },
+  {
+   "start": 2921.92,
+   "end": 2926.72,
+   "text": "doesn't have a lot of licenses associated with, and you can enhance the instruction set if you want."
+  },
+  {
+   "start": 2926.72,
+   "end": 2932.8,
+   "text": "And it's, and people have looked at instruction sets and think it's a very good instruction set."
+  },
+  {
+   "start": 2932.8,
+   "end": 2939.84,
+   "text": "So it appears to be very popular there. It's possible that in the cloud people,"
+  },
+  {
+   "start": 2939.84,
+   "end": 2945.92,
+   "text": "those companies control their software stacks. So it's possible that they would decide to use"
+  },
+  {
+   "start": 2945.92,
+   "end": 2950.88,
+   "text": "risk five if we're talking about 10 and 20 years in the future. The one that would be harder would"
+  },
+  {
+   "start": 2950.88,
+   "end": 2956.16,
+   "text": "be the cell phones. Since people ship software in the ARM instruction set that you'd think be"
+  },
+  {
+   "start": 2956.16,
+   "end": 2960.72,
+   "text": "the more difficult one. But if risk five really catches on and, you know, you could,"
+  },
+  {
+   "start": 2960.72,
+   "end": 2965.92,
+   "text": "in a period of a decade, you can imagine that's changing over too. Do you have a sense why risk"
+  },
+  {
+   "start": 2965.92,
+   "end": 2971.2,
+   "text": "five or ARM has dominated? You mentioned these three categories. Why has, why did ARM dominate,"
+  },
+  {
+   "start": 2971.2,
+   "end": 2978.56,
+   "text": "why does it dominate the mobile device space? And maybe my naive intuition is that there are some"
+  },
+  {
+   "start": 2978.56,
+   "end": 2984.0,
+   "text": "aspects of power efficiency that are important that somehow come along with risk. Well, part of it is"
+  },
+  {
+   "start": 2984.0,
+   "end": 2995.92,
+   "text": "for these old CIS construction sets, like in the x86, it was more expensive to these for, you know,"
+  },
+  {
+   "start": 2995.92,
+   "end": 3001.76,
+   "text": "they're older, so they have disadvantages in them because they were designed 40 years ago. But also"
+  },
+  {
+   "start": 3001.76,
+   "end": 3006.72,
+   "text": "they have to translate in hardware from CIS constructions to risk constructions on the fly."
+  },
+  {
+   "start": 3006.72,
+   "end": 3012.24,
+   "text": "And that costs both silicon area that the chips are bigger to be able to do that."
+  },
+  {
+   "start": 3012.24,
+   "end": 3017.52,
+   "text": "And it uses more power. So ARM has, which has, you know, followed this risk philosophy is"
+  },
+  {
+   "start": 3018.24,
+   "end": 3023.04,
+   "text": "seen to be much more energy efficient. And in today's computer world, both in the cloud"
+  },
+  {
+   "start": 3023.76,
+   "end": 3029.92,
+   "text": "and the cell phone and, you know, things, it isn't, the limiting resource isn't the number of"
+  },
+  {
+   "start": 3029.92,
+   "end": 3034.56,
+   "text": "transistors you can fit in the chip. It's what, how much power can you dissipate for your"
+  },
+  {
+   "start": 3034.56,
+   "end": 3042.08,
+   "text": "application? So by having a reduced instruction set, that's possible to have a simpler hardware,"
+  },
+  {
+   "start": 3042.08,
+   "end": 3046.48,
+   "text": "which is more energy efficient. And energy efficiency is incredibly important in the cloud."
+  },
+  {
+   "start": 3046.48,
+   "end": 3051.04,
+   "text": "When you have tens of thousands of computers in a data center, you want to have the most energy"
+  },
+  {
+   "start": 3051.04,
+   "end": 3054.88,
+   "text": "efficient ones there as well. And of course, for embedded things running off of batteries,"
+  },
+  {
+   "start": 3054.88,
+   "end": 3060.4,
+   "text": "you want those to be energy efficient and the cell phones too. So I think it's believed that"
+  },
+  {
+   "start": 3060.4,
+   "end": 3066.4,
+   "text": "there's a energy disadvantage of using these more complex instruction set architectures."
+  },
+  {
+   "start": 3068.4,
+   "end": 3074.88,
+   "text": "So the other aspect of this is if we look at Apple, Qualcomm, Samsung, Huawei, all use the"
+  },
+  {
+   "start": 3074.88,
+   "end": 3080.32,
+   "text": "ARM architecture, and yet the performance of the systems varies. I mean, I don't know"
+  },
+  {
+   "start": 3080.32,
+   "end": 3086.0,
+   "text": "whose opinion you take on, but you know, Apple for some reason seems to perform better in terms of"
+  },
+  {
+   "start": 3086.0,
+   "end": 3090.48,
+   "text": "these implementation, these architectures. So where's the magic and show the picture."
+  },
+  {
+   "start": 3090.48,
+   "end": 3095.12,
+   "text": "How's that happen? Yeah. So what ARM pioneered was a new business model. As they said, well,"
+  },
+  {
+   "start": 3095.12,
+   "end": 3099.84,
+   "text": "here's our proprietary instruction set, and we'll give you two ways to do it."
+  },
+  {
+   "start": 3101.04,
+   "end": 3106.8,
+   "text": "We'll give you one of these implementations written in things like C called Verilog,"
+  },
+  {
+   "start": 3106.8,
+   "end": 3111.84,
+   "text": "and you can just use ours. Well, you have to pay money for that. Not only you pay,"
+  },
+  {
+   "start": 3111.84,
+   "end": 3117.36,
+   "text": "we'll give you their, you know, we'll license you to do that, or you could design your own. And so"
+  },
+  {
+   "start": 3117.36,
+   "end": 3122.4,
+   "text": "we're talking about numbers like tens of millions of dollars to have the right to design your own,"
+  },
+  {
+   "start": 3122.4,
+   "end": 3128.96,
+   "text": "since they, it's the instruction set belongs to them. So Apple got one of those, the right to"
+  },
+  {
+   "start": 3128.96,
+   "end": 3135.44,
+   "text": "build their own. Most of the other people who build like Android phones just get one of the designs"
+  },
+  {
+   "start": 3135.44,
+   "end": 3143.76,
+   "text": "from ARM to do it themselves. So Apple developed a really good microprocessor design team. They,"
+  },
+  {
+   "start": 3144.8,
+   "end": 3150.64,
+   "text": "you know, acquired a very good team that had, was building other microprocessors and brought them"
+  },
+  {
+   "start": 3150.64,
+   "end": 3155.76,
+   "text": "into the company to build their designs. So the instruction sets are the same, the specifications"
+  },
+  {
+   "start": 3155.76,
+   "end": 3160.8,
+   "text": "are the same, but their hardware design is much more efficient than I think everybody else's."
+  },
+  {
+   "start": 3160.8,
+   "end": 3168.48,
+   "text": "And that's given Apple an advantage in the marketplace in that the iPhones tend to be the"
+  },
+  {
+   "start": 3169.52,
+   "end": 3175.68,
+   "text": "faster than most everybody else's phones that are there. It'd be nice to be able to jump around and"
+  },
+  {
+   "start": 3175.68,
+   "end": 3181.28,
+   "text": "kind of explore different little sides of this, but let me ask one sort of romanticized question."
+  },
+  {
+   "start": 3181.28,
+   "end": 3187.12,
+   "text": "What to you is the most beautiful aspect or idea of RISC instruction set?"
+  },
+  {
+   "start": 3187.12,
+   "end": 3193.92,
+   "text": "Most beautiful aspect or idea of RISC instruction set or instruction sets or this work that you've"
+  },
+  {
+   "start": 3193.92,
+   "end": 3200.4,
+   "text": "done? You know, I'm, you know, I was always attracted to the idea of, you know, small is"
+  },
+  {
+   "start": 3200.4,
+   "end": 3206.64,
+   "text": "beautiful, right? Is that the temptation in engineering, it's kind of easy to make things"
+  },
+  {
+   "start": 3206.64,
+   "end": 3212.16,
+   "text": "more complicated. It's harder to come up with a, it's more difficult, surprisingly, to come up with"
+  },
+  {
+   "start": 3212.16,
+   "end": 3219.12,
+   "text": "a simple, elegant solution. And I think that there's a bunch of small features of RISC in general"
+  },
+  {
+   "start": 3219.12,
+   "end": 3225.52,
+   "text": "that, you know, where you can see this examples of keeping it simpler makes it more elegant."
+  },
+  {
+   "start": 3225.52,
+   "end": 3230.16,
+   "text": "Specifically in RISC 5, which, you know, I was kind of the mentor in the program, but it was"
+  },
+  {
+   "start": 3230.16,
+   "end": 3236.48,
+   "text": "really driven by Krzysztof Sanović and two grad students, Andrew Waterman and Yen Tsip Li, is they"
+  },
+  {
+   "start": 3236.48,
+   "end": 3245.2,
+   "text": "hit upon this idea of having a subset of instructions, a nice, simple subset instructions,"
+  },
+  {
+   "start": 3245.2,
+   "end": 3252.88,
+   "text": "like 40ish instructions that all software, the software staff RISC 5 can run just on those 40"
+  },
+  {
+   "start": 3252.88,
+   "end": 3260.08,
+   "text": "instructions. And then they provide optional features that could accelerate the performance"
+  },
+  {
+   "start": 3260.08,
+   "end": 3264.16,
+   "text": "instructions that if you needed them could be very helpful, but you don't need to have them."
+  },
+  {
+   "start": 3264.16,
+   "end": 3271.84,
+   "text": "And that's a new, really a new idea. So RISC 5 has right now maybe five optional subsets that"
+  },
+  {
+   "start": 3271.84,
+   "end": 3277.36,
+   "text": "you can pull in, but the software runs without them. If you just want to build the, just the core"
+  },
+  {
+   "start": 3277.36,
+   "end": 3283.76,
+   "text": "40 instructions, that's fine. You can do that. So this is fantastic educationally is you can"
+  },
+  {
+   "start": 3283.76,
+   "end": 3288.96,
+   "text": "explain computers. You only have to explain 40 instructions and not thousands of them. Also,"
+  },
+  {
+   "start": 3288.96,
+   "end": 3296.0,
+   "text": "if you invent some wild and crazy new technology like, you know, biological computing, you'd like"
+  },
+  {
+   "start": 3296.0,
+   "end": 3302.0,
+   "text": "a nice, simple instruction set and you can, RISC 5, if you implement those core instructions, you"
+  },
+  {
+   "start": 3302.0,
+   "end": 3307.36,
+   "text": "can run, you know, really interesting programs on top of that. So this idea of a core set of"
+  },
+  {
+   "start": 3307.36,
+   "end": 3313.28,
+   "text": "instructions that the software stack runs on and then optional features that if you turn them on,"
+  },
+  {
+   "start": 3313.28,
+   "end": 3318.72,
+   "text": "the compilers were used, but you don't have to, I think is a powerful idea. What's happened in"
+  },
+  {
+   "start": 3318.72,
+   "end": 3325.68,
+   "text": "the past for the proprietary instruction sets is when they add new instructions, it becomes"
+  },
+  {
+   "start": 3325.68,
+   "end": 3333.52,
+   "text": "required piece. And so that all microprocessors in the future have to use those instructions. So"
+  },
+  {
+   "start": 3333.52,
+   "end": 3339.84,
+   "text": "it's kind of like, for a lot of people as they get older, they gain weight, right? That weight and"
+  },
+  {
+   "start": 3339.84,
+   "end": 3344.32,
+   "text": "age are correlated. And so you can see these instruction sets getting bigger and bigger as"
+  },
+  {
+   "start": 3344.32,
+   "end": 3350.64,
+   "text": "they get older. So RISC 5, you know, lets you be as slim as you as a teenager. And you only have to"
+  },
+  {
+   "start": 3350.64,
+   "end": 3355.76,
+   "text": "add these extra features if you're really going to use them rather than you have no choice. You have"
+  },
+  {
+   "start": 3355.76,
+   "end": 3360.32,
+   "text": "to keep growing with the instruction set. I don't know if the analogy holds up, but that's a beautiful"
+  },
+  {
+   "start": 3360.32,
+   "end": 3366.56,
+   "text": "notion that there's, it's almost like a nudge towards here's the simple core. That's the"
+  },
+  {
+   "start": 3366.56,
+   "end": 3372.0,
+   "text": "essential. Yeah. And I think the surprising thing is still if we brought back, you know,"
+  },
+  {
+   "start": 3372.0,
+   "end": 3376.48,
+   "text": "the pioneers from the 1950s and showed them the instruction set architectures, they'd understand"
+  },
+  {
+   "start": 3376.48,
+   "end": 3381.92,
+   "text": "it. They'd say, wow, that doesn't look that different. Well, you know, I'm surprised. And"
+  },
+  {
+   "start": 3381.92,
+   "end": 3386.4,
+   "text": "it's, there's, it may be something, you know, to talk about philosophical things. I mean, there may"
+  },
+  {
+   "start": 3386.4,
+   "end": 3395.84,
+   "text": "be something powerful about those, you know, 40 or 50 instructions that all you need is these"
+  },
+  {
+   "start": 3395.84,
+   "end": 3402.16,
+   "text": "commands like these instructions that we talked about. And that is sufficient to build, to bring"
+  },
+  {
+   "start": 3402.16,
+   "end": 3410.0,
+   "text": "up on, you know, artificial intelligence. And so it's a remarkable, surprising to me that as"
+  },
+  {
+   "start": 3410.64,
+   "end": 3418.8,
+   "text": "complicated as it is to build these things, you know, microprocessors where the line widths are"
+  },
+  {
+   "start": 3418.8,
+   "end": 3425.2,
+   "text": "are narrower than the wavelength of light, you know, is this amazing technologies at some"
+  },
+  {
+   "start": 3425.2,
+   "end": 3430.16,
+   "text": "fundamental level. The commands that software executes are really pretty straightforward and"
+  },
+  {
+   "start": 3430.16,
+   "end": 3438.08,
+   "text": "haven't changed that much in decades. What a surprising outcome. So underlying all computation,"
+  },
+  {
+   "start": 3438.08,
+   "end": 3443.76,
+   "text": "all Turing machines, all artificial intelligence systems, perhaps might be a very simple instruction"
+  },
+  {
+   "start": 3443.76,
+   "end": 3450.8,
+   "text": "set like a RISC5 or it's. Yeah. I mean, that's kind of what I said. I was interested to see,"
+  },
+  {
+   "start": 3450.8,
+   "end": 3456.48,
+   "text": "I had another more senior faculty colleague and he had written something in Scientific American"
+  },
+  {
+   "start": 3456.48,
+   "end": 3463.04,
+   "text": "and, you know, his 25 years in the future and his turned out about when I was a young professor and"
+  },
+  {
+   "start": 3463.04,
+   "end": 3468.4,
+   "text": "he said, yep, I checked it. And so I was interested to see how that was going to turn out for me. And"
+  },
+  {
+   "start": 3468.4,
+   "end": 3474.08,
+   "text": "it's pretty held up pretty well, but yeah, so there's, there's probably, there's some, you know,"
+  },
+  {
+   "start": 3474.08,
+   "end": 3480.0,
+   "text": "there's, there must be something fundamental about those instructions that we're capable of"
+  },
+  {
+   "start": 3481.04,
+   "end": 3487.92,
+   "text": "creating, you know, intelligence from pretty primitive operations and just doing them really"
+  },
+  {
+   "start": 3487.92,
+   "end": 3494.56,
+   "text": "fast. You kind of mentioned a different, maybe radical computational medium like biological,"
+  },
+  {
+   "start": 3494.56,
+   "end": 3500.32,
+   "text": "and there's other ideas. So there's a lot of spaces in ASIC, domain specific, and then there"
+  },
+  {
+   "start": 3500.32,
+   "end": 3505.44,
+   "text": "could be quantum computers. And so we can think of all of those different mediums and types of"
+  },
+  {
+   "start": 3505.44,
+   "end": 3513.12,
+   "text": "computation. What's the connection between swapping out different hardware systems and the"
+  },
+  {
+   "start": 3513.12,
+   "end": 3517.92,
+   "text": "instruction set? Do you see those as disjoint or are they fundamentally coupled? Yeah. So what's,"
+  },
+  {
+   "start": 3517.92,
+   "end": 3525.44,
+   "text": "so kind of, if we go back to the history, you know, when Moore's Law is in full effect and"
+  },
+  {
+   "start": 3525.44,
+   "end": 3531.76,
+   "text": "you're getting twice as many transistors every couple of years, you know, kind of the challenge"
+  },
+  {
+   "start": 3531.76,
+   "end": 3536.8,
+   "text": "for computer designers is how can we take advantage of that? How can we turn those transistors into"
+  },
+  {
+   "start": 3536.8,
+   "end": 3544.4,
+   "text": "better computers faster typically? And so there was an era, I guess in the 80s and 90s where"
+  },
+  {
+   "start": 3544.4,
+   "end": 3550.96,
+   "text": "computers were doubling performance every 18 months. And if you weren't around then,"
+  },
+  {
+   "start": 3551.52,
+   "end": 3558.48,
+   "text": "what would happen is you had your computer and your friend's computer, which was like a year,"
+  },
+  {
+   "start": 3558.48,
+   "end": 3563.76,
+   "text": "a year and a half newer, and it was much faster than your computer. And he or she could get their"
+  },
+  {
+   "start": 3563.76,
+   "end": 3567.68,
+   "text": "work done much faster than your computer because it was newer. So people took their computers,"
+  },
+  {
+   "start": 3567.68,
+   "end": 3573.92,
+   "text": "perfectly good computers, and threw them away to buy a newer computer because the computer"
+  },
+  {
+   "start": 3573.92,
+   "end": 3579.04,
+   "text": "one or two years later was so much faster. So that's what the world was like in the 80s and"
+  },
+  {
+   "start": 3579.04,
+   "end": 3586.56,
+   "text": "90s. Well, with the slowing down of Moore's Law, that's no longer true, right? Now with, you know,"
+  },
+  {
+   "start": 3586.56,
+   "end": 3591.44,
+   "text": "not desk side computers with the laptops, I only get a new desk laptop when it breaks,"
+  },
+  {
+   "start": 3591.44,
+   "end": 3596.48,
+   "text": "right? Oh damn, the disk broke or this display broke, I gotta buy a new computer. But before"
+  },
+  {
+   "start": 3596.48,
+   "end": 3601.52,
+   "text": "you would throw them away because it just, they were just so sluggish compared to the latest"
+  },
+  {
+   "start": 3601.52,
+   "end": 3611.84,
+   "text": "computers. So that's, you know, that's a huge change of what's gone on. So, but since this"
+  },
+  {
+   "start": 3611.84,
+   "end": 3618.72,
+   "text": "lasted for decades, kind of programmers and maybe all of society is used to computers getting faster"
+  },
+  {
+   "start": 3618.72,
+   "end": 3624.64,
+   "text": "regularly. We now believe, those of us who are in computer design, it's called computer"
+  },
+  {
+   "start": 3624.64,
+   "end": 3633.68,
+   "text": "architecture, that the path forward is instead is to add accelerators that only work well for"
+  },
+  {
+   "start": 3633.68,
+   "end": 3641.6,
+   "text": "certain applications. So since Moore's Law is slowing down, we don't think general purpose"
+  },
+  {
+   "start": 3641.6,
+   "end": 3646.56,
+   "text": "computers are going to get a lot faster. So the Intel processors of the world are not going to,"
+  },
+  {
+   "start": 3646.56,
+   "end": 3651.68,
+   "text": "haven't been getting a lot faster. They've been barely improving, like a few percent a year."
+  },
+  {
+   "start": 3651.68,
+   "end": 3656.64,
+   "text": "It used to be doubling every 18 months and now it's doubling every 20 years. So it was just"
+  },
+  {
+   "start": 3656.64,
+   "end": 3661.84,
+   "text": "shocking. So to be able to deliver on what Moore's Law used to do, we think what's going to happen,"
+  },
+  {
+   "start": 3662.48,
+   "end": 3669.28,
+   "text": "what is happening right now is people adding accelerators to their microprocessors that only"
+  },
+  {
+   "start": 3669.28,
+   "end": 3677.12,
+   "text": "work well for some domains. And by sheer coincidence, at the same time that this is happening,"
+  },
+  {
+   "start": 3677.12,
+   "end": 3683.84,
+   "text": "has been this revolution in artificial intelligence called machine learning. So with,"
+  },
+  {
+   "start": 3683.84,
+   "end": 3691.04,
+   "text": "as I'm sure your other guests have said, you know, AI had these two competing schools of thought is"
+  },
+  {
+   "start": 3691.04,
+   "end": 3696.48,
+   "text": "that we could figure out artificial intelligence by just writing the rules top down, or that was"
+  },
+  {
+   "start": 3696.48,
+   "end": 3701.6,
+   "text": "wrong. You had to look at data and infer what the rules are, the machine learning, and what's"
+  },
+  {
+   "start": 3701.6,
+   "end": 3708.56,
+   "text": "happened in the last decade or eight years as machine learning has won. And it turns out that"
+  },
+  {
+   "start": 3708.56,
+   "end": 3715.44,
+   "text": "machine learning, the hardware you build for machine learning is pretty much multiply. The"
+  },
+  {
+   "start": 3715.44,
+   "end": 3723.04,
+   "text": "matrix multiply is a key feature for the way machine learning is done. So that's a godsend"
+  },
+  {
+   "start": 3723.04,
+   "end": 3728.64,
+   "text": "for computer designers. We know how to make matrix multiply run really fast. So general purpose"
+  },
+  {
+   "start": 3728.64,
+   "end": 3733.36,
+   "text": "microprocessors are slowing down. We're adding accelerators for machine learning that fundamentally"
+  },
+  {
+   "start": 3733.36,
+   "end": 3737.36,
+   "text": "are doing matrix multiplies much more efficiently than general purpose computers have done."
+  },
+  {
+   "start": 3737.92,
+   "end": 3743.12,
+   "text": "So we have to come up with a new way to accelerate things. The danger of only accelerating one"
+  },
+  {
+   "start": 3743.12,
+   "end": 3748.64,
+   "text": "application is how important is that application. Turns out machine learning gets used for all"
+  },
+  {
+   "start": 3748.64,
+   "end": 3756.32,
+   "text": "kinds of things. So serendipitously, we found something to accelerate that's widely applicable."
+  },
+  {
+   "start": 3756.32,
+   "end": 3760.4,
+   "text": "And we don't even, we're in the middle of this revolution of machine learning. We're not sure"
+  },
+  {
+   "start": 3760.4,
+   "end": 3766.0,
+   "text": "what the limits of machine learning are. So this has been a kind of a godsend. If you're going to"
+  },
+  {
+   "start": 3766.0,
+   "end": 3773.68,
+   "text": "be able to excel, deliver on improved performance, as long as people are moving their programs to be"
+  },
+  {
+   "start": 3774.08,
+   "end": 3778.88,
+   "text": "embracing more machine learning, we know how to give them more performance even as Moore's law"
+  },
+  {
+   "start": 3778.88,
+   "end": 3786.8,
+   "text": "is slowing down. And counterintuitively, the machine learning mechanism you can say is domain"
+  },
+  {
+   "start": 3786.8,
+   "end": 3793.2,
+   "text": "specific, but because it's leveraging data, it's actually could be very broad in terms of"
+  },
+  {
+   "start": 3795.36,
+   "end": 3801.04,
+   "text": "in terms of the domains it could be applied in. Yeah, that's exactly right. Sort of, it's almost"
+  },
+  {
+   "start": 3801.04,
+   "end": 3807.52,
+   "text": "sort of people sometimes talk about the idea of software 2.0. We're almost taking another step"
+  },
+  {
+   "start": 3807.52,
+   "end": 3814.08,
+   "text": "up in the abstraction layer in designing machine learning systems, because now you're programming"
+  },
+  {
+   "start": 3814.08,
+   "end": 3818.48,
+   "text": "in the space of data, in the space of hyperparameters, it's changing fundamentally"
+  },
+  {
+   "start": 3818.48,
+   "end": 3825.12,
+   "text": "the nature of programming. And so the specialized devices that accelerate the performance, especially"
+  },
+  {
+   "start": 3825.12,
+   "end": 3832.4,
+   "text": "neural network based machine learning systems might become the new general. Yeah. So the thing"
+  },
+  {
+   "start": 3832.4,
+   "end": 3839.68,
+   "text": "that's interesting point out these are not coral, these are not tied together. The enthusiasm about"
+  },
+  {
+   "start": 3839.68,
+   "end": 3845.04,
+   "text": "machine learning about creating programs driven from data that we should figure out the answers"
+  },
+  {
+   "start": 3845.04,
+   "end": 3850.16,
+   "text": "from data rather than kind of top down, which classically the way most programming is done"
+  },
+  {
+   "start": 3850.16,
+   "end": 3854.64,
+   "text": "and the way artificial intelligence used to be done. That's a movement that's going on at the"
+  },
+  {
+   "start": 3854.64,
+   "end": 3861.44,
+   "text": "same time. Coincidentally, and the first word machine learning is machines, right? So that's"
+  },
+  {
+   "start": 3861.44,
+   "end": 3867.36,
+   "text": "going to increase the demand for computing, because instead of programmers being smart, writing those"
+  },
+  {
+   "start": 3867.36,
+   "end": 3871.76,
+   "text": "those things down, we're going to instead use computers to examine a lot of data to kind of"
+  },
+  {
+   "start": 3871.76,
+   "end": 3878.56,
+   "text": "create the programs. That's the idea. And remarkably, this gets used for all kinds of"
+  },
+  {
+   "start": 3878.56,
+   "end": 3883.2,
+   "text": "things very successfully. The image recognition, the language translation, the game playing,"
+  },
+  {
+   "start": 3883.2,
+   "end": 3890.32,
+   "text": "and you know, it gets into pieces of the software stack like databases and stuff like that. We're"
+  },
+  {
+   "start": 3890.32,
+   "end": 3894.88,
+   "text": "not quite sure how general purpose is, but that's going on independent of this hardware stuff."
+  },
+  {
+   "start": 3894.88,
+   "end": 3899.04,
+   "text": "What's happening on the hardware side is Moore's law is slowing down right when we need a lot more"
+  },
+  {
+   "start": 3899.04,
+   "end": 3903.84,
+   "text": "cycles. It's failing us, it's failing us right when we need it because there's going to be a"
+  },
+  {
+   "start": 3903.84,
+   "end": 3909.68,
+   "text": "greater increase in computing. And then this idea that we're going to do so called domain"
+  },
+  {
+   "start": 3909.68,
+   "end": 3916.8,
+   "text": "specific. Here's a domain that your greatest fear is you'll make this one thing work and that'll"
+  },
+  {
+   "start": 3916.8,
+   "end": 3922.16,
+   "text": "help, you know, five percent of the people in the world. Well, this looks like it's a very"
+  },
+  {
+   "start": 3922.16,
+   "end": 3928.64,
+   "text": "general purpose thing. So the timing is fortuitous that if we can perhaps, if we can keep building"
+  },
+  {
+   "start": 3928.64,
+   "end": 3936.08,
+   "text": "hardware that will accelerate machine learning, the neural networks, that'll beat the timing will"
+  },
+  {
+   "start": 3936.08,
+   "end": 3942.16,
+   "text": "be right. That neural network revolution will transform your software, the so called software"
+  },
+  {
+   "start": 3942.16,
+   "end": 3947.68,
+   "text": "2.0. And the software of the future will be very different from the software of the past. And just"
+  },
+  {
+   "start": 3947.68,
+   "end": 3952.48,
+   "text": "as our microprocessors, even though we're still going to have that same basic RISC instructions"
+  },
+  {
+   "start": 3953.2,
+   "end": 3957.36,
+   "text": "to run a big pieces of the software stack like user interfaces and stuff like that,"
+  },
+  {
+   "start": 3958.08,
+   "end": 3962.88,
+   "text": "we can accelerate the kind of the small piece that's computationally intensive. It's not lots"
+  },
+  {
+   "start": 3962.88,
+   "end": 3968.16,
+   "text": "of lines of code, but it takes a lot of cycles to run that code that that's going to be the"
+  },
+  {
+   "start": 3968.16,
+   "end": 3974.8,
+   "text": "accelerator piece. And so that's what makes this from a computer designers perspective a really"
+  },
+  {
+   "start": 3974.8,
+   "end": 3980.32,
+   "text": "interesting decade. What Hennessy and I talked about in the title of our Turing Warrant speech"
+  },
+  {
+   "start": 3980.32,
+   "end": 3988.16,
+   "text": "is a new golden age. We see this as a very exciting decade, much like when we were assistant"
+  },
+  {
+   "start": 3988.16,
+   "end": 3992.72,
+   "text": "professors and the RISC stuff was going on. That was a very exciting time was where we were changing"
+  },
+  {
+   "start": 3992.72,
+   "end": 3999.28,
+   "text": "what was going on. We see this happening again. Tremendous opportunities of people because we're"
+  },
+  {
+   "start": 3999.28,
+   "end": 4003.76,
+   "text": "fundamentally changing how software is built and how we're running it. So which layer of the"
+  },
+  {
+   "start": 4003.76,
+   "end": 4009.36,
+   "text": "abstraction do you think most of the acceleration might be happening? If you look in the next 10"
+  },
+  {
+   "start": 4009.36,
+   "end": 4014.88,
+   "text": "years, Google is working on a lot of exciting stuff with the TPU. Sort of there's a closer to"
+  },
+  {
+   "start": 4014.88,
+   "end": 4020.64,
+   "text": "the hardware that could be optimizations around the closer to the instruction set."
+  },
+  {
+   "start": 4020.64,
+   "end": 4025.04,
+   "text": "There could be optimization at the compiler level. It could be even at the higher level software"
+  },
+  {
+   "start": 4025.04,
+   "end": 4030.48,
+   "text": "stack. Yeah, it's got to be, I mean, if you think about the old RISC Sys debate, it was both,"
+  },
+  {
+   "start": 4031.84,
+   "end": 4038.08,
+   "text": "it was software hardware. It was the compilers improving as well as the architecture improving."
+  },
+  {
+   "start": 4038.08,
+   "end": 4044.24,
+   "text": "And that's likely to be the way things are now. With machine learning, they're using"
+  },
+  {
+   "start": 4044.24,
+   "end": 4050.96,
+   "text": "domain specific languages. The languages like TensorFlow and PyTorch are very popular with"
+  },
+  {
+   "start": 4050.96,
+   "end": 4055.28,
+   "text": "the machine learning people. Those are the raising the level of abstraction. It's easier"
+  },
+  {
+   "start": 4055.28,
+   "end": 4061.92,
+   "text": "for people to write machine learning in these domain specific languages like PyTorch and"
+  },
+  {
+   "start": 4061.92,
+   "end": 4067.76,
+   "text": "TensorFlow. So where the most optimization might be happening. Yeah. And so there'll be both the"
+  },
+  {
+   "start": 4067.76,
+   "end": 4073.68,
+   "text": "compiler piece and the hardware piece underneath it. So as you kind of the fatal flaw for hardware"
+  },
+  {
+   "start": 4073.68,
+   "end": 4079.36,
+   "text": "people is to create really great hardware, but not have brought along the compilers. And what we're"
+  },
+  {
+   "start": 4079.36,
+   "end": 4084.56,
+   "text": "seeing right now in the marketplace because of this enthusiasm around hardware for machine"
+  },
+  {
+   "start": 4084.56,
+   "end": 4090.4,
+   "text": "learning is getting, you know, probably billions of dollars invested in startup companies. We're"
+  },
+  {
+   "start": 4090.4,
+   "end": 4095.92,
+   "text": "seeing startup companies go belly up because they focus on the hardware, but didn't bring the"
+  },
+  {
+   "start": 4095.92,
+   "end": 4103.44,
+   "text": "software stack along. We talked about benchmarks earlier. So I participated in machine learning"
+  },
+  {
+   "start": 4103.44,
+   "end": 4107.52,
+   "text": "didn't really have a set of benchmarks. I think just two years ago, they didn't have a set of"
+  },
+  {
+   "start": 4107.52,
+   "end": 4113.28,
+   "text": "benchmarks. And we've created something called ML Perf, which is machine learning benchmark suite."
+  },
+  {
+   "start": 4113.28,
+   "end": 4119.84,
+   "text": "And pretty much the companies who didn't invest in the software stack couldn't run ML Perf very"
+  },
+  {
+   "start": 4119.84,
+   "end": 4125.04,
+   "text": "well. And the ones who did invest in software stack did. And we're seeing, you know, like kind"
+  },
+  {
+   "start": 4125.04,
+   "end": 4128.8,
+   "text": "of in computer architecture, this is what happens. You have these arguments about risk versus this."
+  },
+  {
+   "start": 4128.8,
+   "end": 4134.72,
+   "text": "People spend billions of dollars in the marketplace to see who wins. It's not a perfect comparison,"
+  },
+  {
+   "start": 4134.72,
+   "end": 4139.68,
+   "text": "but it kind of sorts things out. And we're seeing companies go out of business and then companies"
+  },
+  {
+   "start": 4139.68,
+   "end": 4147.2,
+   "text": "like there's a company in Israel called Habana. They came up with machine learning accelerators."
+  },
+  {
+   "start": 4148.16,
+   "end": 4154.56,
+   "text": "They had good ML Perf scores. Intel had acquired a company earlier called Nirvana a couple of years"
+  },
+  {
+   "start": 4154.56,
+   "end": 4161.12,
+   "text": "ago. They didn't reveal their ML Perf scores, which was suspicious. But a month ago, Intel"
+  },
+  {
+   "start": 4161.12,
+   "end": 4165.76,
+   "text": "announced that they're canceling the Nirvana product line and they've bought Habana for $2"
+  },
+  {
+   "start": 4165.76,
+   "end": 4172.56,
+   "text": "billion. And Intel's going to be shipping Habana chips, which have hardware and software and run"
+  },
+  {
+   "start": 4172.56,
+   "end": 4176.16,
+   "text": "the ML Perf programs pretty well. And that's going to be their product line in the future."
+  },
+  {
+   "start": 4176.8,
+   "end": 4182.56,
+   "text": "Brilliant. So maybe just to linger briefly on ML Perf. I love metrics. I love standards that"
+  },
+  {
+   "start": 4182.56,
+   "end": 4188.8,
+   "text": "everyone can gather around. What are some interesting aspects of that portfolio of metrics?"
+  },
+  {
+   "start": 4188.8,
+   "end": 4195.68,
+   "text": "Well, one of the interesting metrics is what we thought. I was involved in the start."
+  },
+  {
+   "start": 4197.44,
+   "end": 4200.88,
+   "text": "Peter Mattson is leading the effort from Google. Google got it off the ground,"
+  },
+  {
+   "start": 4200.88,
+   "end": 4207.36,
+   "text": "but we had to reach out to competitors and say, there's no benchmarks here. We think this is"
+  },
+  {
+   "start": 4207.36,
+   "end": 4211.12,
+   "text": "bad for the field. It'll be much better if we look at examples like in the risk days,"
+  },
+  {
+   "start": 4211.12,
+   "end": 4216.4,
+   "text": "there was an effort to create a... For the people in the risk community got together,"
+  },
+  {
+   "start": 4216.4,
+   "end": 4219.52,
+   "text": "competitors got together building risk microprocessors to agree on a set of"
+  },
+  {
+   "start": 4219.52,
+   "end": 4224.72,
+   "text": "benchmarks that were called spec. And that was good for the industry. It's rather before"
+  },
+  {
+   "start": 4224.72,
+   "end": 4228.16,
+   "text": "the different risk architectures were arguing, well, you can believe my performance others,"
+  },
+  {
+   "start": 4228.16,
+   "end": 4234.4,
+   "text": "but those other guys are liars. And that didn't do any good. So we agreed on a set of benchmarks"
+  },
+  {
+   "start": 4234.4,
+   "end": 4237.92,
+   "text": "and then we could figure out who was faster between the various risk architectures. But"
+  },
+  {
+   "start": 4237.92,
+   "end": 4242.8,
+   "text": "it was a little bit faster, but that grew the market rather than people were afraid to buy"
+  },
+  {
+   "start": 4242.8,
+   "end": 4248.88,
+   "text": "anything. So we argued the same thing would happen with MLPerf. Companies like Nvidia were maybe"
+  },
+  {
+   "start": 4248.88,
+   "end": 4253.12,
+   "text": "worried that it was some kind of trap, but eventually we all got together to create a"
+  },
+  {
+   "start": 4253.12,
+   "end": 4259.76,
+   "text": "set of benchmarks and do the right thing. And we agree on the results. And so we can see whether"
+  },
+  {
+   "start": 4260.32,
+   "end": 4266.56,
+   "text": "TPUs or GPUs or CPUs are really faster and how much the faster. And I think from an engineer's"
+  },
+  {
+   "start": 4266.56,
+   "end": 4272.8,
+   "text": "perspective, as long as the results are fair, you can live with it. Okay, you kind of tip your hat"
+  },
+  {
+   "start": 4272.8,
+   "end": 4278.24,
+   "text": "to your colleagues at another institution, boy, they did a better job than us. What you hate is"
+  },
+  {
+   "start": 4278.24,
+   "end": 4283.6,
+   "text": "if it's false, right? They're making claims and it's just marketing bullshit and that's affecting"
+  },
+  {
+   "start": 4283.6,
+   "end": 4288.64,
+   "text": "sales. So from an engineer's perspective, as long as it's a fair comparison and we don't come in"
+  },
+  {
+   "start": 4288.64,
+   "end": 4293.6,
+   "text": "first place, that's too bad, but it's fair. So we wanted to create that environment for MLPerf."
+  },
+  {
+   "start": 4293.6,
+   "end": 4300.88,
+   "text": "And so now there's 10 companies, I mean, 10 universities and 50 companies involved. So pretty"
+  },
+  {
+   "start": 4300.88,
+   "end": 4310.64,
+   "text": "much MLPerf is the way you measure machine learning performance. And it didn't exist even"
+  },
+  {
+   "start": 4310.64,
+   "end": 4316.72,
+   "text": "two years ago. One of the cool things that I enjoy about the internet has a few downsides, but one of"
+  },
+  {
+   "start": 4316.72,
+   "end": 4322.08,
+   "text": "the nice things is people can see through BS a little better with the presence of these kinds"
+  },
+  {
+   "start": 4322.08,
+   "end": 4328.08,
+   "text": "of metrics. So it's really nice companies like Google and Facebook and Twitter. Now, it's the"
+  },
+  {
+   "start": 4328.08,
+   "end": 4333.28,
+   "text": "cool thing to do is to put your engineers forward and to actually show off how well you do on these"
+  },
+  {
+   "start": 4333.28,
+   "end": 4342.56,
+   "text": "metrics. There's less of a desire to do marketing, less so. In my sort of naive viewpoint."
+  },
+  {
+   "start": 4342.56,
+   "end": 4349.28,
+   "text": "I was trying to understand what's changed from the 80s in this era. I think because of things"
+  },
+  {
+   "start": 4349.28,
+   "end": 4356.56,
+   "text": "like social networking, Twitter and stuff like that, if you put up bullshit stuff that's just"
+  },
+  {
+   "start": 4358.08,
+   "end": 4365.92,
+   "text": "purposely misleading, you can get a violent reaction in social media pointing out the flaws"
+  },
+  {
+   "start": 4365.92,
+   "end": 4371.84,
+   "text": "in your arguments. And so from a marketing perspective, you have to be careful today that"
+  },
+  {
+   "start": 4371.84,
+   "end": 4377.12,
+   "text": "you didn't have to be careful that there'll be people who put out the flaw. You can get the"
+  },
+  {
+   "start": 4377.12,
+   "end": 4382.96,
+   "text": "word out about the flaws in what you're saying much more easily today than in the past. It used"
+  },
+  {
+   "start": 4382.96,
+   "end": 4388.0,
+   "text": "to be easier to get away with it. And the other thing that's been happening in terms of showing"
+  },
+  {
+   "start": 4388.0,
+   "end": 4394.88,
+   "text": "off engineers is just in the software side, people have largely embraced open source software."
+  },
+  {
+   "start": 4396.8,
+   "end": 4402.0,
+   "text": "20 years ago, it was a dirty word at Microsoft. And today Microsoft is one of the big proponents"
+  },
+  {
+   "start": 4402.0,
+   "end": 4408.16,
+   "text": "of open source software. That's the standard way most software gets built, which really shows off"
+  },
+  {
+   "start": 4408.16,
+   "end": 4414.32,
+   "text": "your engineers because you can see if you look at the source code, you can see who are making the"
+  },
+  {
+   "start": 4414.32,
+   "end": 4418.96,
+   "text": "commits, who's making the improvements, who are the engineers at all these companies who are"
+  },
+  {
+   "start": 4421.44,
+   "end": 4427.12,
+   "text": "really great programmers and engineers and making really solid contributions,"
+  },
+  {
+   "start": 4427.12,
+   "end": 4430.08,
+   "text": "which enhances their reputations and the reputation of the companies."
+  },
+  {
+   "start": 4430.08,
+   "end": 4436.32,
+   "text": "LR But that's, of course, not everywhere. Like in the space that I work more in is autonomous"
+  },
+  {
+   "start": 4436.32,
+   "end": 4442.08,
+   "text": "vehicles. And there's still the machinery of hype and marketing is still very strong there. And"
+  },
+  {
+   "start": 4442.08,
+   "end": 4446.96,
+   "text": "there's less willingness to be open in this kind of open source way and sort of benchmark. So"
+  },
+  {
+   "start": 4447.6,
+   "end": 4452.48,
+   "text": "MLPerf represents the machine learning world is much better being open source about holding"
+  },
+  {
+   "start": 4452.48,
+   "end": 4458.24,
+   "text": "itself to standards of different, the amount of incredible benchmarks in terms of the different"
+  },
+  {
+   "start": 4458.24,
+   "end": 4463.12,
+   "text": "computer vision, natural language processing tasks is incredible."
+  },
+  {
+   "start": 4463.12,
+   "end": 4466.24,
+   "text": "LR Historically, it wasn't always that way."
+  },
+  {
+   "start": 4466.8,
+   "end": 4471.68,
+   "text": "I had a graduate student working with me, David Martin. So in computer, in some fields,"
+  },
+  {
+   "start": 4472.48,
+   "end": 4480.56,
+   "text": "benchmarking has been around forever. So computer architecture, databases, maybe operating systems,"
+  },
+  {
+   "start": 4480.56,
+   "end": 4487.44,
+   "text": "benchmarks are the way you measure progress. But he was working with me and then started working"
+  },
+  {
+   "start": 4487.44,
+   "end": 4493.04,
+   "text": "with Jitendra Malik. And Jitendra Malik in computer vision space, I guess you've interviewed"
+  },
+  {
+   "start": 4493.04,
+   "end": 4499.36,
+   "text": "Jitendra. And David Martin told me, they don't have benchmarks. Everybody has their own vision"
+  },
+  {
+   "start": 4499.36,
+   "end": 4504.96,
+   "text": "algorithm and the way, here's my image, look at how well I do. And everybody had their own image."
+  },
+  {
+   "start": 4504.96,
+   "end": 4510.64,
+   "text": "So David Martin, back when he did his dissertation, figured out a way to do benchmarks. He had a bunch"
+  },
+  {
+   "start": 4510.64,
+   "end": 4517.2,
+   "text": "of graduate students identify images and then ran benchmarks to see which algorithms run well. And"
+  },
+  {
+   "start": 4517.2,
+   "end": 4524.48,
+   "text": "that was, as far as I know, kind of the first time people did benchmarks in computer vision, which"
+  },
+  {
+   "start": 4524.48,
+   "end": 4529.6,
+   "text": "was predated all the things that eventually led to ImageNet and stuff like that. But then the vision"
+  },
+  {
+   "start": 4529.6,
+   "end": 4537.52,
+   "text": "community got religion. And then once we got as far as ImageNet, then that let the guys in Toronto"
+  },
+  {
+   "start": 4538.72,
+   "end": 4542.56,
+   "text": "be able to win the ImageNet competition. And then that changed the whole world."
+  },
+  {
+   "start": 4542.56,
+   "end": 4547.84,
+   "text": "It's a scary step actually, because when you enter the world of benchmarks, you actually have to be"
+  },
+  {
+   "start": 4547.84,
+   "end": 4554.16,
+   "text": "good to participate as opposed to... Yeah, you can just, you just believe you're the best in the"
+  },
+  {
+   "start": 4554.16,
+   "end": 4561.28,
+   "text": "world. I think the people, I think they weren't purposely misleading. I think if you don't have"
+  },
+  {
+   "start": 4561.28,
+   "end": 4566.32,
+   "text": "benchmarks, I mean, how do you know? Your intuition is kind of like the way we did just"
+  },
+  {
+   "start": 4566.32,
+   "end": 4571.04,
+   "text": "do computer architecture. Your intuition is that this is the right instruction set to do this job."
+  },
+  {
+   "start": 4571.04,
+   "end": 4578.16,
+   "text": "I believe in my experience, my hunch is that's true. We had to get to make things more quantitative"
+  },
+  {
+   "start": 4578.16,
+   "end": 4583.84,
+   "text": "to make progress. And so I just don't know how, you know, in fields that don't have benchmarks,"
+  },
+  {
+   "start": 4583.84,
+   "end": 4586.88,
+   "text": "I don't understand how they figure out how they're making progress."
+  },
+  {
+   "start": 4588.4,
+   "end": 4594.48,
+   "text": "We're kind of in the vacuum tube days of quantum computing. What are your thoughts in this wholly"
+  },
+  {
+   "start": 4594.48,
+   "end": 4600.4,
+   "text": "different kind of space of architectures? You know, I actually, you know, quantum computing"
+  },
+  {
+   "start": 4601.12,
+   "end": 4606.24,
+   "text": "is, idea has been around for a while and I actually thought, well, I sure hope I retire"
+  },
+  {
+   "start": 4606.24,
+   "end": 4613.52,
+   "text": "before I have to start teaching this. I'd say because I talk about, give these talks about the"
+  },
+  {
+   "start": 4613.52,
+   "end": 4621.04,
+   "text": "slowing of Moore's law and, you know, when we need to change by doing domain specific accelerators,"
+  },
+  {
+   "start": 4621.04,
+   "end": 4624.48,
+   "text": "common questions say, what about quantum computing? The reason that comes up,"
+  },
+  {
+   "start": 4624.48,
+   "end": 4628.88,
+   "text": "it's in the news all the time. So I think to keep in, the third thing to keep in mind is"
+  },
+  {
+   "start": 4628.88,
+   "end": 4634.08,
+   "text": "quantum computing is not right around the corner. There've been two national reports,"
+  },
+  {
+   "start": 4634.08,
+   "end": 4638.8,
+   "text": "one by the National Academy of Engineering and other by the Computing Consortium, where they"
+  },
+  {
+   "start": 4638.8,
+   "end": 4645.44,
+   "text": "did a frank assessment of quantum computing. And both of those reports said, you know,"
+  },
+  {
+   "start": 4645.44,
+   "end": 4651.2,
+   "text": "as far as we can tell, before you get error corrected quantum computing, it's a decade away."
+  },
+  {
+   "start": 4651.2,
+   "end": 4655.68,
+   "text": "So I think of it like nuclear fusion, right? There've been people who've been excited about"
+  },
+  {
+   "start": 4655.68,
+   "end": 4659.76,
+   "text": "nuclear fusion a long time. If we ever get nuclear fusion, it's going to be fantastic"
+  },
+  {
+   "start": 4659.76,
+   "end": 4663.84,
+   "text": "for the world. I'm glad people are working on it, but, you know, it's not right around the corner."
+  },
+  {
+   "start": 4665.12,
+   "end": 4672.64,
+   "text": "Those two reports to me say probably it'll be 2030 before quantum computing is something"
+  },
+  {
+   "start": 4672.64,
+   "end": 4678.0,
+   "text": "that could happen. And when it does happen, you know, this is going to be big science stuff. This"
+  },
+  {
+   "start": 4678.0,
+   "end": 4684.88,
+   "text": "is, you know, micro Kelvin, almost absolute zero things that if they vibrate, if truck goes by,"
+  },
+  {
+   "start": 4684.88,
+   "end": 4689.2,
+   "text": "it won't work, right? So this will be in data center stuff. We're not going to have a quantum"
+  },
+  {
+   "start": 4689.2,
+   "end": 4696.08,
+   "text": "cell phone. And it's probably a 2030 kind of thing. So I'm happy that our people are working on it,"
+  },
+  {
+   "start": 4696.08,
+   "end": 4701.04,
+   "text": "but just, you know, it's hard with all the news about it, not to think that it's right around the"
+  },
+  {
+   "start": 4701.04,
+   "end": 4707.04,
+   "text": "corner. And that's why we need to do something as Moore's Law is slowing down to provide the"
+  },
+  {
+   "start": 4707.04,
+   "end": 4712.56,
+   "text": "computing, keep computing getting better for this next decade. And, you know, we shouldn't"
+  },
+  {
+   "start": 4712.56,
+   "end": 4719.68,
+   "text": "be betting on quantum computing or expecting quantum computing to deliver in the next few"
+  },
+  {
+   "start": 4719.68,
+   "end": 4724.48,
+   "text": "years. It's probably further off. You know, I'd be happy to be wrong. It'd be great if quantum"
+  },
+  {
+   "start": 4724.48,
+   "end": 4729.6,
+   "text": "computing is going to commercially viable, but it will be a set of applications. It's not a general"
+  },
+  {
+   "start": 4729.6,
+   "end": 4734.64,
+   "text": "purpose computation. So it's going to do some amazing things, but there'll be a lot of things"
+  },
+  {
+   "start": 4734.64,
+   "end": 4739.36,
+   "text": "that probably, you know, the old fashioned computers are going to keep doing better for"
+  },
+  {
+   "start": 4739.36,
+   "end": 4744.24,
+   "text": "quite a while. And there'll be a teenager 50 years from now watching this video saying,"
+  },
+  {
+   "start": 4744.24,
+   "end": 4749.92,
+   "text": "look how silly David Patterson was saying. No, I just said, I said 2030. I didn't say,"
+  },
+  {
+   "start": 4749.92,
+   "end": 4754.56,
+   "text": "I didn't say never. We're not going to have quantum cell phones. So he's going to be watching it."
+  },
+  {
+   "start": 4754.56,
+   "end": 4761.92,
+   "text": "Well, I mean, I think this is such a, you know, given that we've had Moore's Law, I just, I feel"
+  },
+  {
+   "start": 4761.92,
+   "end": 4767.36,
+   "text": "comfortable trying to do projects that are thinking about the next decade. I admire people who are"
+  },
+  {
+   "start": 4767.36,
+   "end": 4772.88,
+   "text": "trying to do things that are 30 years out, but it's such a fast moving field. I just don't know"
+  },
+  {
+   "start": 4772.88,
+   "end": 4778.8,
+   "text": "how to, I'm not good enough to figure out what's the problem is going to be in 30 years. You know,"
+  },
+  {
+   "start": 4778.8,
+   "end": 4784.16,
+   "text": "10 years is hard enough for me. So maybe if it's possible to untangle your intuition a little bit,"
+  },
+  {
+   "start": 4784.16,
+   "end": 4790.32,
+   "text": "I spoke with Jim Keller. I don't know if you're familiar with Jim. And he is trying to sort of"
+  },
+  {
+   "start": 4790.32,
+   "end": 4797.2,
+   "text": "be a little bit rebellious and to try to think that he quotes me as being wrong. Yeah. So this,"
+  },
+  {
+   "start": 4797.2,
+   "end": 4804.4,
+   "text": "this is what you're doing for the record. Jim talks about that. He has an intuition that Moore's"
+  },
+  {
+   "start": 4804.4,
+   "end": 4809.84,
+   "text": "Law is not in fact, in fact dead yet. And then it may continue for some time to come."
+  },
+  {
+   "start": 4810.72,
+   "end": 4816.08,
+   "text": "What are your thoughts about Jim's ideas in this space? Yeah, this is just, this is just marketing."
+  },
+  {
+   "start": 4816.08,
+   "end": 4822.72,
+   "text": "So what Gordon Moore said is a quantitative prediction. We can check the facts, right? Which"
+  },
+  {
+   "start": 4822.72,
+   "end": 4829.2,
+   "text": "is doubling the number of transistors every two years. So we can look back at Intel for the last"
+  },
+  {
+   "start": 4829.2,
+   "end": 4838.32,
+   "text": "five years and ask him, let's look at DRAM chips six years ago. So that would be three, two year"
+  },
+  {
+   "start": 4838.32,
+   "end": 4844.16,
+   "text": "periods. So then our DRAM chips have eight times as many transistors as they did six years ago."
+  },
+  {
+   "start": 4844.16,
+   "end": 4850.32,
+   "text": "We can look up Intel microprocessors six years ago. If Moore's Law is continuing, it should have"
+  },
+  {
+   "start": 4850.32,
+   "end": 4856.8,
+   "text": "eight times as many transistors as six years ago. The answer in both those cases is no."
+  },
+  {
+   "start": 4857.76,
+   "end": 4865.44,
+   "text": "The problem has been because Moore's Law was kind of genuinely embraced by the semiconductor"
+  },
+  {
+   "start": 4865.44,
+   "end": 4870.48,
+   "text": "industry as they would make investments in similar equipment to make Moore's Law come true."
+  },
+  {
+   "start": 4870.48,
+   "end": 4877.52,
+   "text": "Semiconductor improving and Moore's Law in many people's minds are the same thing. So when I say,"
+  },
+  {
+   "start": 4877.52,
+   "end": 4884.08,
+   "text": "and I'm factually correct, that Moore's Law is no longer holds, we are not doubling transistors"
+  },
+  {
+   "start": 4884.08,
+   "end": 4891.84,
+   "text": "every year's years. The downside for a company like Intel is people think that means it's stopped,"
+  },
+  {
+   "start": 4891.84,
+   "end": 4896.16,
+   "text": "that technology has no longer improved. And so Jim is trying to,"
+  },
+  {
+   "start": 4896.16,
+   "end": 4906.24,
+   "text": "counteract the impression that semiconductors are frozen in 2019 are never going to get better."
+  },
+  {
+   "start": 4906.24,
+   "end": 4913.12,
+   "text": "So I never said that. All I said was Moore's Law is no more. And I'm strictly looking at the number"
+  },
+  {
+   "start": 4913.12,
+   "end": 4921.44,
+   "text": "of transistors. That's what Moore's Law is. There's the, I don't know, there's been this aura"
+  },
+  {
+   "start": 4921.44,
+   "end": 4927.52,
+   "text": "associated with Moore's Law that they've enjoyed for 50 years about, look at the field we're in,"
+  },
+  {
+   "start": 4927.52,
+   "end": 4932.16,
+   "text": "we're doubling transistors every two years. What an amazing field, which is an amazing thing that"
+  },
+  {
+   "start": 4932.16,
+   "end": 4936.0,
+   "text": "they were able to pull off. But even as Gordon Moore said, you know, no exponential can last"
+  },
+  {
+   "start": 4936.0,
+   "end": 4942.08,
+   "text": "forever. It lasted for 50 years, which is amazing. And this is a huge impact on the industry because"
+  },
+  {
+   "start": 4942.08,
+   "end": 4948.0,
+   "text": "of these changes that we've been talking about. So he claims, and I'm not going to go into the"
+  },
+  {
+   "start": 4948.0,
+   "end": 4953.28,
+   "text": "that we've been talking about. So he claims, because he's trying to act on it, he claims,"
+  },
+  {
+   "start": 4953.28,
+   "end": 4958.56,
+   "text": "you know, Patterson says Moore's Law is no more and look at all, look at it, it's still going."
+  },
+  {
+   "start": 4958.56,
+   "end": 4964.8,
+   "text": "And TSMC, they say it's no longer, but there's quantitative evidence that Moore's Law is not"
+  },
+  {
+   "start": 4964.8,
+   "end": 4971.52,
+   "text": "continuing. So what I say now to try and, okay, I understand the perception problem when I say"
+  },
+  {
+   "start": 4971.52,
+   "end": 4978.64,
+   "text": "Moore's Law has stopped. Okay. So now I say Moore's Law is slowing down. And I think Jim, which is"
+  },
+  {
+   "start": 4978.64,
+   "end": 4983.76,
+   "text": "another way of, if he's, if it's predicting every two years and I say it's slowing down, then that's"
+  },
+  {
+   "start": 4983.76,
+   "end": 4989.52,
+   "text": "another way of saying it doesn't hold anymore. And, and I think Jim wouldn't disagree that it's"
+  },
+  {
+   "start": 4989.52,
+   "end": 4994.56,
+   "text": "slowing down because that sounds like it's, things are still getting better and just not as fast,"
+  },
+  {
+   "start": 4994.56,
+   "end": 4998.0,
+   "text": "which is another way of saying Moore's Law isn't working anymore."
+  },
+  {
+   "start": 4998.0,
+   "end": 5002.72,
+   "text": "TG. It's still good for marketing. But what's your, you're not,"
+  },
+  {
+   "start": 5002.72,
+   "end": 5007.52,
+   "text": "you don't like expanding the definition of Moore's Law, sort of naturally."
+  },
+  {
+   "start": 5007.52,
+   "end": 5013.6,
+   "text": "CM. Well, as an educator, you know, is this like modern politics? Does everybody get their own facts?"
+  },
+  {
+   "start": 5014.88,
+   "end": 5021.2,
+   "text": "Or do we have, you know, Moore's Law was a crisp, you know, it was Carver Mead looked at his"
+  },
+  {
+   "start": 5021.84,
+   "end": 5027.68,
+   "text": "Moore's Conversations drawing on a log log scale, a straight line. And that's what the definition of"
+  },
+  {
+   "start": 5027.68,
+   "end": 5034.72,
+   "text": "Moore's Law is. There's this other, what Intel did for a while, interestingly, before Jim joined"
+  },
+  {
+   "start": 5034.72,
+   "end": 5038.4,
+   "text": "them, they said, oh, no, Moore's Law isn't the number of doubling, isn't really doubling"
+  },
+  {
+   "start": 5038.4,
+   "end": 5043.6,
+   "text": "transistors every two years. Moore's Law is the cost of the individual transistor going down,"
+  },
+  {
+   "start": 5044.4,
+   "end": 5050.08,
+   "text": "cutting in half every two years. Now, that's not what he said, but they reinterpreted it"
+  },
+  {
+   "start": 5050.08,
+   "end": 5055.52,
+   "text": "because they believed that the cost of transistors was continuing to drop,"
+  },
+  {
+   "start": 5055.52,
+   "end": 5060.56,
+   "text": "even if they couldn't get twice as many chips. Many people in industry have told me that's not"
+  },
+  {
+   "start": 5060.56,
+   "end": 5066.0,
+   "text": "true anymore, that basically in more recent technologies, they got more complicated,"
+  },
+  {
+   "start": 5066.0,
+   "end": 5072.4,
+   "text": "the actual cost of transistor went up. So even the, a corollary might not be true,"
+  },
+  {
+   "start": 5072.4,
+   "end": 5078.4,
+   "text": "but certainly, you know, Moore's Law, that was the beauty of Moore's Law. It was a very simple,"
+  },
+  {
+   "start": 5078.4,
+   "end": 5084.0,
+   "text": "it's like E equals MC squared, right? It was like, wow, what an amazing prediction. It's so easy"
+  },
+  {
+   "start": 5084.0,
+   "end": 5090.0,
+   "text": "to understand, the implications are amazing, and that's why it was so famous as a prediction."
+  },
+  {
+   "start": 5090.0,
+   "end": 5096.16,
+   "text": "And this reinterpretation of what it meant and changing is, you know, is revisionist history."
+  },
+  {
+   "start": 5096.16,
+   "end": 5103.52,
+   "text": "And I'd be happy, and they're not claiming there's a new Moore's Law. They're not saying,"
+  },
+  {
+   "start": 5104.16,
+   "end": 5110.48,
+   "text": "by the way, instead of every two years, it's every three years. I don't think they want to"
+  },
+  {
+   "start": 5110.48,
+   "end": 5114.4,
+   "text": "say that. I think what's going to happen is new technology generations, each one is going to get"
+  },
+  {
+   "start": 5114.4,
+   "end": 5121.84,
+   "text": "a little bit slower. So it is slowing down, the improvements won't be as great, and that's why we"
+  },
+  {
+   "start": 5121.84,
+   "end": 5127.2,
+   "text": "need to do new things. Yeah, I don't like that the idea of Moore's Law is tied up with marketing."
+  },
+  {
+   "start": 5128.24,
+   "end": 5134.56,
+   "text": "It would be nice if... Whether it's marketing or it's, well, it could be affecting business,"
+  },
+  {
+   "start": 5134.56,
+   "end": 5140.72,
+   "text": "but it could also be affecting the imagination of engineers. If Intel employees actually believe"
+  },
+  {
+   "start": 5140.72,
+   "end": 5147.84,
+   "text": "that we're frozen in 2019, well, that would be bad for Intel. Not just Intel, but everybody."
+  },
+  {
+   "start": 5149.04,
+   "end": 5156.32,
+   "text": "Moore's Law is inspiring to everybody. But what's happening right now, talking to people"
+  },
+  {
+   "start": 5157.2,
+   "end": 5162.8,
+   "text": "who have working in national offices and stuff like that, a lot of the computer science community"
+  },
+  {
+   "start": 5162.8,
+   "end": 5169.28,
+   "text": "is unaware that this is going on, that we are in an era that's going to need radical change at lower"
+  },
+  {
+   "start": 5169.28,
+   "end": 5178.4,
+   "text": "levels that could affect the whole software stack. If you're using cloud stuff and the"
+  },
+  {
+   "start": 5178.96,
+   "end": 5183.04,
+   "text": "servers that you get next year are basically only a little bit faster than the servers you got this"
+  },
+  {
+   "start": 5183.04,
+   "end": 5190.24,
+   "text": "year, you need to know that, and we need to start innovating to start delivering on it. If you're"
+  },
+  {
+   "start": 5190.24,
+   "end": 5194.4,
+   "text": "counting on your software going to have a lot more features, assuming the computers are going to get"
+  },
+  {
+   "start": 5194.4,
+   "end": 5198.64,
+   "text": "faster, that's not true. So are you going to have to start making your software stack more efficient?"
+  },
+  {
+   "start": 5198.64,
+   "end": 5205.44,
+   "text": "Are you going to have to start learning about machine learning? So it's a warning or call"
+  },
+  {
+   "start": 5205.44,
+   "end": 5211.04,
+   "text": "for arms that the world is changing right now. And a lot of computer science PhDs are unaware"
+  },
+  {
+   "start": 5211.04,
+   "end": 5216.8,
+   "text": "of that. So a way to try and get their attention is to say that Moore's Law is slowing down and"
+  },
+  {
+   "start": 5216.8,
+   "end": 5222.16,
+   "text": "that's going to affect your assumptions. And we're trying to get the word out. And when companies"
+  },
+  {
+   "start": 5222.16,
+   "end": 5228.08,
+   "text": "like TSMC and Intel say, oh, no, no, no, Moore's Law is fine, then people think, oh, hey, I don't"
+  },
+  {
+   "start": 5228.08,
+   "end": 5233.6,
+   "text": "have to change my behavior. I'll just get the next servers. And if they start doing measurements,"
+  },
+  {
+   "start": 5233.6,
+   "end": 5238.8,
+   "text": "they'll realize what's going on. It'd be nice to have some transparency on metrics for the lay"
+  },
+  {
+   "start": 5238.8,
+   "end": 5244.72,
+   "text": "person to be able to know if computers are getting faster and not to forget Moore's Law."
+  },
+  {
+   "start": 5244.72,
+   "end": 5251.92,
+   "text": "Yeah. There are a bunch of, most people kind of use clock rate as a measure of performance."
+  },
+  {
+   "start": 5251.92,
+   "end": 5256.64,
+   "text": "It's not a perfect one, but if you've noticed clock rates are more or less the same as they were"
+  },
+  {
+   "start": 5257.2,
+   "end": 5262.96,
+   "text": "five years ago, computers are a little better than they are. They haven't made zero progress,"
+  },
+  {
+   "start": 5262.96,
+   "end": 5267.2,
+   "text": "but they've made small progress. So there's some indications out there. And then our behavior,"
+  },
+  {
+   "start": 5267.2,
+   "end": 5272.8,
+   "text": "right? Nobody buys the next laptop because it's so much faster than the laptop from the past."
+  },
+  {
+   "start": 5272.8,
+   "end": 5280.48,
+   "text": "For cell phones, I think, I don't know why people buy new cell phones, you know, because"
+  },
+  {
+   "start": 5280.48,
+   "end": 5284.56,
+   "text": "the new ones announced. The cameras are better, but that's kind of domain specific, right? They're"
+  },
+  {
+   "start": 5284.56,
+   "end": 5290.56,
+   "text": "putting special purpose hardware to make the processing of images go much better. So that's"
+  },
+  {
+   "start": 5290.56,
+   "end": 5295.84,
+   "text": "the way they're doing it. They're not particularly, it's not that the ARM processor in there is twice"
+  },
+  {
+   "start": 5295.84,
+   "end": 5302.8,
+   "text": "as fast as much as they've added accelerators to help the experience of the phone. Can we talk a"
+  },
+  {
+   "start": 5302.8,
+   "end": 5310.72,
+   "text": "little bit about one other exciting space, arguably the same level of impact as your work with RISC"
+  },
+  {
+   "start": 5310.72,
+   "end": 5321.92,
+   "text": "is RAID. In 1988, you coauthored a paper, A Case for Redundant Arrays of Inexpensive Disks, hence"
+  },
+  {
+   "start": 5321.92,
+   "end": 5328.64,
+   "text": "RAID RAID. So that's where you introduced the idea of RAID. Incredible that that little,"
+  },
+  {
+   "start": 5329.84,
+   "end": 5335.76,
+   "text": "I mean little, that paper kind of had this ripple effect and had a really a revolutionary effect."
+  },
+  {
+   "start": 5335.76,
+   "end": 5341.92,
+   "text": "So first, what is RAID? What is RAID? So this is work I did with my colleague Randy Katz and"
+  },
+  {
+   "start": 5341.92,
+   "end": 5348.16,
+   "text": "a star graduate student, Garth Gibson. So we had just done the fourth generation RISC project"
+  },
+  {
+   "start": 5348.16,
+   "end": 5357.28,
+   "text": "and Randy Katz, which had an early Apple Macintosh computer. At this time, everything was done with"
+  },
+  {
+   "start": 5357.28,
+   "end": 5366.16,
+   "text": "floppy disks, which are old technologies that could store things that didn't have much capacity"
+  },
+  {
+   "start": 5366.16,
+   "end": 5371.36,
+   "text": "and you had to get any work done, you're always sticking your little floppy disk in and out because"
+  },
+  {
+   "start": 5371.36,
+   "end": 5376.4,
+   "text": "they didn't have much capacity. But they started building what are called hard disk drives, which"
+  },
+  {
+   "start": 5376.4,
+   "end": 5384.32,
+   "text": "is magnetic material that can remember information storage for the Mac. And Randy asked the question"
+  },
+  {
+   "start": 5384.32,
+   "end": 5391.76,
+   "text": "when he saw this disk next to his Mac, gee, these are brand new small things. Before that,"
+  },
+  {
+   "start": 5391.76,
+   "end": 5397.52,
+   "text": "for the big computers, the disk would be the size of washing machines. And here's something"
+  },
+  {
+   "start": 5397.52,
+   "end": 5402.72,
+   "text": "the size of a, kind of the size of a book or so. He says, I wonder what we could do with that? Well,"
+  },
+  {
+   "start": 5402.72,
+   "end": 5411.2,
+   "text": "Randy was involved in the fourth generation RISC project here at Berkeley in the 80s. So we figured"
+  },
+  {
+   "start": 5411.2,
+   "end": 5415.68,
+   "text": "out a way how to make the computation part, the processor part go a lot faster, but what about"
+  },
+  {
+   "start": 5415.68,
+   "end": 5422.96,
+   "text": "the storage part? Can we do something to make it faster? So we hit upon the idea of taking a lot of"
+  },
+  {
+   "start": 5422.96,
+   "end": 5427.6,
+   "text": "these disks developed for personal computers and Macintoshes and putting many of them together"
+  },
+  {
+   "start": 5427.6,
+   "end": 5432.64,
+   "text": "instead of one of these washing machine size things. And so we wrote the first draft of the"
+  },
+  {
+   "start": 5432.64,
+   "end": 5438.64,
+   "text": "paper and we'd have 40 of these little PC disks instead of one of these washing machine size"
+  },
+  {
+   "start": 5438.64,
+   "end": 5442.96,
+   "text": "things. And they would be much cheaper because they're made for PCs and they could actually kind"
+  },
+  {
+   "start": 5442.96,
+   "end": 5447.36,
+   "text": "of be faster because there was 40 of them rather than one of them. And so we wrote a paper like"
+  },
+  {
+   "start": 5447.36,
+   "end": 5451.52,
+   "text": "that and sent it to one of our former Berkeley students at IBM. And he said, well, this is all"
+  },
+  {
+   "start": 5451.52,
+   "end": 5456.96,
+   "text": "great and good, but what about the reliability of these things? Now you have 40 of these things"
+  },
+  {
+   "start": 5456.96,
+   "end": 5463.12,
+   "text": "and 40 of these devices, each of which are kind of PC quality. So they're not as good as these"
+  },
+  {
+   "start": 5463.12,
+   "end": 5470.16,
+   "text": "IBM washing machines. IBM dominated the storage businesses. So the reliability is going to be"
+  },
+  {
+   "start": 5470.16,
+   "end": 5476.24,
+   "text": "awful. And so when we calculated it out, instead of it breaking on average once a year, it would"
+  },
+  {
+   "start": 5476.24,
+   "end": 5482.48,
+   "text": "break every two weeks. So we thought about the idea and said, well, we got to address the"
+  },
+  {
+   "start": 5482.48,
+   "end": 5487.12,
+   "text": "reliability. So we did it originally performance, but we had to do reliability. So the name"
+  },
+  {
+   "start": 5487.12,
+   "end": 5493.44,
+   "text": "redundant array of inexpensive disks is array of these disks inexpensive like for PCs, but we have"
+  },
+  {
+   "start": 5493.44,
+   "end": 5500.4,
+   "text": "extra copies. So if one breaks, we won't lose all the information. We'll have enough redundancy that"
+  },
+  {
+   "start": 5500.4,
+   "end": 5504.56,
+   "text": "we could let some break and we can still preserve the information. So the name is an array of"
+  },
+  {
+   "start": 5504.56,
+   "end": 5511.2,
+   "text": "inexpensive disks. This is a collection of these PCs and the R part of the name was the redundancy"
+  },
+  {
+   "start": 5511.2,
+   "end": 5515.76,
+   "text": "so they'd be reliable. And it turns out if you put a modest number of extra disks in one of"
+  },
+  {
+   "start": 5515.76,
+   "end": 5520.72,
+   "text": "these arrays, it could actually not only be as faster and cheaper than one of these washing"
+  },
+  {
+   "start": 5520.72,
+   "end": 5525.36,
+   "text": "machine disks, it could be actually more reliable because you could have a couple of breaks even"
+  },
+  {
+   "start": 5525.36,
+   "end": 5529.76,
+   "text": "with these cheap disks. Whereas one failure with the washing machine thing would knock it out."
+  },
+  {
+   "start": 5530.48,
+   "end": 5537.36,
+   "text": "Did you have a sense just like with risk that in the 30 years that followed,"
+  },
+  {
+   "start": 5537.36,
+   "end": 5546.24,
+   "text": "RAID would take over as a mechanism for storage? I think I'm naturally an optimist,"
+  },
+  {
+   "start": 5547.28,
+   "end": 5553.84,
+   "text": "but I thought our ideas were right. I thought kind of like Moore's law, it seemed to me,"
+  },
+  {
+   "start": 5553.84,
+   "end": 5558.0,
+   "text": "if you looked at the history of the disk drives, they went from washing machine size things and"
+  },
+  {
+   "start": 5558.0,
+   "end": 5563.36,
+   "text": "they were getting smaller and smaller and the volumes were with the smaller disk drives because"
+  },
+  {
+   "start": 5563.36,
+   "end": 5571.12,
+   "text": "that's where the PCs were. So we thought that was a technological trend that the volume of disk"
+  },
+  {
+   "start": 5571.12,
+   "end": 5575.92,
+   "text": "drives was going to be getting smaller and smaller devices, which were true. They were the size of,"
+  },
+  {
+   "start": 5576.48,
+   "end": 5580.8,
+   "text": "I don't know, eight inches diameter, then five inches, then three inches in diameters."
+  },
+  {
+   "start": 5581.44,
+   "end": 5586.64,
+   "text": "And so that it made sense to figure out how to deal things with an array of disks. So I think"
+  },
+  {
+   "start": 5586.64,
+   "end": 5593.44,
+   "text": "it was one of those things where logically, we think the technological forces were on our side,"
+  },
+  {
+   "start": 5593.44,
+   "end": 5599.12,
+   "text": "that it made sense. So we expected it to catch on, but there was that same kind of business question."
+  },
+  {
+   "start": 5599.92,
+   "end": 5605.84,
+   "text": "IBM was the big pusher of these disk drives in the real world where the technical advantage"
+  },
+  {
+   "start": 5605.84,
+   "end": 5612.56,
+   "text": "get turned into a business advantage or not. It proved to be true. And so we thought we were"
+  },
+  {
+   "start": 5612.56,
+   "end": 5618.32,
+   "text": "sound technically and it was unclear whether the business side, but we kind of, as academics,"
+  },
+  {
+   "start": 5618.32,
+   "end": 5623.92,
+   "text": "we believe that technology should win and it did. And if you look at those 30 years,"
+  },
+  {
+   "start": 5624.72,
+   "end": 5628.24,
+   "text": "just from your perspective, are there interesting developments in the space of storage"
+  },
+  {
+   "start": 5628.8,
+   "end": 5633.52,
+   "text": "that have happened in that time? Yeah. The big thing that happened, well, a couple of things"
+  },
+  {
+   "start": 5633.52,
+   "end": 5640.72,
+   "text": "that happened, what we did had a modest amount of storage. So as redundancy, as people built bigger"
+  },
+  {
+   "start": 5640.72,
+   "end": 5645.84,
+   "text": "and bigger storage systems, they've added more redundancy so they could add more failures. And"
+  },
+  {
+   "start": 5645.84,
+   "end": 5653.36,
+   "text": "the biggest thing that happened in storage is for decades, it was based on things physically spinning"
+  },
+  {
+   "start": 5654.24,
+   "end": 5658.4,
+   "text": "called hard disk drives where you used to turn on your computer and it would make a noise."
+  },
+  {
+   "start": 5658.4,
+   "end": 5665.2,
+   "text": "What that noise was, was the disk drives spinning and they were rotating at like 60 revolutions per"
+  },
+  {
+   "start": 5665.2,
+   "end": 5671.68,
+   "text": "second. And it's like, if you remember the vinyl records, if you've ever seen those,"
+  },
+  {
+   "start": 5671.68,
+   "end": 5676.16,
+   "text": "that's what it looked like. And there was like a needle like on a vinyl record that was reading it."
+  },
+  {
+   "start": 5676.16,
+   "end": 5681.44,
+   "text": "So the big drive change is switching that over to a semiconductor technology called flash."
+  },
+  {
+   "start": 5681.44,
+   "end": 5687.2,
+   "text": "So within the last, I'd say about decade is increasing fraction of all the computers in the"
+  },
+  {
+   "start": 5687.2,
+   "end": 5694.88,
+   "text": "world are using semiconductor for storage, the flash drive, instead of being magnetic,"
+  },
+  {
+   "start": 5694.88,
+   "end": 5702.64,
+   "text": "they're optical, well, they're a semiconductor writing of information very densely."
+  },
+  {
+   "start": 5704.08,
+   "end": 5708.0,
+   "text": "And that's been a huge difference. So all the cell phones in the world use flash."
+  },
+  {
+   "start": 5708.0,
+   "end": 5713.52,
+   "text": "Most of the laptops use flash. All the embedded devices use flash instead of storage. Still in"
+  },
+  {
+   "start": 5713.52,
+   "end": 5720.16,
+   "text": "the cloud, magnetic disks are more economical than flash, but they use both in the cloud."
+  },
+  {
+   "start": 5720.16,
+   "end": 5726.88,
+   "text": "So it's been a huge change in the storage industry, the switching from primarily disk"
+  },
+  {
+   "start": 5726.88,
+   "end": 5731.04,
+   "text": "to being primarily semiconductor. For the individual disk, but still the RAID mechanism"
+  },
+  {
+   "start": 5731.04,
+   "end": 5735.92,
+   "text": "applies to those different kinds of disks. Yes. The people will still use RAID ideas"
+  },
+  {
+   "start": 5735.92,
+   "end": 5741.12,
+   "text": "because it's kind of what's different, kind of interesting kind of psychologically,"
+  },
+  {
+   "start": 5741.12,
+   "end": 5746.16,
+   "text": "if you think about it. People have always worried about the reliability of computing since the"
+  },
+  {
+   "start": 5746.16,
+   "end": 5752.24,
+   "text": "earliest days. So kind of, but if we're talking about computation, if your computer makes a"
+  },
+  {
+   "start": 5752.24,
+   "end": 5759.12,
+   "text": "mistake and the computer says, the computer has ways to check and say, Oh, we screwed up."
+  },
+  {
+   "start": 5759.12,
+   "end": 5764.16,
+   "text": "We made a mistake. What happens is that program that was running, you have to redo it,"
+  },
+  {
+   "start": 5764.16,
+   "end": 5772.32,
+   "text": "which is a hassle for storage. If you've sent important information away and it loses that"
+  },
+  {
+   "start": 5772.32,
+   "end": 5778.24,
+   "text": "information, you go nuts. This is the worst. Oh my God. So if you have a laptop and you're not"
+  },
+  {
+   "start": 5778.24,
+   "end": 5784.24,
+   "text": "backing it up on the cloud or something like this, and your disk drive breaks, which it can do,"
+  },
+  {
+   "start": 5784.88,
+   "end": 5789.76,
+   "text": "you'll lose all that information and you just go crazy. So the importance of reliability"
+  },
+  {
+   "start": 5789.76,
+   "end": 5794.16,
+   "text": "for storage is tremendously higher than the importance of reliability for computation"
+  },
+  {
+   "start": 5794.16,
+   "end": 5799.44,
+   "text": "because of the consequences of it. So yes, so RAID ideas are still very popular, even with"
+  },
+  {
+   "start": 5799.44,
+   "end": 5805.2,
+   "text": "the switch of the technology. Although flash drives are more reliable, if you're not doing"
+  },
+  {
+   "start": 5805.2,
+   "end": 5811.28,
+   "text": "anything like backing it up to get some redundancy so they handle it, you're taking great risks."
+  },
+  {
+   "start": 5813.68,
+   "end": 5817.6,
+   "text": "You said that for you and possibly for many others, teaching and research don't"
+  },
+  {
+   "start": 5818.8,
+   "end": 5823.84,
+   "text": "conflict with each other as one might suspect. And in fact, they kind of complement each other. So"
+  },
+  {
+   "start": 5823.84,
+   "end": 5830.48,
+   "text": "maybe a question I have is how has teaching helped you in your research or just in your"
+  },
+  {
+   "start": 5830.48,
+   "end": 5837.04,
+   "text": "entirety as a person who both teaches and does research and just thinks and creates new ideas"
+  },
+  {
+   "start": 5837.04,
+   "end": 5842.88,
+   "text": "in this world? Yes, I think what happens is when you're a college student, you know there's this"
+  },
+  {
+   "start": 5842.88,
+   "end": 5850.4,
+   "text": "kind of tenure system in doing research. So kind of this model that is popular in America, I think"
+  },
+  {
+   "start": 5850.4,
+   "end": 5855.44,
+   "text": "America really made it happen, is we can attract these really great faculty to research universities"
+  },
+  {
+   "start": 5856.0,
+   "end": 5860.64,
+   "text": "because they get to do research as well as teach. And that, especially in fast moving fields,"
+  },
+  {
+   "start": 5860.64,
+   "end": 5864.8,
+   "text": "this means people are up to date and they're teaching those kinds of things. But when you run"
+  },
+  {
+   "start": 5864.8,
+   "end": 5870.48,
+   "text": "into a really bad professor, a really bad teacher, I think the students think, well, this guy must be"
+  },
+  {
+   "start": 5870.48,
+   "end": 5877.28,
+   "text": "a great researcher because why else could he be here? So after 40 years at Berkeley, we had a"
+  },
+  {
+   "start": 5877.28,
+   "end": 5882.4,
+   "text": "retirement party and I got a chance to reflect and I looked back at some things. That is not my"
+  },
+  {
+   "start": 5882.4,
+   "end": 5889.6,
+   "text": "experience. I saw a photograph of five of us in the department who won the Distinguished Teaching"
+  },
+  {
+   "start": 5889.6,
+   "end": 5894.48,
+   "text": "Award from campus, a very high honor. I've got one of those, one of the highest honors. So there are"
+  },
+  {
+   "start": 5894.48,
+   "end": 5903.36,
+   "text": "five of us on that picture. There's Manuel Blum, Richard Karp, me, Randy Kass, and John Osterhaupt,"
+  },
+  {
+   "start": 5903.36,
+   "end": 5907.92,
+   "text": "contemporaries of mine. I mentioned Randy already. All of us are in the National Academy of"
+  },
+  {
+   "start": 5907.92,
+   "end": 5914.16,
+   "text": "Engineering. We've all run the Distinguished Teaching Award. Blum, Karp, and I all have"
+  },
+  {
+   "start": 5914.16,
+   "end": 5925.12,
+   "text": "Turing Awards. The highest award in computing. So that's the opposite. What's happened is they're"
+  },
+  {
+   "start": 5925.12,
+   "end": 5931.28,
+   "text": "highly correlated. So the other way to think of it, if you're very successful people or maybe"
+  },
+  {
+   "start": 5931.28,
+   "end": 5936.16,
+   "text": "successful at everything they do, it's not an either or. But it's an interesting question"
+  },
+  {
+   "start": 5936.16,
+   "end": 5940.88,
+   "text": "whether specifically, that's probably true, but specifically for teaching, if there's something"
+  },
+  {
+   "start": 5940.88,
+   "end": 5946.72,
+   "text": "in teaching that, it's the Richard Feynman idea, is there something about teaching that actually"
+  },
+  {
+   "start": 5946.72,
+   "end": 5952.64,
+   "text": "makes your research, makes you think deeper and more outside the box and more insightful?"
+  },
+  {
+   "start": 5952.64,
+   "end": 5956.4,
+   "text": "Absolutely. I was going to bring up Feynman. I mean, he criticized the Institute of Advanced"
+  },
+  {
+   "start": 5956.4,
+   "end": 5961.76,
+   "text": "Studies. So the Institute of Advanced Studies was this thing that was created near Princeton"
+  },
+  {
+   "start": 5961.76,
+   "end": 5966.24,
+   "text": "where Einstein and all these smart people went. And when he was invited, he thought it was a"
+  },
+  {
+   "start": 5966.24,
+   "end": 5971.04,
+   "text": "terrible idea. This is a university. It was supposed to be heaven, right? A university"
+  },
+  {
+   "start": 5971.04,
+   "end": 5975.6,
+   "text": "without any teaching. But he thought it was a mistake. It's getting up in the classroom and"
+  },
+  {
+   "start": 5975.6,
+   "end": 5980.64,
+   "text": "having to explain things to students and having them ask questions like, well, why is that true,"
+  },
+  {
+   "start": 5980.64,
+   "end": 5987.6,
+   "text": "makes you stop and think. So he thought, and I agree, I think that interaction between a great"
+  },
+  {
+   "start": 5987.6,
+   "end": 5992.4,
+   "text": "research university and having students with bright young minds asking hard questions the"
+  },
+  {
+   "start": 5992.4,
+   "end": 6000.88,
+   "text": "whole time is synergistic. And a university without teaching wouldn't be as vital and"
+  },
+  {
+   "start": 6000.88,
+   "end": 6007.92,
+   "text": "exciting a place. And I think it helps stimulate the research. Another romanticized question,"
+  },
+  {
+   "start": 6007.92,
+   "end": 6014.96,
+   "text": "but what's your favorite concept or idea to teach? What inspires you or you see inspire the students?"
+  },
+  {
+   "start": 6015.68,
+   "end": 6019.44,
+   "text": "Is there something that pops to mind or puts the fear of God in them? I don't know,"
+  },
+  {
+   "start": 6019.44,
+   "end": 6024.64,
+   "text": "whichever is most effective. I mean, in general, I think people are surprised."
+  },
+  {
+   "start": 6025.2,
+   "end": 6031.2,
+   "text": "I've seen a lot of people who don't think they like teaching come give guest lectures or teach"
+  },
+  {
+   "start": 6031.2,
+   "end": 6037.2,
+   "text": "a course and get hooked on seeing the lights turn on, right? You can explain something to"
+  },
+  {
+   "start": 6037.2,
+   "end": 6044.24,
+   "text": "people that they don't understand. And suddenly they get something that's important and difficult."
+  },
+  {
+   "start": 6044.24,
+   "end": 6050.24,
+   "text": "And just seeing the lights turn on is a real satisfaction there. I don't think there's any"
+  },
+  {
+   "start": 6051.92,
+   "end": 6058.32,
+   "text": "specific example of that. It's just the general joy of seeing them understand."
+  },
+  {
+   "start": 6058.32,
+   "end": 6070.56,
+   "text": "SL. I have to talk about this because I've wrestled. I do martial arts. Of course, I love wrestling. I'm a huge, I'm Russian. So I've talked to Dan Gable on the podcast."
+  },
+  {
+   "start": 6071.52,
+   "end": 6080.64,
+   "text": "So you wrestled at UCLA among many other things you've done in your life, competitively in sports"
+  },
+  {
+   "start": 6080.64,
+   "end": 6086.8,
+   "text": "and science and so on. You've wrestled. Maybe, again, continue with the romanticized questions,"
+  },
+  {
+   "start": 6086.8,
+   "end": 6092.08,
+   "text": "but what have you learned about life and maybe even science from wrestling or from?"
+  },
+  {
+   "start": 6092.08,
+   "end": 6099.52,
+   "text": "CB. Yeah, in fact, I wrestled at UCLA, but also at El Camino Community College. And just right now,"
+  },
+  {
+   "start": 6099.52,
+   "end": 6104.4,
+   "text": "we were in the state of California, we were state champions at El Camino. And in fact, I was talking"
+  },
+  {
+   "start": 6104.4,
+   "end": 6112.0,
+   "text": "to my mom and I got into UCLA, but I decided to go to the community college, which is, it's much"
+  },
+  {
+   "start": 6112.0,
+   "end": 6116.4,
+   "text": "harder to go to UCLA than the community college. And I asked, why did I make that decision? Because I"
+  },
+  {
+   "start": 6116.4,
+   "end": 6119.92,
+   "text": "thought it was because of my girlfriend. She said, well, it was the girlfriend and you thought the"
+  },
+  {
+   "start": 6119.92,
+   "end": 6124.88,
+   "text": "wrestling team was really good. And we were right. We had a great wrestling team. We actually"
+  },
+  {
+   "start": 6126.0,
+   "end": 6132.32,
+   "text": "wrestled against UCLA at a tournament and we beat UCLA as a community college, which just freshmen"
+  },
+  {
+   "start": 6132.32,
+   "end": 6137.44,
+   "text": "and sophomores. And part of the reason I brought this up is I'm going to go, they've invited me back"
+  },
+  {
+   "start": 6137.44,
+   "end": 6147.44,
+   "text": "at El Camino to give a lecture next month. And so, my friend who was on the wrestling team that"
+  },
+  {
+   "start": 6147.44,
+   "end": 6151.68,
+   "text": "we're still together, we're right now reaching out to other members of the wrestling team if we can"
+  },
+  {
+   "start": 6151.68,
+   "end": 6160.48,
+   "text": "get together for a reunion. But in terms of me, it was a huge difference. The age cut off, it was"
+  },
+  {
+   "start": 6160.48,
+   "end": 6167.52,
+   "text": "December 1st. And so, I was almost always the youngest person in my class and I matured later"
+  },
+  {
+   "start": 6167.52,
+   "end": 6174.56,
+   "text": "on, our family matured later. So, I was almost always the smallest guy. So, I took kind of"
+  },
+  {
+   "start": 6174.56,
+   "end": 6182.48,
+   "text": "nerdy courses, but I was wrestling. So, wrestling was huge for my self confidence in high school."
+  },
+  {
+   "start": 6182.48,
+   "end": 6188.56,
+   "text": "And then, I kind of got bigger at El Camino and in college. And so, I had this kind of physical"
+  },
+  {
+   "start": 6188.56,
+   "end": 6198.8,
+   "text": "self confidence and it's translated into research self confidence. And also kind of, I've had this"
+  },
+  {
+   "start": 6198.8,
+   "end": 6207.28,
+   "text": "feeling even today in my 70s, if something going on in the streets that is bad physically, I'm not"
+  },
+  {
+   "start": 6207.28,
+   "end": 6211.2,
+   "text": "going to ignore it. I'm going to stand up and try and straighten that out."
+  },
+  {
+   "start": 6211.2,
+   "end": 6214.32,
+   "text": "And that kind of confidence just carries through the entirety of your life."
+  },
+  {
+   "start": 6214.32,
+   "end": 6219.04,
+   "text": "Yeah. And the same things happens intellectually. If there's something going on where people are"
+  },
+  {
+   "start": 6219.04,
+   "end": 6224.24,
+   "text": "saying something that's not true, I feel it's my job to stand up just like I would in the street."
+  },
+  {
+   "start": 6224.24,
+   "end": 6229.12,
+   "text": "If there's something going on, somebody attacking some woman or something, I'm not standing by and"
+  },
+  {
+   "start": 6229.12,
+   "end": 6234.72,
+   "text": "letting that get away. So, I feel it's my job to stand up. So, it's kind of ironically translates."
+  },
+  {
+   "start": 6234.72,
+   "end": 6240.56,
+   "text": "The other things that turned out for both, I had really great college and high school coaches and"
+  },
+  {
+   "start": 6240.56,
+   "end": 6245.28,
+   "text": "they believed, even though wrestling is an individual sport, that we would be more successful"
+  },
+  {
+   "start": 6245.28,
+   "end": 6250.88,
+   "text": "as a team if we bonded together, do things that we would support each other rather than everybody,"
+  },
+  {
+   "start": 6250.88,
+   "end": 6255.2,
+   "text": "you know, in wrestling it's a one on one and you could be everybody's on their own, but he felt if"
+  },
+  {
+   "start": 6255.2,
+   "end": 6261.2,
+   "text": "we bonded as a team, we'd succeed. So, I kind of picked up those skills of how to form successful"
+  },
+  {
+   "start": 6261.2,
+   "end": 6267.28,
+   "text": "teams and how to, from wrestling. And so, I think one of, most people would say one of my strengths"
+  },
+  {
+   "start": 6267.28,
+   "end": 6273.2,
+   "text": "is I can create teams of faculty, large teams of faculty grad students, pull all together for a"
+  },
+  {
+   "start": 6273.2,
+   "end": 6281.36,
+   "text": "common goal and often be successful at it. But I got both of those things from wrestling. Also,"
+  },
+  {
+   "start": 6281.36,
+   "end": 6289.04,
+   "text": "I think I heard this line about if people are in kind of collision, sports with physical contact"
+  },
+  {
+   "start": 6289.04,
+   "end": 6294.8,
+   "text": "like wrestling or football and stuff like that, people are a little bit more assertive or something."
+  },
+  {
+   "start": 6294.8,
+   "end": 6302.16,
+   "text": "And so, I think that also comes through as, you know, and I didn't shy away from the"
+  },
+  {
+   "start": 6302.16,
+   "end": 6307.36,
+   "text": "racist debates, you know, I enjoyed taking on the arguments and stuff like that. So,"
+  },
+  {
+   "start": 6308.8,
+   "end": 6313.52,
+   "text": "I'm really glad I did wrestling. I think it was really good for my self image and I learned a lot"
+  },
+  {
+   "start": 6313.52,
+   "end": 6319.44,
+   "text": "from it. So, I think that's, you know, sports done well, you know, there's really lots of positives"
+  },
+  {
+   "start": 6319.44,
+   "end": 6326.24,
+   "text": "you can take about it, of leadership, you know, how to form teams and how to be successful."
+  },
+  {
+   "start": 6326.88,
+   "end": 6330.88,
+   "text": "So, we've talked about metrics a lot. There's a really cool, in terms of bench press and"
+  },
+  {
+   "start": 6330.88,
+   "end": 6334.64,
+   "text": "weightlifting, pound years metric that you've developed that we don't have time to talk about,"
+  },
+  {
+   "start": 6334.64,
+   "end": 6339.04,
+   "text": "but it's a really cool one that people should look into. It's rethinking the way we think about"
+  },
+  {
+   "start": 6339.04,
+   "end": 6343.6,
+   "text": "metrics and weightlifting. But let me talk about metrics more broadly, since that appeals to you"
+  },
+  {
+   "start": 6343.6,
+   "end": 6349.6,
+   "text": "in all forms. Let's look at the most ridiculous, the biggest question of the meaning of life."
+  },
+  {
+   "start": 6350.48,
+   "end": 6355.04,
+   "text": "If you were to try to put metrics on a life well lived, what would those metrics be?"
+  },
+  {
+   "start": 6356.8,
+   "end": 6363.92,
+   "text": "Yeah, a friend of mine, Randy Katz, said this. He said, you know, when it's time to sign off,"
+  },
+  {
+   "start": 6366.0,
+   "end": 6369.92,
+   "text": "the measure isn't the number of zeros in your bank account, it's the number of inches"
+  },
+  {
+   "start": 6369.92,
+   "end": 6375.28,
+   "text": "in the obituary in the New York Times, was he said it. I think, you know, having,"
+  },
+  {
+   "start": 6377.04,
+   "end": 6381.84,
+   "text": "and you know, this is a cliche, is that people don't die wishing they'd spent more time in the"
+  },
+  {
+   "start": 6381.84,
+   "end": 6389.36,
+   "text": "office, right? As I reflect upon my career, there have been, you know, a half a dozen, a dozen things"
+  },
+  {
+   "start": 6389.36,
+   "end": 6395.44,
+   "text": "say I've been proud of. A lot of them aren't papers or scientific results. Certainly, my family,"
+  },
+  {
+   "start": 6395.44,
+   "end": 6401.12,
+   "text": "my wife, we've been married more than 50 years, kids and grandkids, that's really precious."
+  },
+  {
+   "start": 6402.88,
+   "end": 6410.24,
+   "text": "Education things I've done, I'm very proud of, you know, books and courses. I did some help"
+  },
+  {
+   "start": 6410.24,
+   "end": 6415.2,
+   "text": "with underrepresented groups that was effective. So it was interesting to see what were the things"
+  },
+  {
+   "start": 6415.2,
+   "end": 6420.96,
+   "text": "I reflected. You know, I had hundreds of papers, but some of them were the papers, like the risk"
+  },
+  {
+   "start": 6420.96,
+   "end": 6426.48,
+   "text": "rate stuff that I'm proud of, but a lot of them were not those things. So people who are, just"
+  },
+  {
+   "start": 6426.48,
+   "end": 6431.04,
+   "text": "spend their lives, you know, going after the dollars or going after all the papers in the"
+  },
+  {
+   "start": 6431.04,
+   "end": 6435.76,
+   "text": "world, you know, that's probably not the things that are afterwards you're going to care about."
+  },
+  {
+   "start": 6435.76,
+   "end": 6442.32,
+   "text": "When I was, just when I got the offer from Berkeley before I showed up, I read a book where"
+  },
+  {
+   "start": 6442.32,
+   "end": 6447.2,
+   "text": "they interviewed a lot of people in all works of life. And what I got out of that book was the"
+  },
+  {
+   "start": 6447.2,
+   "end": 6451.52,
+   "text": "people who felt good about what they did was the people who affected people, as opposed to things"
+  },
+  {
+   "start": 6451.52,
+   "end": 6456.32,
+   "text": "that were more transitory. So I came into this job assuming that it wasn't going to be the papers,"
+  },
+  {
+   "start": 6456.32,
+   "end": 6462.0,
+   "text": "it was going to be relationships with the people over time that I would value, and that was a"
+  },
+  {
+   "start": 6462.0,
+   "end": 6467.12,
+   "text": "correct assessment, right? It's the people you work with, the people you can influence, the people"
+  },
+  {
+   "start": 6467.12,
+   "end": 6470.64,
+   "text": "you can help, it's the things that you feel good about towards the end of your career. It's not"
+  },
+  {
+   "start": 6471.92,
+   "end": 6473.2,
+   "text": "the stuff that's more transitory."
+  },
+  {
+   "start": 6473.2,
+   "end": 6478.48,
+   "text": "Trey Lockerbie I don't think there's a better way to end it than talking about your family,"
+  },
+  {
+   "start": 6478.48,
+   "end": 6482.32,
+   "text": "the over 50 years of being married to your childhood sweetheart."
+  },
+  {
+   "start": 6482.32,
+   "end": 6483.92,
+   "text": "Richard Averbeck What I think I can add is,"
+  },
+  {
+   "start": 6485.04,
+   "end": 6487.28,
+   "text": "when you tell people you've been married 50 years, they want to know why."
+  },
+  {
+   "start": 6487.28,
+   "end": 6488.8,
+   "text": "Trey Lockerbie How? Why?"
+  },
+  {
+   "start": 6488.8,
+   "end": 6490.4,
+   "text": "Richard Averbeck Yeah, I can tell you the nine"
+  },
+  {
+   "start": 6490.4,
+   "end": 6496.56,
+   "text": "magic words that you need to say to your partner to keep a good relationship. And the nine magic"
+  },
+  {
+   "start": 6496.56,
+   "end": 6502.96,
+   "text": "words are, I was wrong. You were right. I love you. Okay. And you got to say all nine. You can't"
+  },
+  {
+   "start": 6502.96,
+   "end": 6508.16,
+   "text": "say, I was wrong. You were right. You're a jerk. You know, you can't say that. So yeah, freely"
+  },
+  {
+   "start": 6508.16,
+   "end": 6513.2,
+   "text": "acknowledging that you made a mistake, the other person was right, and that you love them really"
+  },
+  {
+   "start": 6514.64,
+   "end": 6517.76,
+   "text": "gets over a lot of bumps in the road. So that's what I pass along."
+  },
+  {
+   "start": 6517.76,
+   "end": 6519.84,
+   "text": "Trey Lockerbie Beautifully put. David,"
+  },
+  {
+   "start": 6519.84,
+   "end": 6523.84,
+   "text": "it's a huge honor. Thank you so much for the book you've written, for the research you've done,"
+  },
+  {
+   "start": 6523.84,
+   "end": 6525.76,
+   "text": "for changing the world. Thank you for talking today."
+  },
+  {
+   "start": 6525.76,
+   "end": 6526.88,
+   "text": "Richard Averbeck Thanks for the interview."
+  },
+  {
+   "start": 6526.88,
+   "end": 6528.88,
+   "text": "Trey Lockerbie Thanks for listening to this"
+  },
+  {
+   "start": 6528.88,
+   "end": 6535.44,
+   "text": "conversation with David Patterson. And thank you to our sponsors, The Jordan Harbinger Show, and"
+  },
+  {
+   "start": 6535.44,
+   "end": 6542.32,
+   "text": "Cash App. Please consider supporting this podcast by going to JordanHarbinger.com slash Lex and"
+  },
+  {
+   "start": 6542.32,
+   "end": 6548.64,
+   "text": "downloading Cash App and using code LexPodcast. Click the links, buy the stuff. It's the best way"
+  },
+  {
+   "start": 6548.64,
+   "end": 6554.8,
+   "text": "to support this podcast and the journey I'm on. If you enjoy this thing, subscribe on YouTube,"
+  },
+  {
+   "start": 6554.8,
+   "end": 6559.68,
+   "text": "review it with five stars in a podcast, support it on Patreon, or connect with me on Twitter at"
+  },
+  {
+   "start": 6559.68,
+   "end": 6566.64,
+   "text": "Lex Friedman, spelled without the E, try to figure out how to do that. It's just F R I D M A N."
+  },
+  {
+   "start": 6567.28,
+   "end": 6571.28,
+   "text": "And now let me leave you with some words from Henry David Thoreau."
+  },
+  {
+   "start": 6572.24,
+   "end": 6580.56,
+   "text": "Our life is faded away by detail. Simplify, simplify. Thank you for listening and hope to"
+  },
+  {
+   "start": 6580.56,
+   "end": 6586.56,
+   "text": "see you next time."
+  }
+ ]
+}

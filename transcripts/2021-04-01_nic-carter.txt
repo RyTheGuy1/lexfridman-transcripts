@@ -1,0 +1,1651 @@
+#173 – Nic Carter: Bitcoin Core Values, Layered Scaling, and Blocksize Debates
+Date: 2021-04-01
+Source: lexicap (Andrej Karpathy, Whisper large; huggingface.co/datasets/nmac/lex_fridman_podcast)
+
+[00:00:00] The following is a conversation with Nick Carter, who is a partner at Castle
+[00:00:04] Island Ventures, cofounder of CoinMetrics.io, and previously a crypto
+[00:00:09] asset research analyst at Fidelity Investments.
+[00:00:13] He's a prominent writer, speaker, and podcaster on topics around decentralized
+[00:00:18] finance and especially Bitcoin.
+[00:00:22] Quick mention of our sponsors, The Information, Athletic Greens,
+[00:00:26] Four Sigmatic, and Blinkist. Check them out in the description to support this
+[00:00:31] podcast. This conversation with Nick Carter is part of a series of episodes on
+[00:00:35] cryptocurrency that is a small journey of exploration I'm on because I find
+[00:00:40] decentralized finance and especially Bitcoin fascinating, technically and
+[00:00:45] philosophically, especially because it may be the very mechanism that achieves a
+[00:00:50] global decentralization of power, giving more sovereignty to the individual and
+[00:00:55] making our systems more resilient to corruption, manipulation, and in general
+[00:01:00] to the darker side of human nature.
+[00:01:03] Please let me also address something for a few minutes that happened recently
+[00:01:08] that's been weighing heavy on me.
+[00:01:10] If you find me annoying to listen to, please skip to the actual conversation
+[00:01:13] with Nick.
+[00:01:14] I had a recent podcast episode with Anthony Pompliano where we spoke about
+[00:01:19] Bitcoin and life in general for three hours.
+[00:01:23] I was curious, inspired, positive, or at least I tried to be as I usually do.
+[00:01:29] Someone clipped out, out of context, a short segment of me mumbling something
+[00:01:34] about having a PhD and I started getting mocked online because that made it
+[00:01:39] convenient for people to mock me for being yet another quote unquote expert
+[00:01:45] who learns about Bitcoin and thinks he knows everything.
+[00:01:47] I almost never mentioned that I have a PhD, except to make fun of myself as
+[00:01:52] I was doing, or at least trying to do in the full context of the conversation.
+[00:01:58] I brought up grad school as a random example of one of the many journeys
+[00:02:01] I've taken that was hard, but where the destination was in itself, not very useful.
+[00:02:08] I was saying I enjoy exploring with a curious mind and I'm willing to be
+[00:02:12] patient, to learn, to listen, to humble myself with knowledge, and to
+[00:02:17] help with knowledge for the sake of knowledge itself.
+[00:02:20] Grad school was an example of that.
+[00:02:22] The PhD means nothing, at least to me.
+[00:02:26] I never call myself an expert or at least try not to because that would
+[00:02:30] be dumb because I know how little I know.
+[00:02:34] I'm not a influencer or a thought leader or whatever else silly self
+[00:02:40] aggrandizing label people put on their LinkedIn.
+[00:02:43] I try to be the opposite of what I was mocked for.
+[00:02:46] I try to think deeply about the world, to look for the beautiful ideas
+[00:02:49] and the minds of others, and to be inspired by them.
+[00:02:53] I wanted to say all this because psychologically, it struck a bit of a blow.
+[00:02:58] It made me realize that even when I approach things with love, I may be
+[00:03:02] mocked, I may be derided, I may be taken out of context or even lied about.
+[00:03:08] But the growing platform, this is sadly only increasing.
+[00:03:11] I now have learned that there's people who are waiting for my missteps
+[00:03:15] so they can point the finger, laugh, and say, see, I told you so.
+[00:03:20] That guy's a joke.
+[00:03:21] He's a fraud.
+[00:03:23] As a fellow human being, the knowledge of this is painful.
+[00:03:27] Yes, I know people tell me to toughen up, and my life has been about
+[00:03:32] strengthening my mind in the face of my limits, but I refuse to not be
+[00:03:36] fragile and wear my heart on my sleeve.
+[00:03:39] It's who I am.
+[00:03:40] In some sense, this is the immune system of the internet, but let us
+[00:03:44] be careful not to destroy the good ones in the process.
+[00:03:48] The Bitcoin community had to endure many years of attacks from
+[00:03:52] quote unquote experts and also fraudulent cryptocurrency efforts
+[00:03:55] that scam people out of their money.
+[00:03:58] This created a powerful immune system that fought the attackers
+[00:04:02] and the scammers.
+[00:04:03] I understand this, and I also understand that one of the beautiful
+[00:04:06] aspects of Bitcoin is its community of humans is decentralized, but
+[00:04:12] some small part of this community has come to enjoy the us versus
+[00:04:15] them battles, sometimes for the sake of the battle in itself.
+[00:04:20] This happens in political discourse as well.
+[00:04:23] I understand this, but to my limited mind, it sounds like group
+[00:04:27] think, which has powerful defense mechanisms against bad ideas, but
+[00:04:32] has dangerous consequences if taken too far.
+[00:04:35] As in many periods of human history that I often talk about, where
+[00:04:39] the us versus them thinking has led to the suffering of many.
+[00:04:44] Again, I understand the value of this as many Bitcoin has explained
+[00:04:47] to me, but it's not the way I, as a sovereign individual, choose to
+[00:04:52] walk in this life.
+[00:04:54] By the way, none of this podcast should be treated as financial
+[00:04:57] advice. Before Nick kindly gifted me with a hundred dollars worth
+[00:05:01] of Bitcoin in hardware form, I didn't own any.
+[00:05:06] I'll probably buy some Bitcoin on Cash App, Coinbase, and other
+[00:05:10] platforms, and also transfer to a hardware wallet just to learn
+[00:05:13] how to do it.
+[00:05:14] But other than that, I don't necessarily make wise investment
+[00:05:18] decisions. Money is not a motivation for me personally.
+[00:05:21] I try to avoid it actually.
+[00:05:23] I'm grateful for every day I'm alive, no matter how much money is
+[00:05:26] in my bank account. For long stretches of my life, that number
+[00:05:29] was very close to zero, and I was always fortunate to be free and
+[00:05:34] happy. So I encourage you to listen to people much smarter than
+[00:05:38] me for actual good financial advice. Here, I'm just exploring
+[00:05:42] ideas. And as if this has not already gone on too long, let me
+[00:05:47] please make another comment on the style of discourse among some
+[00:05:50] Bitcoin maximalists on platforms like Twitter, that in my humble
+[00:05:55] view, I may be wrong, but I believe is not conducive to the
+[00:06:00] nuanced empathetic exchange of ideas I very much look for and
+[00:06:04] enjoy. Again, I appreciate their style of discourse.
+[00:06:07] I think I understand the value of it, but it's not my thing.
+[00:06:10] So I don't want to engage in it.
+[00:06:12] I want to hear the quiet voices in the room.
+[00:06:15] I look for people to inspire each other, and when we disagree,
+[00:06:18] I look for disagreement that is grounded in respect and empathy.
+[00:06:22] I think that mockery and derision destroys the possibility of
+[00:06:26] those nuanced conversations.
+[00:06:28] It drives away the quiet, thoughtful, empathetic voices, and
+[00:06:32] I try to give those voices space to be heard, to shine, to
+[00:06:35] exchange ideas, whether we agree or disagree.
+[00:06:39] So, if I happen to block you on Twitter, I block you with love.
+[00:06:45] Honestly, I will never speak poorly of you or even think poorly
+[00:06:49] of you. I would love to hang out in person, give you a big old
+[00:06:52] hug, and talk about life over some beers. If you see or hear
+[00:06:57] me say something stupid, which I'm sure I do often, or something
+[00:07:01] you disagree with, and you still respect me as a human being,
+[00:07:04] please show your love, as I always do to you, but also send
+[00:07:08] me some links to blogs, books, videos, podcasts, where people
+[00:07:12] describe why my stated idea may be totally wrong.
+[00:07:16] I love this kind of long form disagreement. I humble myself
+[00:07:19] every day by reading books and blogs by people much smarter
+[00:07:23] than me. Sometimes it strengthens my ideas, sometimes it
+[00:07:27] totally changes them, but I always learn. This is a too long
+[00:07:32] way of saying that I'm here trying to walk with grace and
+[00:07:36] with an open mind, a bit of patience, and always love. If I
+[00:07:41] make mistakes, cut me some slack. Like you, I'm here trying
+[00:07:45] to love. Like you, I'm only human. Allegedly. This is the
+[00:07:51] Lex Friedman podcast, and here is my conversation with Nick
+[00:07:56] Carter. What philosopher or philosophical idea had a big
+[00:08:00] impact on your life, not just in the space of cryptocurrency,
+[00:08:04] but in general?
+[00:08:05] Oh, so we're going now. We're rolling. We're going right in.
+[00:08:08] We're rolling. Because you majored philosophy. I did. I majored
+[00:08:11] in philosophy. I didn't know what to do with my life, and my
+[00:08:14] parents said, do whatever you find interesting. It's like,
+[00:08:16] okay, philosophy, great. I find that interesting. And it had
+[00:08:21] way more of an impact on my career, actually, than I thought
+[00:08:25] it might. Typically, I guess, if you do philosophy, you go into
+[00:08:28] law or finance, so it sort of makes sense. But there are a number
+[00:08:33] of philosophers I really admire. One of my favorites would
+[00:08:38] be Descartes, probably the notion of skepticism. It's sort of
+[00:08:42] a rabbit hole. It's kind of hard to pull yourself out of it.
+[00:08:45] Basically, the brain in the vat theory, pulling yourself out
+[00:08:48] of that. But yeah, I really like epistemology, you know,
+[00:08:52] questioning what it is to have knowledge. So Descartes was
+[00:08:56] one of my gateways to that.
+[00:08:59] Do you think everything is knowable? Like, we humans can
+[00:09:03] can know fully the objective reality?
+[00:09:05] Oh, definitely not. No, I mean, reality is very much processed
+[00:09:10] through your own, you know, subjective lens.
+[00:09:13] So how much do you think do we understand about this world?
+[00:09:18] Because a lot of your ideas, a lot of things we might talk
+[00:09:21] about today are kind of trying to figure out human civilization,
+[00:09:25] how humans, how human behavior works at scale, all those
+[00:09:29] kinds of things. That kind of assumes that we have it or
+[00:09:33] we're able to somehow figure most of it out, right? So in your
+[00:09:38] sort of when you step way back, how much of it have we really
+[00:09:42] figured out?
+[00:09:43] Well, I think that's the conceit of economics is thinking
+[00:09:47] that you can model human behavior in these unbelievably
+[00:09:50] complex systems. And then I think that's the modern critique
+[00:09:54] of economics, like the sort of Taliban critique is that you
+[00:09:58] can't have true knowledge, and they're much less predictable
+[00:10:01] than we think they are. And, you know, we behave according
+[00:10:06] to our accumulated assumptions, and we're using tiny sort
+[00:10:09] of data sets trained on the last 50, 100 years, and they turn
+[00:10:13] out to be horribly askew. And that's when we have our gray
+[00:10:16] swans and our black swans. So I'm much more on the sort
+[00:10:21] of, you know, reality is much less noble than we think side
+[00:10:25] of things. But it is nice to have very concrete things like
+[00:10:28] Bitcoin, that's for sure.
+[00:10:30] Oh, so you think so most of it is shaky ground, but there
+[00:10:33] are some things there's like islands of stoniness.
+[00:10:36] Yeah, Bitcoin is one of them.
+[00:10:38] That's a good way to put it.
+[00:10:40] Yeah, I mean, like look at the dollar system, not to pivot
+[00:10:42] this into the dollar right away, but the dollar is like
+[00:10:46] shaky ground.
+[00:10:47] It's the most who truly understands the dollar system.
+[00:10:50] I mean, the totality of it, the Euro dollar system, the
+[00:10:55] way that monetary policy interacts with the economy is
+[00:10:58] monetary issuance inflationary.
+[00:11:01] What's the relationship between unemployment and inflation?
+[00:11:04] Even policymakers don't understand these things.
+[00:11:06] Economists don't seem to understand them.
+[00:11:08] What is inflation?
+[00:11:10] How do you define inflation?
+[00:11:11] None of these things are really known or knowable.
+[00:11:13] So a lot of people kind of make a claim that there's a
+[00:11:17] lot of manipulation possible with the dollar with those
+[00:11:20] currencies. If you couple that with the fact that people
+[00:11:24] don't understand it, and yet there's claims that being
+[00:11:27] manipulated by centralized power, how do you bring those
+[00:11:32] two ideas together?
+[00:11:33] If no one understands that, how can you manipulate it?
+[00:11:36] I think what we don't understand are the long term consequences
+[00:11:39] of our structures.
+[00:11:41] So like the Fed's mandate to target unemployment and
+[00:11:46] steady, you know, exchange rates or low inflation, you
+[00:11:51] know, what we don't understand is okay, what is the result
+[00:11:54] of doing that continuously for 40 years?
+[00:11:57] What is the net effect of that?
+[00:11:59] What is the consequence of the long term accumulation of
+[00:12:02] debt and, you know, basement interest rates?
+[00:12:06] What is the net effect of that on society?
+[00:12:08] We might understand there's much short term features of
+[00:12:12] the system, but I think it's the longer term features
+[00:12:15] we don't understand.
+[00:12:16] Do you think there's like malevolent people with people
+[00:12:20] that don't have good intent in central banks like in the
+[00:12:24] system, you know, when you have centralized power in any
+[00:12:29] forms, it's susceptible to somebody hacking the system,
+[00:12:35] taking the power, and in the shadows, this is where conspiracy
+[00:12:39] theories come in, right?
+[00:12:40] In the shadows, be able to, you know, act out things that
+[00:12:48] have a lot of negative impacts on a large percent of the
+[00:12:51] population in greedy self interest.
+[00:12:54] Do you think there's people like that?
+[00:12:55] Or do you think fundamentally most people are good, even
+[00:12:59] those associated with the sort of central banking?
+[00:13:03] I mean, I don't villainize those people.
+[00:13:06] I think everyone is the hero of their own story, right?
+[00:13:09] So they all believe that their force are good in the world.
+[00:13:12] You have to.
+[00:13:13] Are there any true villains?
+[00:13:15] I don't think so.
+[00:13:15] I think they get socialized into a world where they believe
+[00:13:20] there's particular skills and their mandate is, you know,
+[00:13:24] what they should be doing.
+[00:13:27] I think they might be presumptuous or arrogant in some cases.
+[00:13:33] And, you know, I think it's more of a systemic issue where
+[00:13:36] you have a small handful of very homogenous types of people
+[00:13:41] with PhDs from the same institutions that are brought up
+[00:13:45] in the same cultural context that, you know, set policy and
+[00:13:50] wield a tremendous amount of control over society.
+[00:13:53] And I think they have this notion that you can tinker society.
+[00:13:57] You can play with a few key variables and tinker society
+[00:14:00] into a state that is desirable or good.
+[00:14:04] And that's what they're trying to do.
+[00:14:06] And I think the consequences of that can be pretty bad.
+[00:14:09] But no, I don't think it's born out of malevolence.
+[00:14:12] There's an interesting idea.
+[00:14:14] I think Michael Malas brought it up as a test whether you're
+[00:14:17] on the left or the right.
+[00:14:21] The question he asks, which is, do you think some people
+[00:14:24] are better than others?
+[00:14:27] If you say yes, he claims you're on the right.
+[00:14:31] If you start answering, if you start like saying a lot of
+[00:14:34] things, like you're on the left.
+[00:14:39] So if you start explaining yourself, well, it's a good term for it.
+[00:14:44] I was really, so in this test, I suppose I would be on the left
+[00:14:51] because I'm uncomfortable with the idea that some people are
+[00:14:54] better than others as a basic feeling, as a starting point in
+[00:14:59] the way you think about the world.
+[00:15:00] Because as we're talking about, everybody's a hero of their own
+[00:15:04] story. When you start to think some people are better than
+[00:15:08] others, as a starting axiom, it's like a slippery slope to
+[00:15:15] where you think you're way better than others.
+[00:15:20] And then you start to like, basically, it's okay to take
+[00:15:25] advantage of a large percent of the population for the greater
+[00:15:29] good. And then you go into Stalin mode and Hitler mode where
+[00:15:33] it's okay to murder a larger part of the population for the
+[00:15:37] greater good. So it's like, it's this very dangerous slippery
+[00:15:41] slope in my mind.
+[00:15:42] So I try to not, yeah, I was always uncomfortable with that
+[00:15:46] kind of test or even that kind of thought. And yes, the same
+[00:15:48] applies and suppose in government, in central banking is if
+[00:15:54] you think some people are better than others, applying your
+[00:15:58] idea of what is good can have large scale detrimental effects.
+[00:16:03] Of course.
+[00:16:04] Yeah.
+[00:16:04] I'm glad you didn't pose me the question. I mean, I think it
+[00:16:09] maybe not the left right axiom isn't the disjunction isn't the
+[00:16:14] way I would sort of put it. But you know, to me, it's just if
+[00:16:20] you reason in a consequentialist way, you know, that lends
+[00:16:23] itself to authoritarianism. Yeah, where whereby you think
+[00:16:27] you can shape society and only you can shape society in a
+[00:16:30] positive direction according to your, you know, specific objectives.
+[00:16:35] So let's step onto the land of sturdiness that is Bitcoin.
+[00:16:39] What is Bitcoin and in your view, what are, you know, the
+[00:16:45] principles, the philosophical foundations of Bitcoin?
+[00:16:48] Well, Bitcoin the term I think refers to two things specifically.
+[00:16:54] So one is the protocol for conveying value through a communications
+[00:16:59] channel. So just a set of rules that we collectively opt into
+[00:17:03] in order to transact online or just at a distance.
+[00:17:08] And then the other thing is the name of the asset, the sort of
+[00:17:13] monetary unit which circulates within the system and that always
+[00:17:17] confuse people a lot because it's like, well, you got uppercase
+[00:17:20] Bitcoin, lowercase Bitcoin, why didn't Satoshi just give them
+[00:17:24] different names? Like in Ethereum, you've got Ethereum, the system
+[00:17:28] and then Ether. Although people don't really talk about Ether very
+[00:17:31] much, but they, you know, chose to distinguish them. In Bitcoin,
+[00:17:37] for whatever reason, they're not distinct. So the two Bitcoins
+[00:17:41] get commingled all the time in the explanations. Did you find
+[00:17:45] that's a problem that confuses things? I mean, what's what's
+[00:17:48] really a distinction between the protocol and the currency?
+[00:17:51] Well, they are sometimes distinguished practically, like you can
+[00:17:55] transact with Bitcoin outside of the Bitcoin protocol, for instance.
+[00:17:59] So, you know, you can transact with Bitcoin on Ethereum or I have
+[00:18:06] Bitcoin on Opendime here. This would be a Bitcoin transaction.
+[00:18:10] It wouldn't settle on the Bitcoin network. Do you mind explaining
+[00:18:13] what you have on the table before us? Yeah, so I brought you some
+[00:18:16] presents. This is awesome. This isn't a bribe. This is just a proof
+[00:18:20] of concept. So this is basically a Bitcoin bearer instrument.
+[00:18:27] So I put a hundred bucks of Bitcoin on here. And to spend it,
+[00:18:32] you have to basically physically destroy part of the device.
+[00:18:35] You have to poke a hole and, you know, poke off one of the little
+[00:18:38] transistors on this. So it can only be spent once. And you can't
+[00:18:44] extract the private key from this device. So the private key was
+[00:18:48] generated on device, always stays on the device. So what it means
+[00:18:52] without breaking off, like a small part. So this basically is a way
+[00:18:59] to physically instantiate Bitcoin. So it's basically gold.
+[00:19:06] Yeah, effectively. So here. Thank you so much. This one's limited
+[00:19:10] edition. It's orange. So what is it called again? Opendime.
+[00:19:15] The point is, if you wanted to settle a Bitcoin transaction
+[00:19:18] instantly, the kind of same way that a cash transaction is instant
+[00:19:22] final settlement, right? You would do it with a device like this.
+[00:19:27] So if I was buying a house from you, you know, you might prefer
+[00:19:32] to do it with a physical bearer instrument as opposed to waiting
+[00:19:36] for confirmation on the Bitcoin blockchain. So the moment I hand
+[00:19:40] that over to you, goes in your possession, you're the owner.
+[00:19:43] There's no way for me to have retained the private key. Like I
+[00:19:47] could have created a Bitcoin paper wallet and given that to you,
+[00:19:50] but you have no assurance that I didn't copy down that, you know,
+[00:19:54] the key elsewhere. So this solves that problem.
+[00:19:57] So this is a physical instantiation of the Bitcoin transaction
+[00:20:03] outside the Bitcoin protocol.
+[00:20:04] That's right.
+[00:20:05] So this is, you're transacting the currency outside of the protocol.
+[00:20:08] So it's analog Bitcoin. We're running it analog, which I was like,
+[00:20:13] because Bitcoin is this immaterial thing. And so it's nice to have
+[00:20:16] physical totems.
+[00:20:17] How much does it cost to manufacture this, do you know?
+[00:20:20] Like 15 bucks or something.
+[00:20:22] So this is just kind of almost like a philosophical statement
+[00:20:27] versus something that's scalable for use. Like, you know, the point
+[00:20:33] of Bitcoin is to be in the digital space, right?
+[00:20:35] But this shows like Bitcoin can be anywhere.
+[00:20:38] It's useful for gifts.
+[00:20:40] But yeah, I mean, I don't know if it would be a suitable foundation
+[00:20:44] for a physical Bitcoin economy. In theory, these would be like
+[00:20:48] cash like instruments that you could use to transact.
+[00:20:50] Well, I just mean post apocalypse.
+[00:20:52] Yeah, yeah. But you still need to plug it into your laptop to
+[00:20:57] actually verify that there's coins on there.
+[00:20:59] So you still need the internet.
+[00:21:01] So I have to take your word for how much money is on here.
+[00:21:06] No, I mean, you can plug it into your laptop and check.
+[00:21:10] Yeah, but to transact, to extract Bitcoin from this, I need to break.
+[00:21:15] Yeah, you have to poke a hole through the little hole and that
+[00:21:18] renders it spendable, basically.
+[00:21:21] So, you know, that's protection against you spending it and then
+[00:21:25] representing that it's still loaded.
+[00:21:27] That's fascinating. Cool.
+[00:21:29] Yeah, so that the other thing I brought here, basically dice,
+[00:21:32] 12 sided, they don't have any Bitcoin on them.
+[00:21:37] So they just have a bunch of different critiques of Bitcoin on
+[00:21:41] each side. We'll go through them then.
+[00:21:44] This is awesome.
+[00:21:45] I don't know if we have time to do all 11 because there's one
+[00:21:48] with my funds logo on it.
+[00:21:50] But it's just basically a tongue in cheek joke that the critiques
+[00:21:55] of Bitcoin are so formulaic at this point that you can just
+[00:21:58] put them on dice.
+[00:21:59] Yeah, it's silly.
+[00:22:01] Well, some of them might be topics for interesting conversations.
+[00:22:06] Oh, yeah. We could even arrange the conversation that way.
+[00:22:10] You can roll the dice and see what you got.
+[00:22:11] All right.
+[00:22:12] But first, the philosophical foundations of Bitcoin.
+[00:22:17] Like, how do you see Bitcoin outside of just a basic protocol
+[00:22:21] and a basic currency?
+[00:22:22] It seems to be, like you said, it seems like sturdy ground.
+[00:22:27] So what do you mean by this?
+[00:22:28] Yeah.
+[00:22:28] Yeah.
+[00:22:29] So it's not just any protocol for moving value around.
+[00:22:32] It's not just any currency.
+[00:22:33] It's got specific rules and values that are embedded in it.
+[00:22:37] And this is an important point is that Bitcoin is the encoding
+[00:22:41] of certain values, which are often misunderstood or not acknowledged
+[00:22:47] necessarily.
+[00:22:48] And so it's sort of impregnated with values.
+[00:22:52] And what they are specifically is a topic of debate.
+[00:22:55] And there have been civil wars fought over the values inherent
+[00:22:59] in Bitcoin.
+[00:23:00] One of them was, should Bitcoin be this cheap, scalable, the base
+[00:23:05] layer, low fee payments system with an emphasis on P2P payments?
+[00:23:10] Or should it be more of this gold like digital commodity that
+[00:23:16] would eventually settle infrequently and mainly between institutions?
+[00:23:21] Right?
+[00:23:21] So that's fundamentally a conflict of visions.
+[00:23:24] Right?
+[00:23:25] So keep in mind that this is just one man's opinion.
+[00:23:30] I don't speak for Bitcoin.
+[00:23:31] Right?
+[00:23:32] So I would say the key number one value that's embedded in
+[00:23:38] Bitcoin is the notion of nondiscretionary monetary policy.
+[00:23:41] So algorithmic monetary policy as opposed to human based
+[00:23:45] monetary policy.
+[00:23:46] Satoshi was very clear about that.
+[00:23:48] Bitcoin is an alternative to modern central banking where you
+[00:23:52] have constant tweaking, constant intervention, which Satoshi felt
+[00:23:57] leads to credit bubbles and so on.
+[00:23:59] So Bitcoin proposes a completely nondiscretionary monetary
+[00:24:04] policy, sort of decays over time.
+[00:24:08] 50% of the coins were issued in the first four years and then
+[00:24:11] the next 25% in the next four years, then 12.5% in the next
+[00:24:16] four years until you get to 21 million units.
+[00:24:18] And none of those numbers really matter.
+[00:24:21] Like it could have been 25 million units and it could have
+[00:24:24] been a more aggressive slope or more gradual slope.
+[00:24:26] What matters is that this schedule was proposed even before
+[00:24:31] the code was public.
+[00:24:33] The schedule was proposed and then we all collectively agreed
+[00:24:37] to stick to it.
+[00:24:38] And that is kind of a first for monetary system.
+[00:24:41] I mean, gold kind of has that property, right?
+[00:24:45] Because the supply of gold above ground only really increases
+[00:24:49] at 1% to 2% a year. So it's sort of inhuman, which is a good
+[00:24:53] feature, right?
+[00:24:54] You don't want to give humans that much control over it.
+[00:24:56] Bitcoin is a much more, you know, fastidious approach to that.
+[00:25:02] It really is super concrete about what the supply schedule
+[00:25:06] is and the fact, crucially, that it can't change.
+[00:25:09] So we can't have a bailout of debtors.
+[00:25:13] Let's say a lot of people had debts denominated in Bitcoin
+[00:25:17] and we needed loose, accommodative monetary policy to bail them
+[00:25:21] out. That's not possible.
+[00:25:22] We couldn't have a jubilee denominated in Bitcoin because the
+[00:25:26] social contract we've all bought into and committed to is that
+[00:25:32] it's nondiscretionary. So that's sort of one of the first things.
+[00:25:36] And I think ultimately that comes back to basically a strong
+[00:25:41] respect for property rights because if we were to have unanticipated
+[00:25:46] inflation, let's say a really charismatic leader somehow commandeered
+[00:25:51] Bitcoin and convinced everyone that we should have 30 million units
+[00:25:53] and not 21 million, that would basically be dilutive on everybody
+[00:25:58] that held Bitcoin and had opted into the 21 million set of coins.
+[00:26:05] An additional 9 million unanticipated would have a dilutive effect
+[00:26:09] on everyone else.
+[00:26:09] And that would be a covert way of effectively stealing their
+[00:26:13] purchasing power through inflation.
+[00:26:14] Is that possible, that kind of thing?
+[00:26:16] I mean, what's the mechanism of Bitcoin that resists that kind of
+[00:26:20] charismatic leader?
+[00:26:21] Well, we've had people that have had a lot of influence in Bitcoin
+[00:26:26] in the past and they've tried to make changes to the protocol, not
+[00:26:30] as dramatic as that, but Bitcoiners have generally resisted those
+[00:26:36] individuals, institutions, and Bitcoiners have a good track record
+[00:26:41] of sort of staying true to those core values.
+[00:26:44] So you mentioned values and sticking to the monetary thing, but
+[00:26:51] there's bigger values.
+[00:26:52] There's almost like psychological values that are instilled in
+[00:26:56] Bitcoin. You make a point that Bitcoin for many is a vessel, quote,
+[00:27:01] for their expectations, hopes, and dreams.
+[00:27:04] Can the Bitcoin protocol support this kind of complexity of the
+[00:27:11] human condition?
+[00:27:11] So, like, there's ideas of freedom that seem to be spoken about.
+[00:27:17] There's a sort of ideas of, I mean, even love.
+[00:27:23] Yeah.
+[00:27:24] I mean, some people kind of use it as a meme, like, you know, Bitcoin
+[00:27:28] is love or something like that, you know, mostly to troll me because
+[00:27:32] I talk about love all the time.
+[00:27:33] But, you know, these bigger ideas than just the exchange of
+[00:27:39] currencies.
+[00:27:40] Yeah, I mean, Bitcoin itself is very simple, I would say.
+[00:27:45] Like, ultimately, it doesn't, you know, pretend to do very much.
+[00:27:50] It really just settles transactions.
+[00:27:52] But people do superimpose their own views on it, for sure.
+[00:27:57] And Bitcoin's qualities give rise to these perceptions of it having
+[00:28:05] censorship resistance or giving you transactional freedom or a measure
+[00:28:09] of transactional privacy.
+[00:28:11] So because anyone can operate a node and join the consensus process
+[00:28:18] and because mining is a competitive free market process, that means
+[00:28:22] that it's likely that you can't be censored by the miners.
+[00:28:28] So that means you have transactional freedom.
+[00:28:30] So you have these computer science technical features of the system
+[00:28:34] that cause it to have these political qualities, which is it's very
+[00:28:38] hard or impossible to censor a specific individual.
+[00:28:41] So it's interesting to see that flow.
+[00:28:45] So that's one of the core values, for sure, is the censorship resistance.
+[00:28:50] Then you have the fact that it's a cryptographic based system and you
+[00:28:56] can hold value in your brain by memorizing 12 words, for instance.
+[00:28:59] That gives it seizure resistance, which is, again, a political concept.
+[00:29:04] If you wanted to desert your jurisdiction with your wealth intact in your
+[00:29:09] brain, that cryptographic feature of the system, the fact that it's
+[00:29:15] built on public key cryptography and that you can encode a Bitcoin private
+[00:29:20] key in 12 words, that gives it this political salience that you're now
+[00:29:27] empowered relative to a despot, basically.
+[00:29:30] Yeah, I mean, there's so many beautiful concepts behind cryptocurrency,
+[00:29:35] behind Bitcoin, that stand for sort of freedom, some of the basic
+[00:29:40] things at the founding of this country.
+[00:29:42] The one thing I don't like personally behind Bitcoin and cryptocurrencies
+[00:29:48] that money is involved and it's like people's life savings sometimes are
+[00:29:52] involved, so there is naturally a kind of fear, a self preservation, like
+[00:30:01] instinctual kind of dogmatic thing that comes in where you're not the best
+[00:30:07] of human nature.
+[00:30:08] You stop being a George Washington and you lose touch of the foundational
+[00:30:14] principles, which I think are beautiful, just like the founding principles
+[00:30:17] of this country.
+[00:30:17] So that's just like, so I like staying on the level of like the
+[00:30:23] philosophy versus the level of like all my money is invested in Bitcoin
+[00:30:29] and that becomes very tricky territory to have principle discussions
+[00:30:35] about ideas.
+[00:30:37] Well, it's an interesting tension.
+[00:30:39] I try to stay balanced despite being very exposed to Bitcoin.
+[00:30:43] So let me ask the ridiculous question, just in case, who is Satoshi
+[00:30:48] Nakamoto and is it you?
+[00:30:50] We don't know.
+[00:30:51] It's probably not me because I was like 17 when Satoshi mounted Bitcoin,
+[00:30:59] 16, so unlikely and also not really a programmer.
+[00:31:04] So there's a lot of theories, but honestly, it's one of the greatest
+[00:31:09] mysteries of all time because even Bitcoiners that have been around
+[00:31:13] since day one, really, you know, people that were around before Bitcoin
+[00:31:19] came out, they're on the mailing list, they're active in the cypherpunk
+[00:31:21] community, you ask them and they sincerely will not know and they may
+[00:31:26] not even have a good guess as to who Satoshi is.
+[00:31:29] Is it important to know or is it like actually important not to know?
+[00:31:32] Do you think that's a feature or bug that you, we don't know?
+[00:31:35] Some people don't like the uncertainty, especially, you know, folks on
+[00:31:39] Wall Street, they really want to know.
+[00:31:41] And if you read the Coinbase S1, their disclosure pre IPO, that's a risk
+[00:31:48] factor that Satoshi could come back.
+[00:31:50] So the risk management crowd wants to know because they want to know
+[00:31:56] if maybe Satoshi had, you know, undesirable political opinions or
+[00:32:00] something that would forever taint the project.
+[00:32:02] Do you think they were just trolling with that risk with Satoshi's
+[00:32:06] identity being a risk factor or is that like actual, like, was there
+[00:32:11] an actual meeting and a discussion of that being a risk factor?
+[00:32:14] I think in the risk factor sections of the prospectuses, it's really
+[00:32:18] just the lawyers doing a total brain dump to cover absolutely everything
+[00:32:21] they can think of.
+[00:32:22] So it's just lawyers.
+[00:32:23] It's not like, you know, it's like, I think Elon was somewhere in the
+[00:32:29] legal documents for SpaceX mentioned that like Earth governments have
+[00:32:34] no jurisdiction on Mars.
+[00:32:36] Like they threw that in there and it feels like, yeah, that could be
+[00:32:39] lawyers, but it could also just be Elon trolling.
+[00:32:42] Yeah.
+[00:32:42] So I wonder if it's like the Coinbase folks trolling or if it's lawyers.
+[00:32:48] I hope it's the trolling, not the lawyers.
+[00:32:51] The Coinbase leadership, they're not as big trolls as Elon is, but I
+[00:32:56] mean, it's a risk for sure from their perspective because let's say
+[00:33:01] Satoshi returned, doesn't seem likely, and let's say they decided to
+[00:33:04] spend all their coins, which also seems very unlikely.
+[00:33:07] That's, you know, rumored to be or estimates have it at 1 to 1.2
+[00:33:14] million Bitcoin, which is like 50, 60 billion dollars worth.
+[00:33:19] So some people consider that to be a risk.
+[00:33:23] You think it's, you know, this is almost like a topic of leadership.
+[00:33:27] It doesn't feel like anybody, any one person speaks for Bitcoin.
+[00:33:32] There's not even like prominent figures.
+[00:33:38] Like you have for like Ethereum, you have Vitalik Buterin.
+[00:33:41] There's a lot of like top minds talking about it like yourself, but
+[00:33:48] it's not like one or two.
+[00:33:50] Do you think again, is that a feature or a bug?
+[00:33:53] Like, do you think for effective, for Bitcoin to effectively have a
+[00:33:58] role in society that like is as large or larger than the dollar, there
+[00:34:04] needs to be like leadership that represents it, almost like democratic
+[00:34:10] kind of thing.
+[00:34:10] Well, that's a real counterintuitive point because most Bitcoiners,
+[00:34:14] including myself, would say, no, the lack of leadership is a great
+[00:34:18] quality to have because if you have a charismatic leader and a foundation
+[00:34:22] or corporation that controls it, maybe they can control the features
+[00:34:26] of the protocol and maybe they can expropriate holders of the coin
+[00:34:31] or, you know, build in an endowment that pays them off and gives them
+[00:34:37] privileged access to the units of the coin, for instance.
+[00:34:40] So, you know, we call people that have privileged access to the money
+[00:34:45] spigot Cantillon insiders, which is there is this economist that pointed
+[00:34:50] out that as you know, I think Richard Cantillon that as money enters
+[00:34:55] the economy has an uneven flow, right?
+[00:34:58] So you see this in last last decade or so before that to the consequence
+[00:35:04] of money printing in this country is people that own financial assets
+[00:35:07] made a lot of money and people that didn't didn't.
+[00:35:10] So you see that Cantillon insider Cantillon outsider effect and it's
+[00:35:15] the same with a cryptocurrency in many other alternative cryptocurrencies
+[00:35:20] that do have these corporate entities or these leaders and CEOs.
+[00:35:24] They're able to make specific decisions regarding the protocol and the
+[00:35:29] currency of the asset the benefit themselves the cronies, etc.
+[00:35:33] And that's not a good feature to have.
+[00:35:35] I mean, it does grant you, you know, the ability to orchestrate decisions
+[00:35:41] in a faster and more efficient way.
+[00:35:43] But long term what you're trying to optimize for if you're creating
+[00:35:47] a money is monetary credibility and soundness so you don't really
+[00:35:52] want it changing all that often and you don't want to have the
+[00:35:55] appearance of you know, these elites that are engaging in rent
+[00:35:59] seeking or anything like that.
+[00:36:01] So there's definitely people that are influential in Bitcoin this
+[00:36:04] core developers that people listen to because it's I would say
+[00:36:07] meritocracy largely and they're sort of self appointed high priest
+[00:36:11] of the protocol.
+[00:36:12] I write a lot about Bitcoin people listen to me but is a completely
+[00:36:16] free market of ideas, right?
+[00:36:18] I don't have any authority within Bitcoin whatsoever.
+[00:36:21] I'm just a scribbler, you know, so was Aristotle and Socrates and Nietzsche.
+[00:36:30] Okay, at the high level, technically, how does Bitcoin work?
+[00:36:36] Is there interesting things you could say?
+[00:36:38] Like what are miners?
+[00:36:39] What are nodes, full nodes?
+[00:36:41] What are blocks?
+[00:36:42] What's proof of work?
+[00:36:44] Is there a nice way to wrap up a clean explanation of the protocol?
+[00:36:50] Oh man, that could be a whole, that could be another five hours.
+[00:36:54] Is there interesting because I'd love to talk to you about block
+[00:36:58] size wars and sort of the politics psychology, the principles
+[00:37:02] around that, but sort of building up to that.
+[00:37:04] It'd be nice to talk about how the thing works.
+[00:37:06] That's fair.
+[00:37:07] I mean, and the block size wars are really fascinating discussion
+[00:37:12] of how governance debates intersect with technical features.
+[00:37:16] So I guess we can, yeah, so basically at the highest possible
+[00:37:23] level, Bitcoin is a globally shared.
+[00:37:26] It's really a replicated ledger that any participant that wants to
+[00:37:32] be an equal peer on that ledger, they want to maintain that ledger
+[00:37:37] and they want to stay up to date with the global state of the ledger.
+[00:37:40] And really any monetary system is just a ledger with physical
+[00:37:46] cash. We benefit from the physical instantiation of the money.
+[00:37:52] So the physics is the ledger.
+[00:37:54] The physics is a ledger, right?
+[00:37:55] Same with gold, right?
+[00:37:57] You can't just produce new units of gold.
+[00:37:59] So we trust that gold atoms are hard to create, although not
+[00:38:05] impossible, right?
+[00:38:06] You could find a bunch of protons and whatever is the adjacent
+[00:38:12] metal and create gold atoms would be expensive.
+[00:38:15] And the same with dollars, you know, we trust that it's hard to
+[00:38:18] counterfeit a dollar.
+[00:38:19] So we trust the physical analog world to help maintain the state
+[00:38:23] of that ledger with digital money, like, you know, the money in
+[00:38:28] your bank account, your checking account.
+[00:38:30] We basically trust our institutions or banking institutions to
+[00:38:34] keep a faithful record.
+[00:38:36] And then ultimately we trust the central bank to administer that
+[00:38:39] system. So there's kind of a handful of nodes.
+[00:38:42] In Bitcoin, we trust that the economic incentives of the system
+[00:38:46] are carefully poised, basically.
+[00:38:49] So we trust that the free market mining competition will lead to
+[00:38:54] the miners assembling transactions into blocks in a faithful and
+[00:38:58] correct way, and that we are going to converge on a global state
+[00:39:03] of the ledger continuously.
+[00:39:04] Which updates every 10 minutes or so with some variance.
+[00:39:08] And then the miners aren't the sole entities that control the
+[00:39:12] system. To really participate, if you are a merchant and you're
+[00:39:17] accepting Bitcoin, you really want to run your own full node and
+[00:39:20] check the whole history of transactions.
+[00:39:22] Sort of something like, I want to say, five to six hundred million
+[00:39:26] transactions that have ever occurred on Bitcoin.
+[00:39:28] So full node contains all the transactions ever transacted on
+[00:39:33] the Bitcoin blockchain.
+[00:39:34] And that's, I saw it's like 200 gigs or something like that.
+[00:39:39] Like 350, something like that.
+[00:39:41] It's doable on a regular consumer laptop and that is going to be
+[00:39:45] really key later on in the discussion.
+[00:39:47] But so, you know, that's really the ultimate trust models.
+[00:39:53] First of all, we trust that the miners that assemble transactions
+[00:39:55] into blocks and they are the archivists, you know, they inscribe
+[00:39:59] those transactions onto the ledger and they have an economic
+[00:40:03] incentive to sort of behave correctly because they're getting
+[00:40:06] paid in no units of Bitcoin.
+[00:40:07] That's part of it.
+[00:40:09] But then really you are also, you're not fully trusting them.
+[00:40:13] You're actually, if you want to run a node, you replay every
+[00:40:16] single transaction in the history of Bitcoin from the beginning
+[00:40:19] to the current day and you arrive at the present state that way.
+[00:40:23] So you don't really have to trust too many people or entities.
+[00:40:27] You can validate the correctness that all the rules have been
+[00:40:31] followed, that all the Bitcoins that were created were done so in
+[00:40:34] the valid way, that the inflation rate was adhered to and that
+[00:40:39] there's no covert inflation, you know, that if you're spending
+[00:40:44] 50 units of Bitcoin, you had that Bitcoin to spend in the first
+[00:40:49] place. So it's sort of delicately poised between node operators
+[00:40:54] who, you know, engage in this validity checking kind of anti
+[00:40:58] counterfeiting checking and then also the miners which are an
+[00:41:01] industrial entity and they basically produce block space and
+[00:41:06] assemble transactions in a box.
+[00:41:08] And everybody, so the miners are incentivized to not mess with
+[00:41:12] the system because they're getting value from the system.
+[00:41:15] So if they mess with it, it's going to decrease the value of
+[00:41:20] their physical work investment.
+[00:41:23] Yeah, so they have to incur a real physical cost to produce a
+[00:41:27] block, right?
+[00:41:28] So right now you get 6.25 Bitcoins in a block at a minimum
+[00:41:34] and then maybe some fees as well.
+[00:41:35] How hard is it to produce a block now?
+[00:41:38] Well, challenging.
+[00:41:39] I mean, you need, so 6.25 Bitcoins and a Bitcoin is worth
+[00:41:44] $55,000 or so.
+[00:41:46] So it's probably going to cost you about that amount to produce
+[00:41:50] it because it's a free market competition and miners have
+[00:41:54] very thin margins.
+[00:41:56] So it's like if I auction off a dollar, you would pay up to
+[00:42:00] $0.99 to buy that dollar from me.
+[00:42:02] Exactly what happens with miners.
+[00:42:05] They're, you know, basically competing for the right to obtain
+[00:42:10] new units of money.
+[00:42:11] So logically speaking, they would pay up to the value of that
+[00:42:15] money in order to earn it.
+[00:42:16] And for people who are not familiar, the process of mining is solving
+[00:42:21] a difficult cryptographic problem that's a computational problem.
+[00:42:25] I would say it's not like people sometimes represent it as like
+[00:42:28] a really challenging puzzle.
+[00:42:30] Like the individual puzzle is very simple.
+[00:42:32] Like you can do it with pen and paper if you wanted, you know,
+[00:42:35] like SHA256.
+[00:42:36] It's just that you're searching through the big mathematical
+[00:42:40] space to find the needle in the haystack.
+[00:42:42] You're just doing lots of iterations of a simple puzzle.
+[00:42:45] It's just brute force.
+[00:42:47] Hence, like the stability of the whole idea of the proof of work.
+[00:42:50] If there was a shortcut, it wouldn't work.
+[00:42:55] Exactly.
+[00:42:56] So let's hope nobody solves SHA256.
+[00:42:59] Yeah, there's a lot of discussions from the quantum computing
+[00:43:03] space, but everybody I talked to, all my colleagues that work in
+[00:43:08] quantum computers say that we're quite a long way away from that
+[00:43:13] being an issue in cryptography and certainly an issue in cryptocurrency.
+[00:43:18] That should have been one of the sides on these dice.
+[00:43:22] It should have been quantum because I don't think it is.
+[00:43:25] I forgot to put it on this edition.
+[00:43:26] People should check out Scott Aaronson.
+[00:43:28] There's a lot of people that are kind of selling quantum snake
+[00:43:36] oil, so you should be very careful.
+[00:43:38] I think it is a really exciting space that might change the
+[00:43:43] world in the next decade or hundred, couple hundred years, especially
+[00:43:49] for simulating quantum mechanical systems, but in quantum machine
+[00:43:53] learning, people should check out TensorFlow quantum.
+[00:43:56] It's a nice way to sort of educate yourself about the space.
+[00:43:59] And actually, if you're pragmatically minded to, you know, through
+[00:44:05] software engineering, explore how you simulate quantum circuits, how
+[00:44:09] you run machine learning on those quantum circuits.
+[00:44:11] The main point that Scott makes, Scott Aaronson, people should check
+[00:44:15] out his blog too, is that like, there's not yet a single machine
+[00:44:21] learning application that doesn't do almost as well in a classical
+[00:44:25] computer. So it doesn't like, yes, the dream is somehow quantum
+[00:44:31] computers will change the nature of artificial intelligence, but
+[00:44:35] there's yet to be an actual algorithm or problem set or data set
+[00:44:42] where that would be the case.
+[00:44:44] So skepticism is good in this space.
+[00:44:47] Anyway, that said, so you kind of explained how Bitcoin works.
+[00:44:53] You also wrote a blog post recently, giving a shout out to the
+[00:44:58] new book, The Block Size Wars.
+[00:45:00] What is a block size?
+[00:45:03] What are the block size wars?
+[00:45:05] It's history, it's importance, it's philosophical foundations.
+[00:45:10] Yeah, I mean, Bitcoin, at this point, we have our own civil wars,
+[00:45:15] if you're wondering about how politically intense it gets.
+[00:45:19] It's currently not hot, it's cold.
+[00:45:21] Oh yeah, we're in a detente right now.
+[00:45:23] There's no tanks or missiles, at least not yet, hopefully.
+[00:45:28] It can get a little violent, I guess.
+[00:45:31] I think one of the Bitcoin core developers or one of the participants
+[00:45:35] in the war got swatted at one point.
+[00:45:37] What swatted means?
+[00:45:39] When someone does a fake phone call saying that you're holding
+[00:45:43] someone hostage at your house and the SWAT team goes,
+[00:45:46] it's pretty scary.
+[00:45:48] Internet warfare tactic, yeah.
+[00:45:51] But the block size war, I would say, effectively ended, although
+[00:45:56] we're definitely going to have more civil wars in Bitcoin, for sure.
+[00:46:00] But basically, the core argument was a technical one on its surface,
+[00:46:05] but a very deep political one at its core.
+[00:46:09] The technical question is, how many megabytes should be
+[00:46:13] in each successive block?
+[00:46:15] So, Satoshi basically installed a limit of one megabyte per block.
+[00:46:20] So, we should backtrack.
+[00:46:22] There was no limit in the beginning, and it seems like Satoshi,
+[00:46:26] what is this, 2000, the war started in what, 2017 or something like that?
+[00:46:32] I don't know.
+[00:46:33] 2015 was when the battle cries began.
+[00:46:38] What was the first battle in the Civil War?
+[00:46:40] I don't remember.
+[00:46:41] But, Satoshi, I don't know if you can comment on it.
+[00:46:45] Why did Satoshi set the limit to one megabyte all of a sudden,
+[00:46:49] almost secretively, and in the beginning, there was no limit whatsoever?
+[00:46:55] Yeah, I mean, we can get into, and people have spent thousands of hours
+[00:46:58] poring over Satoshi's writings to find which side Satoshi was on,
+[00:47:03] and you can find, like any textual exegesis, you can find evidence
+[00:47:08] for either side, right?
+[00:47:10] But, yeah, I mean, effectively, when Bitcoin was launched,
+[00:47:13] there was a block size, because if you made a block over a certain size
+[00:47:17] with the first edition of the code, it would have crashed nodes.
+[00:47:22] But then, yeah, in 2010, Satoshi added the one megabyte limit
+[00:47:25] in a covert way with no comments or anything, and that stuck, basically.
+[00:47:31] And then Bitcoin blocks filled up, and people that had been socialized
+[00:47:37] into this vision of Bitcoin as an effectively free transactional network
+[00:47:41] were like, why pay a transaction fee if you're not at congestion?
+[00:47:45] If the block isn't full, the miner will mine your transaction for free, right?
+[00:47:50] And people that had been brought up in that status quo from 2009
+[00:47:56] to kind of 2015, they noticed the block started to fill up,
+[00:48:00] and they're like, okay, well, let's just remove this arbitrary limit, right?
+[00:48:03] What could possibly be the harm?
+[00:48:05] And then a whole other faction said, no, you need to cap the data
+[00:48:11] throughput of the system, because if you increase it,
+[00:48:15] it's going to be highly exclusionary, and ultimately, regular folks
+[00:48:19] are not going to be able to run a full node.
+[00:48:21] So there's a fixed number, there's a fixed frequency of blocks,
+[00:48:26] and so if you want to increase the number of transactions per second,
+[00:48:30] you want to increase the size of the block.
+[00:48:32] So huge blocks allow you to shove in a lot of transactions.
+[00:48:36] Small blocks don't, so that's what you mean like constraining the system.
+[00:48:40] So what's the benefit of a small block size where transactions,
+[00:48:46] you can squeeze in only a small number of transactions,
+[00:48:50] and what's the benefit of a huge block size where you can squeeze in
+[00:48:53] a lot of transactions?
+[00:48:55] Well, it really comes down to the way that you think about the system.
+[00:48:58] So a lot of people wanted Bitcoin to be Visa scale,
+[00:49:02] so to have blocks sufficiently large that you could accommodate
+[00:49:06] a Visa level scale of transactions.
+[00:49:10] Which is many orders of magnitude more transactions.
+[00:49:13] That's right, I mean, preposterously larger in terms of data throughput.
+[00:49:17] Then, you know, Bitcoin offers up, or at least it used to,
+[00:49:21] 144 megabytes of space per day, and your average transaction is 350 bytes.
+[00:49:26] So, you know, you could, at a push, do four or five hundred thousand
+[00:49:31] transactions a day, which is not many.
+[00:49:34] So if you wanted to get to Visa scale, you'd have to increase blocks
+[00:49:38] obnoxiously large.
+[00:49:41] The small blockers claimed that this would overwhelm the ability
+[00:49:45] of any regular person to ingest that data and stay current
+[00:49:49] at the state of the ledger, to replay all those transactions
+[00:49:54] to ensure that the protocol rules were valid.
+[00:49:57] So basically, the small blocker contention is that you eliminate
+[00:50:01] the trustlessness of the system by pushing a ton of data
+[00:50:05] through the system, because only one or two industrial heavy duty
+[00:50:09] nodes would ever be able to run the protocol at that point.
+[00:50:14] So, by the way, in the Civil War, the two sides, as you're calling them,
+[00:50:18] the small blocker and the big blocker sides.
+[00:50:23] And so that takes us back to the thing that you mentioned,
+[00:50:27] that a regular computer could be a node.
+[00:50:30] And with big blocks, that's no longer going to be the case.
+[00:50:36] So just the number of transactions is going to blow up the size
+[00:50:41] of the blockchain that every full node has to store.
+[00:50:45] And so then, as opposed to a regular mom and pop type of node,
+[00:50:50] you're going to have to have data centers.
+[00:50:53] So they're going to have to be owned by large organizations.
+[00:50:56] There's going to have to be very few of them.
+[00:50:58] And that's how you centralize the control over this whole operation.
+[00:51:03] So the big blocker, yes, it allows you to be Visa
+[00:51:08] and do a huge number of transactions, but it becomes centralized.
+[00:51:12] And then the small blocker is, you cannot actually do kind of
+[00:51:16] merchant style transactions, but you get the decentralized benefit.
+[00:51:21] Well, I don't even think the big blocker approach would allow you
+[00:51:24] to be Visa, frankly, because there's effectively one node
+[00:51:28] in the Visa network, right?
+[00:51:30] So you don't really need to maintain this peer to peer architecture at all.
+[00:51:34] And the amount of data you'd have to push through the network
+[00:51:38] to reach Visa scale is a really preposterous amount.
+[00:51:41] And we have now evidence for what happens when you try and scale up
+[00:51:46] as a blockchain and do 10 million transactions a day,
+[00:51:49] which is still not Visa scale, right?
+[00:51:51] I've seen what it's like to operate those nodes, and it's not pretty.
+[00:51:58] So there are totally genuine computer science physical limits,
+[00:52:04] because it's a broadcast network.
+[00:52:07] Everyone has to be aware of every transaction.
+[00:52:10] And that model, which gives you the trustlessness, the nice guarantees
+[00:52:15] where everyone's an equal peer on the network, everyone has audited
+[00:52:18] the full history of the transactions, that model falls apart under stress.
+[00:52:23] So the small blocker vision is that ultimately you would scale
+[00:52:29] in a layered approach, with the base layer transactions
+[00:52:32] being settlement style transactions, and payments happening
+[00:52:36] at the other layers, basically.
+[00:52:38] Is that universally agreed upon, or to a large degree agreed upon
+[00:52:43] that the small blockers have won in this debate?
+[00:52:47] Where would you put the current state of affairs?
+[00:52:51] There was a wave of competing Bitcoin implementations,
+[00:52:54] starting in 2015 with Bitcoin XT.
+[00:52:57] Actually Gavin Andresen, who was the guy that Satoshi handed the reins to
+[00:53:02] when Satoshi left, Gavin supported this large block proposal.
+[00:53:07] And so that didn't achieve consensus, and then there was Bitcoin Unlimited.
+[00:53:13] And then later on, there was a genuine hard fork,
+[00:53:18] where the large blockers couldn't push through their proposals
+[00:53:23] on Bitcoin itself, so they just created a competing version of Bitcoin.
+[00:53:27] So by the way, maybe you can comment on, but sort of hard fork
+[00:53:30] versus a soft fork, a hard fork is when it's no longer compatible.
+[00:53:35] What's the right way to put it?
+[00:53:37] They can't operate on the same blockchain, with the same protocol.
+[00:53:41] Yeah, so there's a few ways to define them, and it gets controversial as well.
+[00:53:47] One way to define it as a hard fork is an expansion of protocol rules,
+[00:53:54] and a soft fork is a shrinking of protocol rules.
+[00:53:57] That's an interesting way to find it.
+[00:53:59] It's not very intuitive, so I don't like that way.
+[00:54:02] Another way is that a hard fork is backwards incompatible,
+[00:54:06] whereas a soft fork is, in theory, backwards compatible.
+[00:54:09] So in August 2017, basically the large blockers had had enough,
+[00:54:15] and they said, we're going to hard fork Bitcoin,
+[00:54:18] we're going to create a clone, an alternative version of Bitcoin,
+[00:54:22] which has a shared history as Bitcoin itself,
+[00:54:27] but you completely fork it and you create a new future.
+[00:54:31] But everybody that had a balance on Bitcoin at the time
+[00:54:35] also had a balance on the alternative coin, Bitcoin Cash.
+[00:54:39] That's what it's called, Bitcoin Cash is the hard fork.
+[00:54:43] That was one of them, there were more actually.
+[00:54:45] What the heck is Bitcoin Satoshi's vision BSV, Bitcoin SV?
+[00:54:50] So this is all talking about increasing the max,
+[00:54:53] the limit of the block size more and more and more.
+[00:54:56] Yeah, that was one of the changes they wanted to push through.
+[00:54:59] But BSV was a fork of Bitcoin Cash.
+[00:55:02] Hard fork of Bitcoin Cash.
+[00:55:04] Yeah, so now there's multiple big blocker blockchains floating around.
+[00:55:09] What are your thoughts about them?
+[00:55:11] These are pretty popular, sorry to interrupt.
+[00:55:14] Are they popular?
+[00:55:15] I mean, if you look at the metrics, they're not.
+[00:55:17] And they don't trade,
+[00:55:19] I think each trade below 1% of the value of Bitcoin itself.
+[00:55:23] I see, so measuring popularity is like how much they actually,
+[00:55:26] oh, value of the frequency of trade.
+[00:55:29] Oh, no, no, I mean, they do like a fair number of transactions,
+[00:55:32] but there's no way to know that that is genuine or just contrived.
+[00:55:37] So ultimately, the true measure I think in my mind is just where the market
+[00:55:42] prices these protocols relative to Bitcoin,
+[00:55:46] because that's like a prediction market.
+[00:55:48] If Bitcoin Cash was being priced at 50% of Bitcoin,
+[00:55:52] you could say the market has given it a 50% chance of unseating Bitcoin, right?
+[00:55:58] But both Bitcoin Cash and Bitcoin SV,
+[00:56:01] which was a hard fork from Bitcoin Cash itself,
+[00:56:04] are well, I believe at this point, well below 1% of the value of Bitcoin.
+[00:56:08] And in like the ranking of different cryptocurrencies,
+[00:56:12] what is it, Bitcoin, Ethereum?
+[00:56:14] Is Ethereum in value second?
+[00:56:17] Yes, number two.
+[00:56:18] And then Bitcoin Cash is in the top five, right?
+[00:56:21] But it's just a fast drop off?
+[00:56:23] You know, I haven't checked lately, but I think it's reached kind of morbidity.
+[00:56:27] You know, it doesn't really have much traction.
+[00:56:30] The blocks aren't full.
+[00:56:32] So the whole value proposition was, you know,
+[00:56:34] we will get all this merchant adoption if we increase the block size.
+[00:56:38] That just didn't materialize.
+[00:56:40] In my view, they had a flawed vision of how adoption works
+[00:56:44] and what blockchain should optimize for.
+[00:56:48] Maybe you get a Bitcoin Cash supporter on the show,
+[00:56:51] they'll give you a different answer.
+[00:56:53] But yeah, full disclosure, you know, I have my sympathies.
+[00:56:55] And I think the small blockers won that skirmish for sure.
+[00:56:59] So at this time, there's no merchant adoption and so on.
+[00:57:02] So it's kind of its vision, the whole reason for existence,
+[00:57:06] at least for now, hasn't materialized.
+[00:57:08] And so that's an indication as possible that, well,
+[00:57:13] it's a sign that perhaps that's the wrong way to accomplish the scalability.
+[00:57:18] Well, you know, first of all,
+[00:57:20] I think the layered scaling model is definitely, definitely correct.
+[00:57:24] I mean, that's absolutely the way these things have to work,
+[00:57:27] given the constraints of blockchains.
+[00:57:29] What is the layered scaling model?
+[00:57:32] It's really how all payment systems scale, blockchain or otherwise.
+[00:57:36] And I think a lot of people don't understand this,
+[00:57:38] is that there is no equivalent to scaling of the base layer
+[00:57:43] in the regular payment space.
+[00:57:45] That totally doesn't happen.
+[00:57:47] All of them are built on layers.
+[00:57:48] So Visa is like the fifth layer in the payment stack
+[00:57:52] that ultimately depends on these utility scale settlement systems,
+[00:57:55] like Fedwire, CHIPS, ACH, basically interbank settlement systems.
+[00:58:01] So you've got these slow moving but high assurance settlement systems.
+[00:58:07] Fedwire is probably the number one, you know, like when you send a wire,
+[00:58:11] that's using the Fedwire system typically.
+[00:58:13] On top of that, you know, you have banks and then you have payment processors,
+[00:58:18] and then you build up these layers and layers and layers,
+[00:58:21] and then you have these fast payments, you know, Venmo PayPal,
+[00:58:24] credit, debit, Visa, you name it.
+[00:58:27] Those payments are not final when they occur.
+[00:58:30] You know, a credit card transaction will not be final for 90 to 120 days.
+[00:58:36] So you've decoupled the payment, the financial message, and the settlement.
+[00:58:42] Those are distinct concepts.
+[00:58:43] And the settlement happens on a deferred basis.
+[00:58:46] So that's how you get scalability, is you have lots and lots of messages,
+[00:58:51] but they don't settle for a long time.
+[00:58:54] They might settle on a net basis, on an end of day basis.
+[00:58:58] But so that's really how it works.
+[00:59:00] And then you have Fedwire where your average transaction is in the millions of dollars,
+[00:59:04] and there's only a few hundred thousand transactions a day.
+[00:59:07] It's sort of an interbank settlement network.
+[00:59:09] So that's my vision for how I think Bitcoin will develop too.
+[00:59:15] Bitcoin itself on the base layer is the slow moving high assurance final settlement network,
+[00:59:20] where if you're sending money to the other side of the globe to someone you don't trust,
+[00:59:25] where you want that payment to be final in a short period of time,
+[00:59:29] and both counterparties know it's final, then you would use that.
+[00:59:33] But if you wanted to buy coffee, you could do it on a second layer.
+[00:59:37] Lightning would be one way.
+[00:59:39] There's a bunch of side chains now.
+[00:59:41] Or you could use a more centralized solution if you wanted.
+[00:59:46] It's kind of a profound idea that in the space of transactions,
+[00:59:50] when you're buying coffee or buying anything really from a merchant
+[00:59:53] or exchanging goods and all those kinds of things,
+[00:59:57] that most of the time, like basic honest behavior, human behavior,
+[01:00:04] which it does appear that most of our societies is based on the fact that we're all,
+[01:00:09] most of us are honest, is like stuff is not going to go wrong when you do the transaction.
+[01:00:15] And you only need like the base layer, whether it's Bitcoin,
+[01:00:19] whether it's, I forget the terms you use for the credit card version,
+[01:00:24] but you need that just to verify, just to like resolve any disagreements or shady shit.
+[01:00:33] Yeah.
+[01:00:34] And that's a really rare occurrence.
+[01:00:37] So it's okay for that to be handled in a small block debate,
+[01:00:43] handled at a rate that's much, much lower than the rate of the transactions.
+[01:00:48] That's a really interesting idea that when we spend money,
+[01:00:52] we didn't actually exchange the money most of the time.
+[01:00:57] Yeah, most of the time you're not getting final settlement when you do a transaction.
+[01:01:01] And oftentimes that causes, there's pluses and minuses on the plus side of huge efficiency
+[01:01:08] if you use a credit network like Visa, but it's in the name credit, right?
+[01:01:12] Visa is extending you credit, right?
+[01:01:15] They're kind of guaranteeing your reputation to the merchant.
+[01:01:18] But fraud happens all the time, right?
+[01:01:20] There's always fraud because you have this reversibility, right?
+[01:01:25] And so you can engage in fraud against the merchant.
+[01:01:30] If you have a final settlement, there's no possibility for fraud.
+[01:01:34] So that's one reason merchants kind of like accepting Bitcoin
+[01:01:37] because once you receive an inbound Bitcoin payment and you deliver some good or service,
+[01:01:44] that payment can't be reversed.
+[01:01:46] But frankly, most of the transactions we undertake on a daily basis
+[01:01:52] do not require the strong assurances of final settlement.
+[01:01:56] There's one exception, which is physical cash.
+[01:01:58] With physical cash or the open dime, a cash like product,
+[01:02:02] you actually are getting final settlement.
+[01:02:05] But most online banking transactions, most P2P digital wallet transactions
+[01:02:14] in the dollar system, they're not really final at all.
+[01:02:18] You mentioned Lightning, Lightning Network.
+[01:02:21] What is it? What are your thoughts on it?
+[01:02:24] And what are your thoughts about any kind of alternatives?
+[01:02:27] So Lightning is one potential payment solution built on top of Bitcoin
+[01:02:34] where you have different assurances, different transactional assurances,
+[01:02:38] but ultimately it's very proximate to the base layer.
+[01:02:41] So if something goes wrong, you can always basically settle to the base layer.
+[01:02:44] Just layer two.
+[01:02:45] Yeah, layer two, you could say.
+[01:02:48] And basically the intuition is it's kind of like opening a bar tab.
+[01:02:52] So you go to the bar and you might drink a dozen beers over the course of the night,
+[01:02:57] maybe half a dozen.
+[01:03:00] And well, I guess nobody goes to the bar these days,
+[01:03:02] but let's say you did.
+[01:03:05] You open a tab and at the end of the night you settle up once.
+[01:03:09] You're not necessarily paying each time you get another beer.
+[01:03:14] So it's the same idea.
+[01:03:15] You're opening a channel, an ongoing relationship with your counterparty.
+[01:03:19] And so Lightning has you open a channel with the counterparty
+[01:03:22] and you're sort of sending back and forth these cryptographic commitments saying,
+[01:03:26] you know, I agree to send you some Bitcoin,
+[01:03:29] but you don't necessarily settle each time you make a transaction.
+[01:03:31] So you can do hundreds of thousands of transactions in a channel.
+[01:03:35] The other thing Lightning proposes is saying, okay, well,
+[01:03:38] now that we have channels established,
+[01:03:41] what if we interlocked a number of channels together?
+[01:03:44] So if you and I have a channel and, you know, me and my buddy have a channel,
+[01:03:48] my buddy can now pay you because you have a relationship through me basically.
+[01:03:53] And so Lightning is this network, this overlay network that sits on top of Bitcoin
+[01:03:58] and allows people to transact in a much faster and less frictional way
+[01:04:03] without the need for Bitcoin's kind of slow periodic settlement,
+[01:04:08] assuming that everything sort of goes well.
+[01:04:12] Do you see any downsides to this?
+[01:04:14] Like, have you seen flaws in the whole system from a security perspective,
+[01:04:17] from a scaling perspective, any of that?
+[01:04:20] Or is Lightning working well?
+[01:04:23] It works.
+[01:04:24] I use it.
+[01:04:25] When I initially sold those dice, I sold them on Lightning.
+[01:04:29] I was one of the first merchants to use Lightning back in the day,
+[01:04:33] the first edition of the dice.
+[01:04:35] So people could buy these dice somewhere?
+[01:04:37] Well, they used to be able to.
+[01:04:39] I haven't made a new edition recently.
+[01:04:41] They're very scarce and very special.
+[01:04:43] They're like physical NFTs.
+[01:04:45] Physical NFTs.
+[01:04:47] Yeah.
+[01:04:48] I mean, the flaw with Lightning is really that you, you know,
+[01:04:51] and this can be remedied in a number of ways,
+[01:04:53] but you have to kind of prefund these channels.
+[01:04:55] So it's a weird concept to have to inject liquidity into a channel
+[01:04:59] in order to accept a payment, you know.
+[01:05:02] So I'm sure those user experience problems can be solved,
+[01:05:06] but it's still in a state of relative immaturity.
+[01:05:10] So we'll see.
+[01:05:12] In terms of other ideas that are sidechains or soft forks of Bitcoin,
+[01:05:18] you've mentioned something about Schnorr and Taproot.
+[01:05:22] What are your thoughts about this update to Bitcoin
+[01:05:25] in terms of its promise to improve privacy and scaling and so on?
+[01:05:30] And what other things are you interested, excited about
+[01:05:33] in terms of the development of Bitcoin?
+[01:05:36] Well, Schnorr and Taproot,
+[01:05:38] that's the first new protocol upgrade since SegWit in 2017,
+[01:05:43] which was what laid the groundwork for Lightning to be developed, basically.
+[01:05:49] Schnorr and Taproot is really the first protocol change
+[01:05:52] in three, almost four years now.
+[01:05:55] So we're very excited about it.
+[01:06:00] I mean, is there something interesting to say technically
+[01:06:03] about what are the things it's actually going to improve?
+[01:06:06] And maybe on the politics side,
+[01:06:10] bringing a protocol change on Bitcoin,
+[01:06:15] what does that actually involve?
+[01:06:17] Yeah, I mean, it's a huge deal because the last time
+[01:06:19] we tried to make a change to the protocol,
+[01:06:21] we had a whole civil war over it,
+[01:06:23] and it was incredibly difficult to get SegWit activated in 2017.
+[01:06:28] And it took all this brinksmanship and threats
+[01:06:31] and all these campaigns, and it was this whole thing.
+[01:06:35] Luckily, I think things have quieted down
+[01:06:37] and there's much more consensus that Schnorr and Taproot
+[01:06:39] is a good change to Bitcoin, and everyone generally supports it.
+[01:06:43] But everyone kind of has PTSD over the last time.
+[01:06:46] When we tried to change Bitcoin.
+[01:06:48] And so we're sort of really dithering
+[01:06:50] over how we actually want to implement it.
+[01:06:52] So it's taking forever because we're trying to set the protocol
+[01:06:56] for how do you change Bitcoin itself.
+[01:06:58] And all of our assumptions went out the window last time.
+[01:07:01] So we're trying to reset and decide what is a legitimate way
+[01:07:05] to institute a change to Bitcoin.
+[01:07:07] So that's actually the big question right now.
+[01:07:09] It's not, should we implement these changes?
+[01:07:11] We basically all agree that we should.
+[01:07:13] It's a meta question is, what's the valid way
+[01:07:16] to implement new changes to Bitcoin?
+[01:07:18] What's a way that is scalable in the long term
+[01:07:21] and will last and people will consider credible?
+[01:07:24] Even if this one isn't controversial at all.
+[01:07:26] So that's where we're at.
+[01:07:28] We're basically debating over how do we implement this change
+[01:07:31] that we all want.
+[01:07:33] To get a feeling of how slow Bitcoin governance is
+[01:07:36] and how deliberate it is,
+[01:07:38] everybody collectively wants the change.
+[01:07:40] But we haven't fully agreed on how we're going to put it into Bitcoin.
+[01:07:44] So it's a classic sort of Bitcoin situation.
+[01:07:47] But what it is, I mean, Schnorr is an alternative signature scheme.
+[01:07:51] I think it was encumbered by a patent.
+[01:07:53] And it had only just been unencumbered
+[01:07:57] when Satoshi created Bitcoin, I believe.
+[01:07:59] It's a better signature scheme than Elliptic Curves,
+[01:08:02] which is what, than ECDSA, which is what Bitcoin uses.
+[01:08:06] And so it's been long enough that we now trust it.
+[01:08:11] Kind of in cryptography, it's meant to be Lindy.
+[01:08:14] You want to test it over time,
+[01:08:17] and then it's considered safe to use.
+[01:08:19] So Schnorr has been around for long enough
+[01:08:21] that we've decided to rip out ECDSA and insert Schnorr,
+[01:08:25] which is just a different signature scheme,
+[01:08:27] which is more efficient.
+[01:08:29] And it has better properties.
+[01:08:31] Like if you want to do a multi signature transaction
+[01:08:33] where many people collectively sign
+[01:08:36] in order to permission a spend,
+[01:08:38] that would be more efficient in a bytes sense
+[01:08:42] than ECDSA, for instance.
+[01:08:44] So it's pretty incremental.
+[01:08:46] And then Taproot is all about having transactional conditions
+[01:08:53] that are sort of withheld from final entry onto the blockchain.
+[01:08:58] So it's kind of a way to have more private conditional transactions on Bitcoin.
+[01:09:07] So both of them, I would say, are incremental changes.
+[01:09:11] Is this an over exaggeration that Schnorr and Taproot
+[01:09:15] might improve privacy and scaling,
+[01:09:17] which is like at the high level things that people mention?
+[01:09:20] Is that just like a dramatic way of trying to frame
+[01:09:24] what's fundamentally an incremental improvement?
+[01:09:27] Yes, but incremental is the word, right?
+[01:09:29] We're not going to get an order of magnitude enhancement
+[01:09:32] to either privacy or scaling,
+[01:09:34] but we will get a considerable enhancement.
+[01:09:37] But privacy and scaling are actually two sides of the same coin
+[01:09:40] because you get more transactional privacy
+[01:09:42] by removing data from the ledger
+[01:09:45] so that there's less metadata for people to surveil and analyze.
+[01:09:49] And that's also how you scale
+[01:09:51] by compressing and being really space efficient with transactions.
+[01:09:56] And the more parsimonious you are,
+[01:09:58] the more economically dense each byte that everyone has to retain on the ledger is.
+[01:10:04] And so those are very closely allied concepts.
+[01:10:09] So do you mind if we go through some potential criticisms of Bitcoin?
+[01:10:16] Totally. I spent the last five years tackling these every day.
+[01:10:22] Are the dice the same?
+[01:10:24] Those two are the same, yeah. There are three editions.
+[01:10:26] So let's go with the dice.
+[01:10:31] Silk Road. What does that mean?
+[01:10:33] Silk Road. Classic. Classic situation.
+[01:10:36] So that was the darknet marketplace set up by Ross Albrecht
+[01:10:40] in the early days of Bitcoin.
+[01:10:42] That's one of the first killer apps for Bitcoin
+[01:10:45] was being the payments network behind this darknet marketplace
+[01:10:50] where you'd go to buy drugs and things.
+[01:10:53] And so that became associated with Bitcoin,
+[01:10:55] if you remember the press coverage from back then.
+[01:10:58] But over time that faded and it became less of a critique.
+[01:11:02] So like the critique is that Bitcoin is something you would use
+[01:11:06] for illegal activity, for drugs, for crimes, all those kinds of things,
+[01:11:10] as opposed to for any kind of legitimate transactions and merchant transactions.
+[01:11:15] And today Bitcoin settles $10 billion a day
+[01:11:18] and the vast, vast majority of it is completely legitimate.
+[01:11:22] It's just a useful alternative system.
+[01:11:25] But back then a huge fraction of all Bitcoin transactions
+[01:11:28] were related to the basically illicit marketplaces.
+[01:11:32] And if you're just tuning in, this incredible tall sighted guy
+[01:11:36] has 11 common criticisms of Bitcoin that Nick,
+[01:11:41] in a genius way, has put together.
+[01:11:44] Maybe you could do a couple more.
+[01:11:47] It was Satoshi something, Satoshi Coins.
+[01:11:52] Satoshi Coins, we touched on that earlier in the episode.
+[01:11:56] What if Satoshi returns and sells all of their coins?
+[01:12:01] So we don't know for sure how many coins Satoshi actually mined or produced
+[01:12:05] because there's a degree of probabilistic analysis that you would do.
+[01:12:10] There's a few thousand blocks that were mined by what we think is a single entity
+[01:12:17] in sort of 2009.
+[01:12:19] And so if you add them all up, you get to about a million.
+[01:12:21] So people think that Satoshi mined a million coins
+[01:12:24] and then they're worried that Satoshi would return
+[01:12:27] and market sell all the coins, thus crushing the price of Bitcoin.
+[01:12:33] So looking at some of these, no CEO, I think we touched on that.
+[01:12:39] We did, we see, we've already hit on the dice.
+[01:12:42] No merchants, that's no longer true.
+[01:12:49] There's a scalability one, and I think that one has addressed
+[01:12:53] the idea that you're mentioning with the block size debates
+[01:12:56] and the lightning network that by adding extra layers on top,
+[01:13:00] you can achieve scalability.
+[01:13:02] That's my vision, that's my theory.
+[01:13:06] And you can do it in a permissionless and a permissioned way.
+[01:13:09] Like Coinbase is a big Bitcoin exchange.
+[01:13:12] They provide scalability.
+[01:13:14] They're a financial institution.
+[01:13:16] You can settle up internally on their own database
+[01:13:19] and then periodically settle to Bitcoin.
+[01:13:22] So they do something like the lightning network internally,
+[01:13:26] something like this similar kind of mechanism.
+[01:13:28] Well, honestly, I'm not sure exactly how it works.
+[01:13:30] They might have that built in, but just generally speaking,
+[01:13:34] institutional scaling is a model for scaling, right?
+[01:13:38] Where you could have banks holding Bitcoin
+[01:13:40] and they issue notes against Bitcoin,
+[01:13:42] and those are your payments,
+[01:13:44] and then the base layer is the settlement layer.
+[01:13:48] I think that's what you're getting with the boiling oceans,
+[01:13:52] is this is like the impact on weather,
+[01:13:56] I suppose, on the environment.
+[01:13:58] So, you know, that is a concern that people have
+[01:14:02] in terms of like the proof of work requires
+[01:14:04] that there's a lot of computational resources being used
+[01:14:07] and that requires a lot of energy
+[01:14:09] and like some large percentage of the world's energy
+[01:14:13] is used to mine Bitcoin.
+[01:14:15] How would you respond to that criticism?
+[01:14:18] Yeah, I mean, that's been the loudest critique of Bitcoin
+[01:14:21] this year in the press.
+[01:14:22] This year, really?
+[01:14:23] Yeah, so, I mean, it's not like a new criticism,
+[01:14:26] but Bitcoin is consuming more energy than ever.
+[01:14:29] So, as the price rises, the electricity consumption rises,
+[01:14:34] and so we've heard renewed, you know, bellyaching over this,
+[01:14:40] for sure.
+[01:14:41] I mean, if you don't believe that Bitcoin is useful,
+[01:14:44] then you're inclined to think that all the energy consumption
+[01:14:47] is a waste.
+[01:14:48] So that's, you know, it's something that's sort of unrebuttable
+[01:14:53] if you fundamentally contest the validity of the Bitcoin system.
+[01:14:58] So if Bitcoin is like a thing that will take over,
+[01:15:04] it will become like the main mechanism of financial transactions
+[01:15:09] or transactions period in the world, then you say,
+[01:15:12] well, the cost of energy use is actually quite low
+[01:15:15] relative to the benefit it provides.
+[01:15:17] If you think it's not going to be,
+[01:15:19] if it's just a volatile way to make a little money in the short term,
+[01:15:25] then you see the energy use as really wasteful.
+[01:15:28] That's totally spurious, yeah.
+[01:15:30] So then there's no really response, I suppose.
+[01:15:34] That's, so I can totally, you know, get into the details
+[01:15:38] of Bitcoin's energy mix and things like that,
+[01:15:40] but that's like at a high level what the debate is.
+[01:15:43] It's this normative question, like, does Bitcoin have an entitlement
+[01:15:46] to consume any of the world's resources?
+[01:15:48] And that's actually where the debate should end much of the time
+[01:15:52] because a lot of people fundamentally dispute the validity
+[01:15:57] or usefulness of Bitcoin as a system.
+[01:16:00] And so, of course, they're going to consider the energy usage illegitimate.
+[01:16:04] Now, there's a lot of mitigating factors if you, you know,
+[01:16:08] think the Bitcoin is potentially a useful system,
+[01:16:11] which is Bitcoin consumes energy in a very peculiar way,
+[01:16:15] which virtually no other industry does,
+[01:16:18] which is that Bitcoin is a geography independent buyer of energy,
+[01:16:25] which is not how we humans typically consume energy.
+[01:16:29] Like, we need energy to be produced near to population centers,
+[01:16:33] and we need it to be produced at the, you know,
+[01:16:36] corresponding to the peaks and troughs of our consumption, right?
+[01:16:40] Because we have to 100% match the demand and the supply at all times, right?
+[01:16:44] Otherwise, we'd blackouts.
+[01:16:46] So, Bitcoin doesn't care about any of that.
+[01:16:50] It just buys energy on a constant basis.
+[01:16:54] And so, it's, you know, indifferent to where it's being produced.
+[01:16:57] And so, the consequence of all that is that Bitcoin will buy energy
+[01:17:02] that's otherwise being wasted, basically.
+[01:17:05] So, it will buy so called stranded energy assets
+[01:17:09] that would not make it to a population center.
+[01:17:11] And in fact, most energy produced is, ultimately,
+[01:17:16] does not sort of make it to, you know, your socket in your wall.
+[01:17:21] And so, this is why so much Bitcoin is mined in China, for instance.
+[01:17:26] It's not because, you know, Chinese industrialists had a special affinity for Bitcoin.
+[01:17:31] It's because the Chinese grid had a massive overabundance of energy,
+[01:17:36] and particularly in four provinces, Sichuan, Yunnan, Inner Mongolia,
+[01:17:40] and Xinjiang.
+[01:17:41] So, in those four provinces, those are all pretty distant
+[01:17:45] from major population centers.
+[01:17:47] So, because of that, you can't really transport the energy that easily.
+[01:17:51] And so, huge amounts of energy are curtailed
+[01:17:54] or basically wasted in all those provinces.
+[01:17:57] And so, miners set up shop there
+[01:17:59] because they could mine Bitcoin with the excess energy.
+[01:18:02] They could monetize this thing that otherwise was going to go to waste.
+[01:18:05] So, you know, there's things like that which, you know, I think mitigate the reality.
+[01:18:11] Bitcoin is not really rival with our consumption of electricity.
+[01:18:16] It's not depriving anyone of electricity.
+[01:18:18] It's mostly these stranded assets that are going into supporting the Bitcoin network.
+[01:18:24] So, maybe let's do a last one since you mentioned China.
+[01:18:28] This is China control.
+[01:18:29] So, if so much mining is happening in China,
+[01:18:32] how do we prevent nation states from controlling much of Bitcoin?
+[01:18:39] Yeah, that's the flip side of a large portion of the blocks being mined in China
+[01:18:44] due to this energy feature which I discussed,
+[01:18:46] which is that there's a lot of Chinese miners for sure.
+[01:18:50] Now, the question ultimately is,
+[01:18:53] what degree of control do miners have over the Bitcoin system?
+[01:18:57] And that was part of the block size debate.
+[01:19:01] I mean, the miners, when we implemented subgraded witness in 2017,
+[01:19:06] the miners just didn't want to do it.
+[01:19:09] Eventually, the users, the regular folks running nodes rebelled and basically said,
+[01:19:15] look, we're going to implement this whether or not you do it.
+[01:19:18] And it was a threat to the value of Bitcoin because if this threat had gone through,
+[01:19:22] it could have split Bitcoin and it would have been really messy.
+[01:19:25] So, the miners sort of capitulated.
+[01:19:27] So, I think the current consensus is that miners do not have unilateral control over Bitcoin
+[01:19:34] and that governance is more poised between people that run nodes, developers and miners.
+[01:19:39] It's sort of a triumvirate where neither of them has, you know, total control.
+[01:19:44] So, that's my current model for controlling Bitcoin.
+[01:19:48] I think if you asked a miner, they would tell you they didn't feel
+[01:19:52] that they had sort of unilateral control over Bitcoin either.
+[01:19:56] Almost as a thought experiment, can I ask you to think about if some of your predictions,
+[01:20:03] some of your analysis, some of your understanding of Bitcoin is wrong in the following sense
+[01:20:09] where it will not have the impact that you have a vision for it,
+[01:20:16] that you will not have the scale of impact and perhaps in terms of value will go to zero
+[01:20:21] to something very low and other cryptocurrency or other financial systems will overtake it.
+[01:20:25] What would be the reason for that in your mind?
+[01:20:29] Like, why might you be wrong?
+[01:20:32] If you look back at it in the future, what did you not understand about Bitcoin that will result in that?
+[01:20:41] Yeah, that's a great question.
+[01:20:43] I think for that to happen, one of two things would have to obtain,
+[01:20:48] one of two things would have to happen for Bitcoin to just be irrelevant basically.
+[01:20:53] Either central banks totally clean up their act and stop engaging in rampant money printing,
+[01:21:01] which I don't expect that to happen anytime soon.
+[01:21:04] I mean, it looks like we're normalizing this new regime of inflation, pro inflation,
+[01:21:09] just to remediate the debt issues we have.
+[01:21:12] So that would be one thing that would make Bitcoin cryptocurrency much less relevant
+[01:21:18] as if everyone becomes totally assured of the soundness of sovereign currencies basically,
+[01:21:25] namely the dollar, like the dollar being the main one.
+[01:21:29] It seems like we're going in completely opposite direction.
+[01:21:33] Most people seem to be noticing the stirrings of inflation in society.
+[01:21:37] You might have noticed that too.
+[01:21:39] It's showing up in commodity prices, lumber prices, in food, obviously in financial assets.
+[01:21:45] It'll show up in consumer prices generally soon.
+[01:21:49] So that would be one way for Bitcoin to basically become irrelevant
+[01:21:53] because it's a dialectical thing.
+[01:21:56] Bitcoin is held in opposition to the established monetary regime.
+[01:22:02] So if they completely reform themselves and the dollar becomes super sound once again
+[01:22:09] and the Fed stops tinkering the way they constantly do, then we wouldn't need cryptocurrency as much.
+[01:22:18] The other thing would be if a completely superior design for a new sort of state independent monetary system emerged.
+[01:22:28] But it's really hard to even imagine how that would come to emerge.
+[01:22:32] And there's good reasons to think that Bitcoin, the conditions of its launch were extremely favorable and hard to replicate.
+[01:22:42] Can you speak to some of those conditions, why it's a unique timing wise moment for Bitcoin to emerge?
+[01:22:50] Yeah. So obviously Bitcoin was born in the depths of the financial crisis, which gives it a nice historical element.
+[01:22:58] But that was kind of a coincidence.
+[01:23:00] Honestly, we know that Satoshi had been working on it earlier in 2017.
+[01:23:07] The really special thing about Bitcoin was that it was launched anonymously
+[01:23:12] by an entity that did not seek any glory or credit for what they did and apparently never monetized it at all.
+[01:23:19] So they never really moved any of their coins.
+[01:23:23] Satoshi sent one test transaction to Hal Finney, who is one of the earliest Bitcoiners.
+[01:23:29] Aside from that, as far as we know, Satoshi never spent any of their coins.
+[01:23:33] So you have this wonderful Promethean quality whereby it's almost self sacrificial.
+[01:23:39] I mean, it's like this borderline godlike figure in terms of their restraint finds this monetary technology
+[01:23:48] and releases it to the world and pays the price.
+[01:23:50] They never took advantage of their filthy lucre.
+[01:23:53] They never recognized any of the $50 billion that they made from Bitcoin.
+[01:24:00] And Satoshi also didn't assign themselves any privileged access to the coins.
+[01:24:06] Satoshi could have just written in the code, I own 10% of the coins.
+[01:24:11] But they didn't. They just mined in the open free market competition like everyone else.
+[01:24:15] It's just that Satoshi is an early miner to support the network, accumulate a lot of coins for sure.
+[01:24:21] But they didn't have any privileged special access.
+[01:24:24] So that's one thing that's extremely special about the launch is that we had a founder
+[01:24:29] that was truly committed to the monetary protocol and didn't seek either recognition or financial spoils.
+[01:24:36] And then also left. Satoshi left in 2010, 2011 and hasn't really been heard from since.
+[01:24:42] It's a very George Washington gangster move where he didn't want power and once he got power, he let go of it.
+[01:24:49] Precisely.
+[01:24:50] That was a key actually move. That was probably one of the most important moves at the founding of this country.
+[01:24:58] That's right. George Washington could have been a king, probably if he'd wanted.
+[01:25:02] And Satoshi could have been Jerome Powell if he'd wanted.
+[01:25:06] And Satoshi could have held on to power indefinitely but chose to leave.
+[01:25:11] The other thing is that Bitcoin circulated for a long period of time from January 2009 to about July 2010 without really having a financial value.
+[01:25:23] So there weren't really any marketplaces. It didn't have a value.
+[01:25:27] And so that gave it this really great distribution among a broad set of stakeholders.
+[01:25:33] And there were no venture funds or hedge funds trying to aggressively buy up all the supply back then.
+[01:25:40] Now when you have new cryptocurrencies launched, they're aggressively pre mined and some gigantic Silicon Valley venture fund is going to own 30% of it.
+[01:25:50] And so it's impossible to conceive of how that could become a global money because how could a Silicon Valley investment firm own 30% of the money supply?
+[01:26:02] That doesn't make sense. That's just so oligarchical. It's unbelievable.
+[01:26:07] So Bitcoin by contract is a very bottom up thing. It was the early enthusiasts, people that were really excited about the technology.
+[01:26:19] They're the ones that obtained those early coins.
+[01:26:22] And so there was a real element of fairness and just an organic nature to its launch, which would be incredibly hard to recapture today.
+[01:26:30] Let's say Satoshi came back and they said, OK, I made Bitcoin 2.0. I'm going to release it.
+[01:26:37] There would be the most aggressive land grab ever by gigantic pools of capital to sort of get favorable allocations of the new system.
+[01:26:48] Can Satoshi with Bitcoin 2.0 build in a resistance mechanism or a prevention mechanism for the land grab?
+[01:26:58] It would be hard to because if you have capital and resources, I mean, if it was a proof of work chain, you just have people that would invest a ton of money in mining, for instance.
+[01:27:07] But most new blockchains, cryptocurrencies are just sold, basically. They're issued in token offerings kind of thing.
+[01:27:16] So it's hard to enforce through the protocol the decentralization of control power.
+[01:27:22] It'd be challenging to and people have tried to do airdrops where they distribute coins to a large number of people.
+[01:27:29] Basically doesn't work. Most people don't care about the airdrop. So it's hard to have an equitable distribution.
+[01:27:36] I think the conditions of Bitcoin's launch were so lucky and favorable that they're very unlikely to be replicated.
+[01:27:43] So I do think it's going to be a real challenge to ever have a new competitor that's as decentralized, as leaderless, as dispersed, sort of distributed as Bitcoin is, has its credibility.
+[01:27:55] I don't know how you could overrule it on those important features.
+[01:27:59] What about Bitcoin's comparison to other current cryptocurrencies? So Bitcoin versus Ethereum, for example.
+[01:28:06] Why is it possible that Ethereum overtakes Bitcoin?
+[01:28:12] It's certainly possible. Yeah, I'm not ruling it out.
+[01:28:15] Ethereum leadership is sort of wise enough to understand that they shouldn't compete with Bitcoin on those most profound qualities.
+[01:28:26] Ethereum doesn't really aspire to be more sound from a monetary perspective than Bitcoin.
+[01:28:33] In fact, the Ethereum leadership are sort of constantly tweaking the monetary policy.
+[01:28:37] So they went for a completely different trade off.
+[01:28:41] They also don't compete to be as decentralized from a governance perspective, right?
+[01:28:47] Because there's leadership. There's an ETH foundation. There's a charismatic leader, Vitalik.
+[01:28:52] And Ethereum has this policy of hard forks. So in Bitcoin, hard forks are extremely rare.
+[01:28:59] In Ethereum, it's the default way to change things.
+[01:29:02] So it's a much more adaptive system and it changes more frequently.
+[01:29:06] But that also means that it's sort of they're incurring more risk when they introduce those changes.
+[01:29:11] There's much more complexity. So Ethereum is smart because they sort of understood Bitcoin as the top dog when it comes to a sound money, a digital gold type thing.
+[01:29:23] And they went for all of the different trade offs. They wanted to be more of a platform.
+[01:29:29] They wanted to have more complexity of the transactional layer.
+[01:29:32] They wanted to take on more risk in terms of changing the protocol. They wanted to change more quickly.
+[01:29:38] They wanted to make the monetary policy more mutable. So Ethereum takes that completely different tack.
+[01:29:46] Of course, you know, I'm not ruling out that it could take over Bitcoin from a market cap perspective.
+[01:29:51] It's just a very different system.
+[01:29:53] And I tend to think that Bitcoin is the most disruptive one because it's the most equipped to challenge sovereign currencies in the grand scheme.
+[01:30:03] Do you think they can coexist? So like in the future, do you see a world where, you know, Ethereum captures some large percent of the market but nevertheless the minority?
+[01:30:18] A hundred percent.
+[01:30:20] Bitcoin has already been tokenized and put onto Ethereum. Many units of Bitcoin, I think over a billion dollars worth.
+[01:30:28] So not only do they coexist, they are actually mutualistic. So they're like two creatures that have this, you know, it's like the rhino and like the bird that packs the parasites off the rhino's back or whatever.
+[01:30:43] Yeah. Right. So I don't know which is which in the analogy.
+[01:30:46] But yeah, I don't know who the parasites are.
+[01:30:51] Or, you know, the alligator and the teeth cleaning fish or whatever. Right. So, you know, I always wonder why the alligator doesn't just eat the fish, but I guess they're brushing its teeth basically.
+[01:31:02] So Ethereum is it gives you more transactional flexibility. There's much more experimentation happening there. It has this whole decentralized finance element.
+[01:31:14] There's a huge number of Bitcoins that circulate on the Ethereum protocol, right? Because Ethereum is open to other asset types, basically.
+[01:31:22] So I think that's actually accretive to both systems because Ethereum gets to have this good form of collateral Bitcoin on the system, which is good volatility characteristics.
+[01:31:34] And then it's a supply sink for Bitcoins, which are sort of now they're injected into this third party protocol. And that, I think, reduces the velocity of Bitcoin overall, and it's probably good for the valuation.
+[01:31:48] So you see it quite possibly could be a symbiotic relationship. That's really interesting.
+[01:31:53] I think so. I think so.
+[01:31:55] What are your thoughts about Vitalik, Buterin? What are your thoughts about some of the other figures in the space outside of Bitcoin?
+[01:32:07] I think Vitalik made some mistakes with Ethereum ultimately. Like, I disagree with some of the decisions that were made along the way.
+[01:32:15] Like, there's this infamous case of this bailout where 14% of Ether was lost in the smart contract, or really this smart contract that a lot of Ethereum leadership were sort of backing and supporting was hacked.
+[01:32:29] And then the foundation with Vitalik's support chose to make a change to the underlying protocol to undo the hack, right?
+[01:32:39] So to me, that was not the most prudent approach, because you're basically violating the core protocol rules in order to undo, you know, to bail out a specific contract, which has failed.
+[01:32:56] Granted, there was a lot of Ether in there. But I think that shook the credibility of the Ethereum system that happened back in 2016, I think.
+[01:33:05] That was one reason why I became disenchanted with Ethereum.
+[01:33:09] So basically, even if in that case that might fix an important problem that opens the door to centralized, like, manipulation of the protocol in the future.
+[01:33:22] Yeah, it basically demonstrates that there's certain elites at the protocol level that can exercise specific control over the system. And, you know, a lot of people have lost money in hacks on Ethereum, a lot of contracts have gone south, huge amount of value, but they didn't get a bailout.
+[01:33:42] And it was just when, you know, this specific contract called the DAO was hacked, that, you know, the leadership intervened.
+[01:33:53] And, you know, to their credit, they haven't had a significant intervention or bailout since then. But it did normalize the practice. And I think it weakened the social contract.
+[01:34:04] So I would prefer that you sort of bite the bullet in that situation, and you accept the failure of that contract.
+[01:34:12] There'll be a ballsy move to bite that bullet.
+[01:34:15] Yeah, I mean, and then you would have had like, what they thought was a malicious entity in control of a lot of coins.
+[01:34:21] I think the real reason they sort of felt that they had to undo it was because they'd always planned to move to this proof of stake world, where your political control over the system is a function of your wealth in the system.
+[01:34:34] And they didn't want this attacker, which would have inherited all this significant wealth, to have influence over that future proof of stake version. That's sort of my theory.
+[01:34:46] Yeah, I mean, that makes sense. It kind of reminds me of the bailout of car companies. You know, this is difficult. There's a lot of people that criticize the bailout of these large companies, you know.
+[01:35:01] Yeah, creative destruction. I mean, I was critical of the bailouts that happened during COVID. I mean, I generally think that it's healthier for society for bad firms that aren't making money to fail or be reorganized under the various forms of bankruptcy.
+[01:35:19] And you saw what happens. You see the, you know, the corporate sector in Japan in the 90s, there was this like slow motion insolvency where basically firms weren't allowed to fail.
+[01:35:32] And the Japanese corporate sector lost competitiveness because bad firms did not fail. And so, you know, the process of actual capitalism for the market clearing didn't occur.
+[01:35:44] So I'm always in support of, you know, of the free market being allowed to clear for non profitable firms to fail.
+[01:35:53] It's complicated, man, because creative destruction seems to be in the long term a positive. But human civilization is such that short term pain has real impact on people, you know.
+[01:36:10] Yeah, policymakers don't ever want to incur that short term pain because they have a short term outlook and term limits often.
+[01:36:19] And also just it's short term pain. Forget policymakers, forget politicians. It sucks to lose a job for an individual.
+[01:36:29] You know, you could say the company, you know, creative destruction of a company means the company was inefficient and that's going to have a ripple effect of teaching everybody else what an efficient operation looks like.
+[01:36:41] But like there's jobs that are being lost. There's families that have to suffer because of that.
+[01:36:46] I mean, that's the tension we live in society is having a basic safety net for our world because there's a level beyond which, like if through creative destruction,
+[01:37:01] you have some percent of the population that dips below a certain level that you would call like suffering.
+[01:37:08] We don't want that. And that's a difficult thing to live with. Like, yes, in the long term, you want inefficiency to be destroyed and efficiency to be rewarded.
+[01:37:21] But there does seem to be a base level of like quality of life that we want to uphold. That's a difficult thing to think about.
+[01:37:29] I think about that a lot. There's a doctor called Paul Farmer that, you know, there's like in Haiti or in Africa, there's a child who's dying.
+[01:37:41] And as a doctor, you want to give everything you have, all the money you have to save that one child. And you do, actually.
+[01:37:52] But that's a very human action. It's not a rational action from a game theoretic perspective because there's no way you can take that action for every child who is suffering.
+[01:38:07] But there's something deeply human about doing that for that one particular child. In that same sense, creative destruction is an economic principle.
+[01:38:16] But it's not necessarily that same kind of human principle. And there's a tension there.
+[01:38:23] I see it. I mean, I think that's the issue with modern central banking, really, is that the central bank always has an incentive to lower interest rates.
+[01:38:34] And they've been doing that from the 70s towards today on this, you know, well, 80s, really, on this slow march down. Because whenever there was a hint of a crisis in the economy or financial asset prices started to fall, their reaction is, okay, we'll inject more capital into the economy, we'll save it.
+[01:38:52] But my view is that these palliative short term measures cause the buildup of a huge amount of fragility in the long term. And then the ultimate collapse is much worse than the counterfactual situation where you raised interest rates, you took your medicine, and the economy was healthier.
+[01:39:11] So and that's sort of, that's why, you know, people like Ray Dalio point out that you have these long term debt cycles. And we're sort of at the end of one now, is because we couldn't take our medicine, we couldn't, you know, let interest rates clear, we constantly wanted to ward off any difficulty, and we didn't ever want to de leverage truly.
+[01:39:34] And then when the when the debt crisis happens, and it hits, it's, you know, horrendously bad.
+[01:39:41] So do you think Bitcoin might reach a million dollars in value? It's, it's having a current resurgence, a crazy one in 2021, in the recent months of over 60,000, I guess it is now. Do you think it's possible it goes over 100,000? Do you think it's possible it goes to a million?
+[01:40:03] You can't rule anything out with Bitcoin. So I mean, I'm not, you know, wanting to put price targets on it. But one way it could reach a million dollars is Bitcoin's value stays unchanged in real terms.
+[01:40:15] And the dollar depreciates. Not that I expect hyperinflation. But yeah, I mean, like Bitcoin is worth about one 10th, slightly under one 10th the value of all the gold in the world. And, you know, gold is worth 10 trillion, 11 trillion dollars in the aggregate. Do I think Bitcoin can be more culturally and economically salient than gold in two decades time? 100%. Bitcoin was unknown.
+[01:40:44] 12 years ago, and today 100 million people worldwide own Bitcoin. So just extrapolate that what is the level of penetration you think we'll get 500 million a billion? You know, you can easily tune these adoption curves, however you like. I don't think it's done, you know, monetizing and being adopted globally.
+[01:41:07] You think it can become like the base layer for a lot of our financial operation, like become the main base layer for all our transactions. So like, even banks will use Bitcoin, essentially, and like Visa would use Bitcoin as the base layer, like it would actually operate very similarly at the surface layer, but at the base layer would all be Bitcoin.
+[01:41:29] That's precisely what I expect. And banks and Visa are already using Bitcoin. So Visa has embraced Bitcoin in a really big way, actually. And it's always funny to the people saying Bitcoin has to change in a certain way so it can compete with Visa. No, Visa adopted Bitcoin, right? PayPal adopted Bitcoin, Square adopted Bitcoin. Obviously, they're not tearing out all of their existing infrastructure, but they're totally engaging with this thing.
+[01:41:58] Banks have now begun, they got the green light to provide custody for Bitcoin for their depositors. That's the first step. Eventually, you know, it'll happen one of two ways, either Bitcoin native financial institutions will become banks, that's already happening. There's Bitcoin exchanges that have gotten banking licenses, or banks themselves will start to engage with Bitcoin as a reserve asset.
+[01:42:23] It'll converge either way. That's totally happening. And yes, I mean, I don't think Bitcoin is going to power every financial transaction, I think it'll coexist alongside sovereign currencies. But I think it's a great reserve asset. It's a very powerful asset to build a financial system on top of because it's highly, highly auditable.
+[01:42:45] It's something that you can take physical delivery of very cheaply. And those are great qualities. If you're a depositor in a bank, they can prove to you how much Bitcoin they have. They can't really easily prove, you know, in the old system, how much gold they held on deposit. And you can easily conduct a run on the bank, you can hold them accountable, because you can withdraw it.
+[01:43:07] Because, you know, making Bitcoin transaction is pretty easy at the end of the day. Unlike fiat currency, it's like kind of, you can't really withdraw your dollars from the bank. I mean, you sort of can, but you're not going to want to take delivery of pounds of cash or anything like that. So it's a good modern asset upon which to build a financial system, basically.
+[01:43:30] You mentioned Square and Visa sort of investing in Bitcoin. What do you make of probably one of the higher profile big investments in Bitcoin, which is Tesla and Elon Musk? But there's also a few billionaires like Chamath and all of them investing. What do you make of this whole movement? Why do you think they're doing it? I mean, Tesla is an interesting case. Why do you think Tesla is buying so much Bitcoin?
+[01:43:54] I honestly don't know. And I would love to truly know Elon's genuine thoughts on Bitcoin. Because he's kind of sending us mixed messages, honestly, with his embrace of Dogecoin, which is sort of playful, not exactly sure what point he's trying to make there.
+[01:44:11] So you were involved with Dogecoin, you mentioned offline a little bit in the early days, or at least played around with it. What do you make of Dogecoin? What do you make of Elon and Doge? What do you make of this particular meme coin? Is it one, like a legitimate cryptocurrency? Or is it two, like a funny internet way of saying F you to the man?
+[01:44:36] Yeah, it's a good question. I mean, so I wasn't like a figurehead in Dogecoin or anything. But that was totally my introduction to crypto was mining Dogecoin in my dorm room. And then tipping people online in Dogecoin, which I just thought was the funniest thing. So I guess that was really easy to entertain back in 2013.
+[01:44:58] But it was very playful at the time, there was a culture around Dogecoin. And the people liked it, because it was in opposition to the Bitcoin culture, which was really serious and involved lots of Austrian economics, and Rothbard and Hayek and stuff like that.
+[01:45:15] So that was my introduction to cryptocurrency was because I thought the Bitcoin people were pretty lame. Yeah. And they were like, way too serious about all this stuff. And I was like, okay, I'll just be a part of the Dogecoin community. And they did all these funny publicity stunts, like, they paid to send the Jamaican bobsled team to the Olympics.
+[01:45:35] You know, like, great stuff. Like they put the Dogecoin logo on top of a NASCAR car. Yeah. And I just that tickled me so much because it's like this made up internet coin. This was back when crypto is pretty novel and still like kind of funny and stuff. And that was really entertaining. Fast forward seven, eight years.
+[01:45:55] Dogecoin is way less entertaining now, frankly, because it's the leadership left the community spirit evaporated. The meme didn't persist. I mean, Doge itself is not really a contemporary meme, right? I mean, it's an old meme.
+[01:46:10] Although that new refresh of the meme, like Doge, I haven't heard that name in a long time. Like, or Doge is like in a hat smoking a cigarette. I mean, there's some sense where Elon is reinvigorating the meme. And it's funny, because like one influential figure could do just that, which just speaks to the tension that you're talking about.
+[01:46:30] Like Tesla is investing Bitcoin. And yet, Elon, he also tweets about Bitcoin. But yeah, he's, I mean, who am I to question the meme, right? Like, yeah, I can't, you know, dissect internet culture and penantically sit here and tell you it's an invalid meme.
+[01:46:47] You know, if people believe in it, then it's real. Is there a space for meme coins at this time? Like Doge or somebody else to almost like, you know, it does serve a lot of purposes, which is, like you said, it pulls in people into this whole space of digital currency, into cryptocurrency, allow them to explore, allow them to have fun as opposed to taking everything very seriously.
+[01:47:16] Is there still space for that?
+[01:47:18] Yeah, yeah. And I mean, the crypto landscape is very broad today. So whatever, you know, cultural element you seek to find within crypto, you will find. It was a bit different in 2013, because Bitcoin was kind of the only game in town, there were a couple altcoins. And so Dogecoin made a lot of sense as a counterpart to Bitcoin as a less serious counterpart. Today, crypto is just like gigantic cultural and economic trend.
+[01:47:46] So it's, you know, very multifaceted. Dogecoin is one of the many, you know, ways that people have to engage with it. I think a lot of people that buy Dogecoin based on Elon's implied guidance are going to lose money, because fundamentally, there's nothing enduring about Dogecoin.
+[01:48:04] It's an ancient fork of Bitcoin. It's unmaintained. There, you know, it's probably at risk, actually, from a protocol perspective. It's merge mined with Litecoin, I think. If there was an inflation bug on Dogecoin, it's unclear who would sort of be able to remediate that, you know, so it's not technologically very sound. So I wouldn't recommend that anyone stores wealth in it, you know.
+[01:48:31] Yes, it's funny because cryptocurrency, like my interest in cryptocurrency is in the exploration of technical ideas. But cryptocurrency is also, like in the case of Dogecoin, like for LOLs, at least originally, like a meme coin, but it's also a mechanism for investment.
+[01:48:56] And so those are sometimes a tension. And it's unclear, sort of like, yeah, you know, there's the meme with Doge has almost become to take it to, I guess, to a dollar, trying to drive the price of the value up to a dollar. But, you know, implied in that is like this overlap of the meme coin and like legitimate investment.
+[01:49:20] And so you have a lot of young people, I think, who almost start getting greedy and want to make money, like as opposed to having fun. And that becomes a different beast then because you're essentially making financial decisions that can have a long lasting, like, you know, money is freedom.
+[01:49:42] And if you make stupid financial decisions, you can remove freedom from your life. And that's, it can be detrimental in that sense. So I don't, it's difficult. I don't know what to do with that set of ideas because a lot of cryptocurrency, including Bitcoin, is very volatile because it's new.
+[01:50:03] So you're trying to figure out the space of like, what's actually going to be a large part of, like you speak of network effects, like what's going to take over the world. And through that process, there's going to be a lot of volatility. And if you're talking about cryptocurrency as an investment mechanism, then it can have a real detrimental effects on people's lives.
+[01:50:30] Yeah. And that's really the challenge with operating in the crypto space, talking about it, overlaid on top of everything that's interesting politically or culturally about it is the financial incentive. And so, you know, it's not all fun and games because there are literally billions over a trillion dollars at stake now.
+[01:50:53] So if you buy Dogecoin, because some influencer on TikTok said so, you've now made a financial decision, right? So I'm not going to scold any Dogecoin buyers or any crypto asset buyer for that matter. But be aware that there are like billions of dollars of really elite hedge funds that are trying to front run all of your decisions and evaluate social sentiment, things like that. So it's a waterfall of sharks, basically.
+[01:51:22] And by the way, if you're listening to this, don't take this podcast or anything I ever say as financial advice. That's definitely not my interest or expertise level. The interest here is to explore different ideas.
+[01:51:36] Speaking of which, you've written a little bit about NFTs. I'd be interested to hear your opinions on this space of ideas, these non fungible tokens. They seem to have a cultural impact currently, but do they have a long lasting technical, financial or cultural impact or is this just a fad? What do you think of NFTs?
+[01:52:02] Yeah, I think the current enthusiasm for NFTs and the financial metrics, you see the growth there in that sector is partially a function of where we are in the actual credit cycle. So oftentimes, when inflationary events occur, you have correspondence speculative manias that occur at the same time, because people intuitively feel that the fiat currency that they hold is being debased.
+[01:52:30] And so they frantically look around for other places to put it. So stocks, property, commodities, and then other asset classes, NFTs are an asset class. And this is a case with any inflation you look at in history, you saw these correspondence speculative manias, basically, speculative episodes.
+[01:52:53] So a lot of us feel that inflation is occurring, whether it's in CPI or not, that basically lots of dollars are being injected into the economy. We've all seen stocks massively appreciate even as GDP contracted. And so a lot of people sort of got caught on to this notion that, wow, is the Fed, you know, lowers interest rates, and Congress spends a huge amount of stimulus dollars into the economy, financial assets going to go up, so I better have exposure to all that stuff.
+[01:53:22] And so you see, virtually every asset class is awash with cash right now, people are investing like their lives depend on it, investing, trading, whatever, whether it's options, volumes, on Robin Hood, you know, like kind of retail brokerages, things like that, whether it's stocks, whether it's crypto, and then other collectibles, baseball cards, their valuations have been skyrocketing.
+[01:53:46] And so I think NFTs are part of that. It's a new asset class. It's basically an opportunity to invest in sort of art or collectibles, in game items, things like that. I think that explains a large degree of the enthusiasm, the excitement is that it's a novel asset class that people can trade.
+[01:54:07] And right as you know, these inflationary tailwinds pick up. Now as for the sort of virtues of the actual technical phenomenon, NFTs are actually not a new idea at all. So you've had NFTs, I didn't call them NFTs, but in 2016, built on Bitcoin, for instance, so it's been around for a while.
+[01:54:29] What it is, is a serial code, basically a string of data that is inserted onto a public blockchain, and then circulates as a unique token. And then the question is, okay, well, what does that data refer to? What's the external reference?
+[01:54:45] And that has to be defined, there has to be some entity which says, oh, yeah, this unique string refers to like this piece of art or digital content, or, you know, trading card or whatever. So NFT, the concept itself is like an incredibly broad idea.
+[01:55:00] It's just, well, what if we took, you know, barcodes, and put them on chain so that they could be traded. And so they could circulate freely on a peer to peer basis and plugged into exchanges and things like that.
+[01:55:12] So that concept is super valid, clearly has protocol market fit, right? People are using it for a really wide array of purposes, it's completely going to exist.
+[01:55:25] May the valuations contract of NFTs in the aggregate? Definitely possible, probably likely. But I think the notion of creating enduring collectibles or artworks that have accompanying signatures, basically autographed art on the blockchain, that has totally been validated.
+[01:55:48] I think that won't go away.
+[01:55:50] I wonder if there's ideas, like BitCloud, for example, I don't know if you saw that, if there's ideas built on top of this concept, it doesn't have to be like Ethereum NFTs, it could be just the concept of non fungible tokens, whether those kinds of things can take hold.
+[01:56:07] And they, it's less about financial transactions, and more about almost like, I don't know how to put it, but like staking identity in some way, whether it's BitCloud or identity of objects, like there might be some way of connecting physical reality and digital reality in some interesting ways.
+[01:56:33] So just the financial aspect is a way to put some validity behind the identity. I wonder if there's ideas there that are yet to be discovered, or ideas that are yet to take hold. Like BitCloud seems interesting, seems shady as hell, seems a little scammy.
+[01:56:56] I don't know if I like the idea that you can bet on people, essentially.
+[01:57:01] Yeah, I think my market cap on BitCloud is like $90,000, and I haven't done anything there, so.
+[01:57:09] Did you take, did you like take, like verify yourself or whatever?
+[01:57:13] I have not. I think people would yell at me on Twitter if I did, so.
+[01:57:17] And it's unclear whether it's a scam yet or not, right? It's unclear where it's coming from.
+[01:57:22] Well, there is some details about the, you know, investors. It's backed by some pretty big name investors, so I probably wouldn't use the word scam to describe it, but it's got Ponzi like dynamics, like everything in crypto.
+[01:57:36] So there's very questionable, and then also is it using people's likeness without their permission, which is, I think, a legal question, you know, so there's open questions around it. But, you know, is our public blockchains and, you know, that sort of architecture, is that going to be useful for decentralized or alternative forms of social media?
+[01:57:58] 100% yes. You know, I'm super, super bullish on that idea. Basically, creating open protocols, open namespaces, ways to organize without the dependence on a single node effectively in Silicon Valley, you know, the Twitter node or the Facebook node.
+[01:58:19] I think it's a matter of urgency that we create, you know, digital gathering spaces where you have strong property rights, you know, you have a claim on your identity, you have a claim on your data. And open architecture is our way to do that.
+[01:58:32] I don't know if it'll be a blockchain, but certainly I think the general, you know, concept introduced by blockchains is a good template for how to, you know, organize these systems.
+[01:58:46] Yeah, value freedom, value decentralization of power, whatever the mechanism. Let me ask you about love. So there is a Bitcoin maximalist community that sometimes, so those folks in general have a strong belief that Bitcoin is good for the world.
+[01:59:09] And it's almost an ethical imperative to sort of help Bitcoin succeed, which I think as a member of any community, I think is beautiful to believe in the vision of the community.
+[01:59:25] Right.
+[01:59:26] There does seem to be some properties of what some may call like toxicity or derision and mockery and those kinds of things. You know, some folks have criticized this, right, that Bitcoin maximalism is not necessarily good for the world, even if Bitcoin is good for the world.
+[01:59:50] What are your thoughts about this kind of approach philosophically or practically to the spread of Bitcoin? And is there a way that we can add more love to the world while we add more Bitcoin to the world?
+[02:00:05] That's a great question. I mean, you know, Bitcoin is sort of what you make of it. So you can define your own path as you advocate for Bitcoin or don't for that matter. So my chosen approach is the approach you see here, which I try to minimize the amount of sort of harshness or mockery, although I've been known to be mean on Twitter too, you know.
+[02:00:30] Well, Twitter is a specific, sorry to interrupt, is a specific medium where this takes its worst form. So I'm learning, listen, I'm actually because of this podcast, but in general, I'm part of different communities. And some are full of like unabashed love. And some are like, what I experienced on Twitter, the Bitcoin community at first, I was off put in terms of the intensity, the mockery.
+[02:00:57] I bet.
+[02:00:58] The layers of lol, like the layers of not taking anything seriously. And I think there's power to that. There's freedom to that. I appreciate it. I have respect for it. But it's not my thing on Twitter. It's just not the way I enjoy communicating on Twitter.
+[02:01:19] I retired from Twitter. I hit 100,000 followers and then I retired. So I'm free now. I don't have to tweet anymore. It's great. But I totally can see the point. I wish that Bitcoiners were gentler in their approach. Not all Bitcoiners are like that. Of course, there's, you know, 50 to 100 million of them worldwide, and a few 10s of 1000s on Twitter. So I'm not going to claim that they're necessarily representative.
+[02:01:46] The toxicity, though, is kind of a learned habit, because Bitcoin has had so many episodes where strong willed institutions, billionaires, the dice are pretty toxic, you could say, right? I'm basically mocking critics of Bitcoin.
+[02:02:04] But at the same time, you're saying that the criticism has been predictable and repeatable, and it's been the same throughout.
+[02:02:12] Yeah, and that's a pretty dismissive thing to say, right? That I can reduce you to an algorithm with 11 permutations. But the thing to remember, I guess, is that some of the best funded companies in the Bitcoin space, the most powerful miners, billionaires have tried to change and coopt and alter Bitcoin to shape it to their liking.
+[02:02:41] And without these incredibly hardcore sort of high priests of the Bitcoin protocol, it would have been hopeless, hopelessly malleated in all number of ways. And so there is a reason why someone would be incredibly protective of Bitcoin.
+[02:03:00] Does that justify immense toxicity on social media? Probably not. But it's a leaderless protocol. So the whole point is that it's money for enemies. And, you know, some of the Bitcoin maximalists came for me too, when I made suggestions that they didn't like.
+[02:03:19] But, you know, I'm happy to use it, the protocol, because I know that that transaction will be final, regardless of how odious my counterparty is, or how, you know, politically disfavored their opinions are.
+[02:03:33] See, I mean, and this is where there could be disagreements, but I think you have to think about what's effective as a defense mechanism of strong ideas. And I personally think that, like, kindness and thoughtfulness is much more effective because it lets the idea shine.
+[02:03:58] As opposed to the personality of the individual humans overriding it. But there's debates on this, you know.
+[02:04:07] I mean, I take your side on that. I think a patient and careful approach is the way to go. Now, do all critics deserve good faith engagement? No, I would say.
+[02:04:18] A lot of critics of Bitcoin operate in extreme bad faith. And the reason why is because we're not just talking about technical questions. In fact, most of this conversation has not been technical, it's been political.
+[02:04:30] Because Bitcoin is an intensely political idea. And so a lot of people are predisposed to totally hate it, and to wish, you know, death on Bitcoiners. I mean, there's a professor at GW, I saw earlier this week, that was musing about getting all the Bitcoiners on a boat and sinking it.
+[02:04:49] Like, in what other context would a, you know, upstanding professor muse about mass murder? But in the context of Bitcoin, it's sort of okay, you know, within his peers, because you're talking about something that most people don't like.
+[02:05:04] You know, it's a concept that's alien to them, that doesn't jive with the way they see the world. And so because it's so, you know, pitched from a political perspective, there's a lot of critics, as well as defenders that operate in bad faith, I would say.
+[02:05:21] But that's the nature of the beast. It's because we're proposing a very disruptive thing. And there are people that would be disrupted by it.
+[02:05:29] You wrote a blog post titled On Writing. You're, I think, an excellent writer. So let me ask, what does it take to be a good writer? What does it take to write some of the blog posts you've written?
+[02:05:48] Sort of condense set of ideas in your head, the mess that's probably in your head and putting down on paper in a way that communicates the idea clearly and powerfully.
+[02:06:00] So that was basically the point of the blog post is that being an impressive writer is different from being an effective writer. You know, so I think the answer to your question is humility, basically. So I think if you let pride and vanity seep into your writing, then you risk creating a very noisy signal.
+[02:06:25] You know, creating a very inefficient channel for communicating literal neural arrangements from your brain to someone else's brain. And that's what I think about when I write is like, wow, I have the power to, at scale, change the literal physical composition of people's brains, right, to rewire them.
+[02:06:44] If I make an idea that's so persuasive, that's so sticky, if I coin a phrase that is so pithy, then I can alter their brain. That's crazy. I mean, you're letting someone reach into your head and like, mess with it a little bit. That's unbelievable. And that's like a superpower. And if you could do that to 100,000 people at once, how powerful is that, right?
+[02:07:07] You mentioned Descartes, I think, therefore I am. That's like literally rewired millions of brains throughout history.
+[02:07:14] I mean, that's one of the most powerful, like, cogito urgo sum, one of the most powerful phrases ever written. And that sent a zillion philosophy undergraduates down a rabbit hole of skepticism that some of them didn't make it out of, you know? And they're convinced that, you know, the brain in the vat theory is true, and there's no way to know, you know, what our tangible experiences.
+[02:07:38] But yeah, so that's the beauty of writing. And the thing that interferes with that is our pride, our desire to, you know, impress people and, you know, look good to them and show off our vocab and stuff. And that was the point of that piece is that I went on this journey where I eventually realized that I don't know if I'm any better of a writer for having realized it, but I think that is a necessary condition.
+[02:08:07] So does that mean there's a value to striving for simplicity in the words, as opposed to, I mean, complexity?
+[02:08:19] I think so, for sure. And we deal with complex topics all the time in crypto. And that's always a huge red flag for me. I mean, if you can't explain something simply, do you understand it, you know?
+[02:08:30] Yeah.
+[02:08:31] So if you're talking about something that complex, if you can't find simple ways to discuss it, my presumption is that you're actually obfuscating the truth. And this is what Orwell railed against with political language. You know, he really hated political language, because he felt that its authors were using deliberate obfuscation.
+[02:08:53] And, you know, he hated euphemisms. And I hate euphemisms, too. You know, I much prefer, you know, forthrightness and clarity of thought. But most people when they write, don't really endeavor to be particularly clear.
+[02:09:08] They might be writing to show off their startup, or, you know, to demonstrate to people how cool they are, or how well read they are, you know, they're displaying, it's like a peacock style display. What fraction of people write to actually communicate meaning? Small fraction.
+[02:09:29] It's especially difficult because what I've detected is something in us humans as readers assign more credibility to people that obfuscate.
+[02:09:42] So, like, simple, clear communication of an idea is not, like, the immediate reaction is not one where we assign credibility to the person. Like, that was brilliant.
+[02:09:59] There's a lot of people that I kind of listened to without really understanding what the heck they're talking about, but it sounds musical and smart. And then I see a lot of folks assigning credibility to that person.
+[02:10:13] And it's unfortunate. It's unfortunate that there's that tension as a reader, that we appreciate the beauty and power of, like, complex weaving of words without assigning as much value to, like, actual clear communication of an idea.
+[02:10:37] And I'm always skeptical in speech as well. When someone will describe someone as articulate, I'm always immediately skeptical of the value of what that person is saying. Because if you articulate, you can make bad ideas sound very acceptable and great.
+[02:10:54] And Noam Chomsky has said this before, as a way to defend the way he speaks. He said that, like, he's suspicious of charismatic people because they can basically sell any kind of idea.
+[02:11:08] He speaks in a very monotone and boring way so that whatever the value his ideas have, they'll shine through. There's something to that.
+[02:11:17] I love that. But it's a difficult journey. It's a difficult path because then, I think it's the right path because ultimately you focus on the quality of your ideas and in the long term that wins.
+[02:11:28] I agree.
+[02:11:30] Just by way of advice, is there, if people are interested in Bitcoin or cryptocurrency, in your work, what are good books or resources on Bitcoin from you and from others that you can recommend that in your own journey helped you or you've seen help others?
+[02:11:47] Well, it's very easy. It's much easier today to make the Bitcoin journey because the quality of content is so much better than it was when I started. I mean, when I learned about Bitcoin, there was the Bitcoin Wiki and the Bitcoin Stack Exchange and the subreddit and that was kind of it.
+[02:12:05] And you had to just pick up everything. The economic theory hadn't really been worked out very much. So you had to pick everything up from scratch.
+[02:12:13] The good news is that there's a huge abundance of content. And that's actually one of Bitcoin's greatest strengths is that people are totally inspired to write about it.
+[02:12:22] And it's almost a rite of passage at this point if you're like a Bitcoin thinker to have your book. I don't have a book yet. I would love to recommend my book. I haven't written one.
+[02:12:33] Do you think about writing a book?
+[02:12:34] Yeah, I think it's my duty. 100%. Everyone that has created a lot of Bitcoin content probably should condense it into a book to give it an enduring status.
+[02:12:45] It's interesting because you mentioned block size wars and you've written on a lot of different topics. So you could both write like a big like sapient style book about Bitcoin or cryptocurrency, right? But you can also write a book on each like a specific thing.
+[02:13:08] And now that you put pressure on yourself and talk about simplicity, right? Where do you lean on those different book journeys that you might take on? Do you have in you eventually like a Bitcoin book?
+[02:13:23] I mean, I tallied up the words that I wrote in the last couple years on Bitcoin. It's like over 100,000 words a year. So that's two novels there. But yeah, I think I do. I think there's so much underexplored space in Bitcoin. I mean, a systematic interpretation of Satoshi's writings, for instance.
+[02:13:44] And a lot of people don't want anyone to do that because they don't want it to have these religious overtones where you're engaging in interpretation. But that's something that should be done. There's a lot of Bitcoin histories that haven't been written.
+[02:14:00] There was a great Bitcoin history recently published that's this is one of my recommendations is on the block size war by Jonathan beer, who runs probably the best research desk in the industry. So there's huge amounts of history that has transpired that hasn't been chronicled.
+[02:14:20] And some of the accounts are indifferent. You know, they're often written by outsiders, you know, journalists that maybe don't fully engage with the Bitcoin system. But if you think the humans are interesting in the story to, of course, they're the most interesting thing.
+[02:14:37] You know, I mean, Bitcoin itself doesn't really change that much. It's kind of this cold, you know, protocol that just sort of takes along with the characters are just fascinating. I mean, and there's so many unbelievable characters in the Bitcoin story. Unbelievable.
+[02:14:52] Yeah, that's the cool thing about Bitcoin and cryptocurrency and just internet is like the weirdos, the brilliant weirdos, like, all the people in in the stuff that's already established are boring. Like economics professors are all boring, right?
+[02:15:09] But the interesting people, the wild ones are, are the ones that are innovating on in the crypto space, which is, you know, that's where the dangerous weirdos are, and the exciting, brilliant weirdos.
+[02:15:22] Well, you had to be kind of crazy to adopt Bitcoin in the first sort of five years of its life. So there's an adverse selection element there. I don't know if that's an uncharitable way to put it, but like, some of Bitcoin's earliest evangelists are not the evangelists I would have chosen, but they're the ones that we got.
+[02:15:42] It's the one we got. But is there is there resources? You're basically saying, just throw a dart. And most books are going to be good? Or is there something that stands out to you?
+[02:15:52] I mean, your average book is, you know, terrible, for sure. But not on Bitcoin, specifically, but just in general. It depends whether you like the computer science, the economics, or the history. But my recommendations would be, you know, obviously, the Bitcoin white paper, that's, and Satoshi's complimentary writings, that's very important is to try and understand the intentions behind the system.
+[02:16:17] And also to understand the system without having your view colored by some third party's description of it. Most descriptions of Bitcoin are really bad. So just go to the originals, go to the Hal Finney's post, Satoshi's post on Bitcoin talk, there's a huge amount of lucidity there.
+[02:16:35] And actually, most of our questions about Bitcoin today that we have a decade later were really answered in those earliest days. People just don't know it.
+[02:16:44] The canonical economic work relating to Bitcoin, a lot of people don't like it. I think it's fine, would be the Bitcoin standard.
+[02:16:54] A lot of people don't like it. I just read it. It's good. I like it.
+[02:16:57] I think it's a good description of sort of the Austrian perspective, and then how it relates to Bitcoin. There isn't that much about Bitcoin in there. But I think the point is, once you've understood, you know, Saifedean's view of monetary policy, Bitcoin makes a ton of sense, you don't actually need to argue for it that much.
+[02:17:15] So the Bitcoin standard is a good introduction to sort of the orthodox thought in Bitcoin. There's a more recent book called Layered Money, which I liked by Nick Bhatia, which goes into more depth about what I was talking about early in the conversation, the layered approach to scaling.
+[02:17:35] And that's a really critical thing to understand. Then technical books about Bitcoin. I like Grokking Bitcoin, which is a very computer science heavy one.
+[02:17:46] There's a good textbook called Bitcoin and Cryptocurrency Technologies by Arvind Narayan. I think he's a Princeton computer science professor, which is really good at building intuition.
+[02:18:02] Antonopoulos's books, Mastering Bitcoin are good. Then there's like simpler intuition building books that aren't hardcore on the economics or the protocol design.
+[02:18:14] So you have like Inventing Bitcoin by Jan Pritzker, which is good. You have Bitcoin Clarity by Kiara Bakkers. As you can tell, I have like a, my bookshelf is like mostly Bitcoin books.
+[02:18:25] Well, that's a good selection. And of course, like you said, your writing and your book that comes out this year or next year?
+[02:18:33] I think I'm going to need 18 months. But most of the good Bitcoin content is just online, on Medium, on Twitter. So it's a decentralized consensus kind of thing.
+[02:18:49] What about book recommendations that you could give people who love these outside of the world of crypto that maybe had an impact on your life? Fiction, like sci fi, maybe technical, philosophical. Is there something you would recommend that people might read?
+[02:19:05] I really liked the three body problem. But that's a really hackneyed recommendation. But it really made me think and I like the hard sci fi, you know, the commitment to science and science fiction. So I thought it was very clever.
+[02:19:19] Is there one? Is there something that really annoys you? In terms of the opposite of hard sci fi, like that doesn't get stuff right movies?
+[02:19:30] I mean, I have issues when I watch like, ostensibly sci fi or fantasy films that are not consistent about this, the rules for the universe that they've laid out, or where there's impossible to comprehend, like Christopher Nolan's latest film.
+[02:19:48] Oh, yeah. You needed like a spreadsheet to understand that. Yeah. I trust that maybe he was consistent about the rules of his universe. I just did not understand it at all.
+[02:19:58] In that sense, I really probably one of my favorites is 2001 Space Odyssey. It's so obviously it's many, many decades ago, but it's quite brilliant in both its consistency and the depth of thought put into like, what the technology would actually be.
+[02:20:22] Not in like visually, not in kind of silly graphical ways, but in terms of function and its impact on humanity. So, but that takes care. That takes a lot of work and that takes genius actually, which is why Kubrick is regarded for what he is.
+[02:20:48] What advice? You've taken an interesting journey through your life. You were at Fidelity, a philosophy major. You're now one of the seminal minds in the world of Bitcoin and cryptocurrency. Who the hell knows what the next 5, 10 years looks for you.
+[02:21:08] If you were to give advice to somebody young today, making their way through life, making a career, what kind of advice would you give?
+[02:21:19] See, the problem with advice is that in a world where so much of success is defined by luck and serendipity is that the advice givers often don't know why they've been successful, right? And so they might say, you know, I was wearing a green tie on the day of my job interview and so you should go out and wear green ties.
+[02:21:41] And so they might just get the causality completely wrong, right? I mean, I'm not going to claim that I'm super successful yet, but see, that's the problem is that I don't think my journey is replicable necessarily. So, you know, who am I to give advice?
+[02:21:59] Although the one thing I will say is that the thing I did right was to become completely obsessed with a domain I found really interesting and held promise. Like if I had been really interested in like Magic the Gathering, I wouldn't have been able to like do much with that aside from build like a killer, you know, card pack or whatever.
+[02:22:22] And I wasn't afraid to, you know, really put myself out there and, you know, float my thoughts online and see how people reacted to them. Even if I said stuff that was completely erroneous or wrong all the time, the rewards to writing and just publishing content are immense, as you know, obviously, it's the most high leverage activity I think most young people have available to them.
+[02:22:48] And I was very lucky and I benefited from a lot of favorable coincidences, a lot of people that took a chance on me. And if I had more time, I would sit here and name them.
+[02:23:03] Is there something in your actions that made you more open to the benefits of luck? Sort of, you know, luck can bring you a lot of positive and negative things. So saying you're lucky means you were able to ride the wave of whatever positive stuff luck brought you.
+[02:23:23] Well, that's right, you have to put yourself in a position to be lucky. And most people don't. So you just have to get as many shots on goal as possible. And, of course, luck plays an undeniable role in any career path, for sure. But you do have to make yourself available to it.
+[02:23:43] And you have to take a ton of chances. But yeah, that's the problem with advice. It's just so hard to replicate it. So I find it illegitimate most of the time.
+[02:23:58] You heard it here, kids, don't listen to anything Nick just said.
+[02:24:01] Exactly.
+[02:24:02] Wear a green tie to your interviews, it'll work out well. Do you think there's a meaning or reason to any of this, this existence, this life?
+[02:24:12] Well, we make our own meaning, for sure. I find a huge amount of meaning in what I do. I find it beautiful, I feel very lucky and blessed to be in the line of work that I'm in, you know, to have your hobby and your passion and your job just be a completely integrated thing. So that's where I find meaning.
+[02:24:34] But you're just a bag of like cells and bacteria that eventually dissipates, dies, and it goes into the ground and disappears back into the universe. I mean, that doesn't make any sense.
+[02:24:50] Well, that may be true. But I find the sublime in things like Bitcoin. I find it incredibly inspiring to work on it. I believe it's 100 year plus project. And, you know, it stirs those aesthetic emotions in you, as I'm sure your work does.
+[02:25:08] So you find it beautiful?
+[02:25:09] Absolutely. Absolutely. And inspiring more than just beautiful.
+[02:25:14] So you have hope for human civilization and Bitcoin as part of that hope?
+[02:25:18] Yeah, it's a very optimistic view. And people accuse us of being pessimists and saying that we are, you know, rooting for the collapse of civilization. Completely false. Bitcoiners are wildly optimistic, because they believe that you can monetize a completely new system from scratch and compete with the strongest superpower in the military and the dollar and everything that goes with that.
+[02:25:42] That's the craziest, most ludicrously optimistic proposition imaginable. So I think Bitcoiners are the most optimistic people out there.
+[02:25:52] I don't think there's a better way to end it on that hopeful vision of human civilization. Nick, I've heard a lot of amazing things about you. I was binge watching your interviews, binge reading your blogs, fell in love with your work. You're a good dude. Inspiring, brilliant. Thank you so much for wasting all your valuable time with me today.
+[02:26:18] My absolute pleasure.
+[02:26:20] Thanks for listening to this conversation with Nick Carter, and thank you to The Information, Athletic Greens, Four Sigmatic, and Blinkist. Check them out in the description to support this podcast.
+[02:26:32] And now, let me leave you with some words about freedom and beauty from Stephen King.
+[02:26:38] Some birds are not meant to be caged, that's all. Their feathers are too bright, their songs too sweet and wild. So you let them go, or when you open the cage to feed them, they somehow fly out past you.
+[02:26:52] And the part of you that knows it was wrong to imprison them in the first place rejoices. But still, the place where you live is that much more drab and empty for their departure.
+[02:27:03] Thank you for listening, and hope to see you next time.

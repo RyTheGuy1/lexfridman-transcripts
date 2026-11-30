@@ -1,0 +1,3587 @@
+{
+ "id": "2018-11-16_vladimir-vapnik",
+ "title": "Vladimir Vapnik: Statistical Learning",
+ "date": "2018-11-16",
+ "page": "https://lexfridman.com/vladimir-vapnik",
+ "audio_url": "https://media.blubrry.com/takeituneasy/content.blubrry.com/takeituneasy/mit_ai_vladimir_vapnik.mp3",
+ "duration": 3252,
+ "official_url": null,
+ "source": "lexicap (Andrej Karpathy, Whisper large; huggingface.co/datasets/nmac/lex_fridman_podcast)",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.0,
+   "text": "The following is a conversation with Vladimir Vapnik."
+  },
+  {
+   "start": 3.0,
+   "end": 5.2,
+   "text": "He's the co inventor of support vector machines,"
+  },
+  {
+   "start": 5.2,
+   "end": 7.84,
+   "text": "support vector clustering, VC theory,"
+  },
+  {
+   "start": 7.84,
+   "end": 11.12,
+   "text": "and many foundational ideas in statistical learning."
+  },
+  {
+   "start": 11.12,
+   "end": 13.08,
+   "text": "He was born in the Soviet Union"
+  },
+  {
+   "start": 13.08,
+   "end": 16.24,
+   "text": "and worked at the Institute of Control Sciences in Moscow."
+  },
+  {
+   "start": 16.24,
+   "end": 19.28,
+   "text": "Then in the United States, he worked at AT&T,"
+  },
+  {
+   "start": 19.28,
+   "end": 22.2,
+   "text": "NEC Labs, Facebook Research,"
+  },
+  {
+   "start": 22.2,
+   "end": 25.88,
+   "text": "and now is a professor at Columbia University."
+  },
+  {
+   "start": 25.88,
+   "end": 30.12,
+   "text": "His work has been cited over 170,000 times."
+  },
+  {
+   "start": 30.12,
+   "end": 31.8,
+   "text": "He has some very interesting ideas"
+  },
+  {
+   "start": 31.8,
+   "end": 34.76,
+   "text": "about artificial intelligence and the nature of learning,"
+  },
+  {
+   "start": 34.76,
+   "end": 37.56,
+   "text": "especially on the limits of our current approaches"
+  },
+  {
+   "start": 37.56,
+   "end": 39.32,
+   "text": "and the open problems in the field."
+  },
+  {
+   "start": 40.36,
+   "end": 42.44,
+   "text": "This conversation is part of MIT course"
+  },
+  {
+   "start": 42.44,
+   "end": 44.36,
+   "text": "on artificial general intelligence"
+  },
+  {
+   "start": 44.36,
+   "end": 46.8,
+   "text": "and the artificial intelligence podcast."
+  },
+  {
+   "start": 46.8,
+   "end": 49.52,
+   "text": "If you enjoy it, please subscribe on YouTube"
+  },
+  {
+   "start": 49.52,
+   "end": 52.96,
+   "text": "or rate it on iTunes or your podcast provider of choice,"
+  },
+  {
+   "start": 52.96,
+   "end": 55.24,
+   "text": "or simply connect with me on Twitter"
+  },
+  {
+   "start": 55.24,
+   "end": 60.12,
+   "text": "or other social networks at Lex Friedman spelled F R I D."
+  },
+  {
+   "start": 60.12,
+   "end": 63.76,
+   "text": "And now here's my conversation with Vladimir Vapnik."
+  },
+  {
+   "start": 64.76,
+   "end": 68.8,
+   "text": "Einstein famously said that God doesn't play dice."
+  },
+  {
+   "start": 68.8,
+   "end": 69.92,
+   "text": "Yeah."
+  },
+  {
+   "start": 69.92,
+   "end": 72.8,
+   "text": "You have studied the world through the eyes of statistics."
+  },
+  {
+   "start": 72.8,
+   "end": 77.28,
+   "text": "So let me ask you in terms of the nature of reality,"
+  },
+  {
+   "start": 77.28,
+   "end": 81.32,
+   "text": "fundamental nature of reality, does God play dice?"
+  },
+  {
+   "start": 81.32,
+   "end": 85.4,
+   "text": "We don't know some factors."
+  },
+  {
+   "start": 85.4,
+   "end": 88.16,
+   "text": "And because we don't know some factors,"
+  },
+  {
+   "start": 88.16,
+   "end": 90.52,
+   "text": "which could be important,"
+  },
+  {
+   "start": 90.52,
+   "end": 95.04,
+   "text": "it looks like God plays dice."
+  },
+  {
+   "start": 95.04,
+   "end": 98.0,
+   "text": "But we should describe it."
+  },
+  {
+   "start": 98.0,
+   "end": 102.08,
+   "text": "In philosophy, they distinguish between two positions,"
+  },
+  {
+   "start": 102.08,
+   "end": 104.92,
+   "text": "positions of instrumentalism,"
+  },
+  {
+   "start": 104.92,
+   "end": 108.72,
+   "text": "where you're creating theory for prediction"
+  },
+  {
+   "start": 108.72,
+   "end": 110.96,
+   "text": "and position of realism,"
+  },
+  {
+   "start": 110.96,
+   "end": 114.64,
+   "text": "where you're trying to understand what God did."
+  },
+  {
+   "start": 114.64,
+   "end": 118.4,
+   "text": "Can you describe instrumentalism and realism a little bit?"
+  },
+  {
+   "start": 118.4,
+   "end": 123.4,
+   "text": "For example, if you have some mechanical laws,"
+  },
+  {
+   "start": 124.2,
+   "end": 126.28,
+   "text": "what is that?"
+  },
+  {
+   "start": 126.28,
+   "end": 131.28,
+   "text": "Is it law which is true always and everywhere?"
+  },
+  {
+   "start": 131.48,
+   "end": 134.88,
+   "text": "Or it is law which allow you to predict"
+  },
+  {
+   "start": 134.88,
+   "end": 139.88,
+   "text": "position of moving element?"
+  },
+  {
+   "start": 139.88,
+   "end": 143.0,
+   "text": "What you believe."
+  },
+  {
+   "start": 143.0,
+   "end": 145.52,
+   "text": "You believe that it is God's law,"
+  },
+  {
+   "start": 145.52,
+   "end": 148.52,
+   "text": "that God created the world,"
+  },
+  {
+   "start": 148.52,
+   "end": 153.2,
+   "text": "which obey to this physical law."
+  },
+  {
+   "start": 153.2,
+   "end": 156.28,
+   "text": "Or it is just law for predictions."
+  },
+  {
+   "start": 156.28,
+   "end": 158.44,
+   "text": "And which one is instrumentalism?"
+  },
+  {
+   "start": 158.44,
+   "end": 159.96,
+   "text": "For predictions."
+  },
+  {
+   "start": 159.96,
+   "end": 163.68,
+   "text": "If you believe that this is law of God,"
+  },
+  {
+   "start": 163.68,
+   "end": 167.56,
+   "text": "and it's always true everywhere,"
+  },
+  {
+   "start": 167.56,
+   "end": 170.08,
+   "text": "that means that you're realist."
+  },
+  {
+   "start": 170.08,
+   "end": 175.08,
+   "text": "So you're trying to really understand God's thought."
+  },
+  {
+   "start": 175.52,
+   "end": 178.64,
+   "text": "So the way you see the world is as an instrumentalist?"
+  },
+  {
+   "start": 180.08,
+   "end": 183.28,
+   "text": "You know, I'm working for some models,"
+  },
+  {
+   "start": 183.28,
+   "end": 187.0,
+   "text": "model of machine learning."
+  },
+  {
+   "start": 187.0,
+   "end": 191.68,
+   "text": "So in this model, we can see setting,"
+  },
+  {
+   "start": 192.84,
+   "end": 195.36,
+   "text": "and we try to solve,"
+  },
+  {
+   "start": 195.36,
+   "end": 198.32,
+   "text": "resolve the setting to solve the problem."
+  },
+  {
+   "start": 198.32,
+   "end": 200.84,
+   "text": "And you can do in two different way."
+  },
+  {
+   "start": 200.84,
+   "end": 203.88,
+   "text": "From the point of view of instrumentalist,"
+  },
+  {
+   "start": 203.88,
+   "end": 207.16,
+   "text": "and that's what everybody does now."
+  },
+  {
+   "start": 207.16,
+   "end": 211.64,
+   "text": "Because they say that goal of machine learning"
+  },
+  {
+   "start": 211.64,
+   "end": 216.64,
+   "text": "is to find the rule for classification."
+  },
+  {
+   "start": 216.88,
+   "end": 218.36,
+   "text": "That is true."
+  },
+  {
+   "start": 218.36,
+   "end": 221.0,
+   "text": "But it is instrument for prediction."
+  },
+  {
+   "start": 221.0,
+   "end": 226.0,
+   "text": "But I can say the goal of machine learning"
+  },
+  {
+   "start": 226.24,
+   "end": 230.08,
+   "text": "is to learn about conditional probability."
+  },
+  {
+   "start": 230.08,
+   "end": 234.52,
+   "text": "So how God played use, and if he play,"
+  },
+  {
+   "start": 234.52,
+   "end": 236.0,
+   "text": "what is probability for one,"
+  },
+  {
+   "start": 236.0,
+   "end": 240.0,
+   "text": "what is probability for another, given situation."
+  },
+  {
+   "start": 240.0,
+   "end": 242.68,
+   "text": "But for prediction, I don't need this."
+  },
+  {
+   "start": 242.68,
+   "end": 244.32,
+   "text": "I need the rule."
+  },
+  {
+   "start": 244.32,
+   "end": 248.52,
+   "text": "But for understanding, I need conditional probability."
+  },
+  {
+   "start": 248.52,
+   "end": 251.84,
+   "text": "So let me just step back a little bit first to talk about,"
+  },
+  {
+   "start": 251.84,
+   "end": 254.0,
+   "text": "you mentioned, which I read last night,"
+  },
+  {
+   "start": 254.0,
+   "end": 259.0,
+   "text": "the parts of the 1960 paper by Eugene Wigner,"
+  },
+  {
+   "start": 261.36,
+   "end": 263.56,
+   "text": "Unreasonable Effectiveness of Mathematics"
+  },
+  {
+   "start": 263.56,
+   "end": 264.96,
+   "text": "and Natural Sciences."
+  },
+  {
+   "start": 264.96,
+   "end": 269.4,
+   "text": "Such a beautiful paper, by the way."
+  },
+  {
+   "start": 269.4,
+   "end": 272.64,
+   "text": "Made me feel, to be honest,"
+  },
+  {
+   "start": 272.64,
+   "end": 275.56,
+   "text": "to confess my own work in the past few years"
+  },
+  {
+   "start": 275.56,
+   "end": 278.48,
+   "text": "on deep learning, heavily applied."
+  },
+  {
+   "start": 278.48,
+   "end": 280.44,
+   "text": "Made me feel that I was missing out"
+  },
+  {
+   "start": 280.44,
+   "end": 283.48,
+   "text": "on some of the beauty of nature"
+  },
+  {
+   "start": 283.48,
+   "end": 285.64,
+   "text": "in the way that math can uncover."
+  },
+  {
+   "start": 285.64,
+   "end": 290.44,
+   "text": "So let me just step away from the poetry of that for a second."
+  },
+  {
+   "start": 290.44,
+   "end": 293.12,
+   "text": "How do you see the role of math in your life?"
+  },
+  {
+   "start": 293.12,
+   "end": 295.64,
+   "text": "Is it a tool, is it poetry?"
+  },
+  {
+   "start": 295.64,
+   "end": 297.04,
+   "text": "Where does it sit?"
+  },
+  {
+   "start": 297.04,
+   "end": 301.48,
+   "text": "And does math for you have limits of what it can describe?"
+  },
+  {
+   "start": 301.48,
+   "end": 306.48,
+   "text": "Some people say that math is language which use God."
+  },
+  {
+   "start": 306.48,
+   "end": 307.32,
+   "text": "Use God."
+  },
+  {
+   "start": 308.28,
+   "end": 310.32,
+   "text": "So I believe that..."
+  },
+  {
+   "start": 310.32,
+   "end": 312.28,
+   "text": "Speak to God or use God or..."
+  },
+  {
+   "start": 312.28,
+   "end": 313.12,
+   "text": "Use God."
+  },
+  {
+   "start": 313.12,
+   "end": 314.08,
+   "text": "Use God."
+  },
+  {
+   "start": 314.08,
+   "end": 315.56,
+   "text": "Yeah."
+  },
+  {
+   "start": 315.56,
+   "end": 320.56,
+   "text": "So I believe that this article"
+  },
+  {
+   "start": 323.92,
+   "end": 327.84,
+   "text": "about effectiveness, unreasonable effectiveness of math,"
+  },
+  {
+   "start": 327.84,
+   "end": 332.12,
+   "text": "is that if you're looking at mathematical structures,"
+  },
+  {
+   "start": 332.12,
+   "end": 336.12,
+   "text": "they know something about reality."
+  },
+  {
+   "start": 336.12,
+   "end": 341.12,
+   "text": "And the most scientists from Natural Science,"
+  },
+  {
+   "start": 341.12,
+   "end": 346.12,
+   "text": "they're looking on equation and trying to understand reality."
+  },
+  {
+   "start": 347.12,
+   "end": 350.12,
+   "text": "So the same in machine learning."
+  },
+  {
+   "start": 350.12,
+   "end": 356.12,
+   "text": "If you try very carefully look on all equations"
+  },
+  {
+   "start": 356.12,
+   "end": 359.12,
+   "text": "which define conditional probability,"
+  },
+  {
+   "start": 359.12,
+   "end": 364.12,
+   "text": "you can understand something about reality"
+  },
+  {
+   "start": 364.12,
+   "end": 367.12,
+   "text": "more than from your fantasy."
+  },
+  {
+   "start": 367.12,
+   "end": 373.12,
+   "text": "So math can reveal the simple underlying principles of reality perhaps."
+  },
+  {
+   "start": 373.12,
+   "end": 376.12,
+   "text": "You know what means simple?"
+  },
+  {
+   "start": 376.12,
+   "end": 379.12,
+   "text": "It is very hard to discover them."
+  },
+  {
+   "start": 379.12,
+   "end": 383.12,
+   "text": "But then when you discover them and look at them,"
+  },
+  {
+   "start": 383.12,
+   "end": 386.12,
+   "text": "you see how beautiful they are."
+  },
+  {
+   "start": 386.12,
+   "end": 393.12,
+   "text": "And it is surprising why people did not see that before."
+  },
+  {
+   "start": 393.12,
+   "end": 397.12,
+   "text": "You're looking on equation and derive it from equations."
+  },
+  {
+   "start": 397.12,
+   "end": 403.12,
+   "text": "For example, I talked yesterday about least square method."
+  },
+  {
+   "start": 403.12,
+   "end": 408.12,
+   "text": "And people had a lot of fantasy how to improve least square method."
+  },
+  {
+   "start": 408.12,
+   "end": 412.12,
+   "text": "But if you're going step by step by solving some equations,"
+  },
+  {
+   "start": 412.12,
+   "end": 419.12,
+   "text": "you suddenly will get some term which after thinking,"
+  },
+  {
+   "start": 419.12,
+   "end": 424.12,
+   "text": "you understand that it describes position of observation point."
+  },
+  {
+   "start": 424.12,
+   "end": 428.12,
+   "text": "In least square method, we throw out a lot of information."
+  },
+  {
+   "start": 428.12,
+   "end": 431.12,
+   "text": "We don't look in composition of point of observations,"
+  },
+  {
+   "start": 431.12,
+   "end": 434.12,
+   "text": "we're looking only on residuals."
+  },
+  {
+   "start": 434.12,
+   "end": 439.12,
+   "text": "But when you understood that, that's very simple idea,"
+  },
+  {
+   "start": 439.12,
+   "end": 442.12,
+   "text": "but it's not too simple to understand."
+  },
+  {
+   "start": 442.12,
+   "end": 446.12,
+   "text": "And you can derive this just from equations."
+  },
+  {
+   "start": 446.12,
+   "end": 451.12,
+   "text": "So some simple algebra, a few steps will take you to something surprising"
+  },
+  {
+   "start": 451.12,
+   "end": 454.12,
+   "text": "that when you think about, you understand."
+  },
+  {
+   "start": 454.12,
+   "end": 462.12,
+   "text": "And that is proof that human intuition is not too rich and very primitive."
+  },
+  {
+   "start": 462.12,
+   "end": 468.12,
+   "text": "And it does not see very simple situations."
+  },
+  {
+   "start": 468.12,
+   "end": 470.12,
+   "text": "So let me take a step back."
+  },
+  {
+   "start": 470.12,
+   "end": 474.12,
+   "text": "In general, yes."
+  },
+  {
+   "start": 474.12,
+   "end": 481.12,
+   "text": "But what about human, as opposed to intuition, ingenuity?"
+  },
+  {
+   "start": 481.12,
+   "end": 486.12,
+   "text": "Moments of brilliance."
+  },
+  {
+   "start": 486.12,
+   "end": 489.12,
+   "text": "Do you have to be so hard on human intuition?"
+  },
+  {
+   "start": 489.12,
+   "end": 492.12,
+   "text": "Are there moments of brilliance in human intuition?"
+  },
+  {
+   "start": 492.12,
+   "end": 497.12,
+   "text": "They can leap ahead of math and then the math will catch up?"
+  },
+  {
+   "start": 497.12,
+   "end": 499.12,
+   "text": "I don't think so."
+  },
+  {
+   "start": 499.12,
+   "end": 506.12,
+   "text": "I think that the best human intuition, it is putting in axioms."
+  },
+  {
+   "start": 506.12,
+   "end": 508.12,
+   "text": "And then it is technical."
+  },
+  {
+   "start": 508.12,
+   "end": 511.12,
+   "text": "See where the axioms take you."
+  },
+  {
+   "start": 511.12,
+   "end": 515.12,
+   "text": "But if they correctly take axioms."
+  },
+  {
+   "start": 515.12,
+   "end": 521.12,
+   "text": "But it axiom polished during generations of scientists."
+  },
+  {
+   "start": 521.12,
+   "end": 525.12,
+   "text": "And this is integral wisdom."
+  },
+  {
+   "start": 525.12,
+   "end": 527.12,
+   "text": "That is beautifully put."
+  },
+  {
+   "start": 527.12,
+   "end": 536.12,
+   "text": "But if you maybe look at, when you think of Einstein and special relativity,"
+  },
+  {
+   "start": 536.12,
+   "end": 544.12,
+   "text": "what is the role of imagination coming first there in the moment of discovery of an idea?"
+  },
+  {
+   "start": 544.12,
+   "end": 550.12,
+   "text": "So there is obviously a mix of math and out of the box imagination there."
+  },
+  {
+   "start": 550.12,
+   "end": 552.12,
+   "text": "That I don't know."
+  },
+  {
+   "start": 552.12,
+   "end": 557.12,
+   "text": "Whatever I did, I exclude any imagination."
+  },
+  {
+   "start": 557.12,
+   "end": 562.12,
+   "text": "Because whatever I saw in machine learning that comes from imagination,"
+  },
+  {
+   "start": 562.12,
+   "end": 569.12,
+   "text": "like features, like deep learning, they are not relevant to the problem."
+  },
+  {
+   "start": 569.12,
+   "end": 574.12,
+   "text": "When you are looking very carefully from mathematical equations,"
+  },
+  {
+   "start": 574.12,
+   "end": 579.12,
+   "text": "you are deriving very simple theory, which goes far beyond theoretically"
+  },
+  {
+   "start": 579.12,
+   "end": 582.12,
+   "text": "than whatever people can imagine."
+  },
+  {
+   "start": 582.12,
+   "end": 584.12,
+   "text": "Because it is not good fantasy."
+  },
+  {
+   "start": 584.12,
+   "end": 586.12,
+   "text": "It is just interpretation."
+  },
+  {
+   "start": 586.12,
+   "end": 588.12,
+   "text": "It is just fantasy."
+  },
+  {
+   "start": 588.12,
+   "end": 591.12,
+   "text": "But it is not what you need."
+  },
+  {
+   "start": 591.12,
+   "end": 599.12,
+   "text": "You don't need any imagination to derive the main principle of machine learning."
+  },
+  {
+   "start": 599.12,
+   "end": 602.12,
+   "text": "When you think about learning and intelligence,"
+  },
+  {
+   "start": 602.12,
+   "end": 606.12,
+   "text": "maybe thinking about the human brain and trying to describe mathematically"
+  },
+  {
+   "start": 606.12,
+   "end": 613.12,
+   "text": "the process of learning, that is something like what happens in the human brain."
+  },
+  {
+   "start": 613.12,
+   "end": 617.12,
+   "text": "Do you think we have the tools currently?"
+  },
+  {
+   "start": 617.12,
+   "end": 621.12,
+   "text": "Do you think we will ever have the tools to try to describe that process of learning?"
+  },
+  {
+   "start": 621.12,
+   "end": 625.12,
+   "text": "It is not description what is going on."
+  },
+  {
+   "start": 625.12,
+   "end": 627.12,
+   "text": "It is interpretation."
+  },
+  {
+   "start": 627.12,
+   "end": 629.12,
+   "text": "It is your interpretation."
+  },
+  {
+   "start": 629.12,
+   "end": 632.12,
+   "text": "Your vision can be wrong."
+  },
+  {
+   "start": 632.12,
+   "end": 639.12,
+   "text": "You know, one guy invented microscope, Levenhuk, for the first time."
+  },
+  {
+   "start": 639.12,
+   "end": 645.12,
+   "text": "Only he got this instrument and he kept secret about microscope."
+  },
+  {
+   "start": 645.12,
+   "end": 649.12,
+   "text": "But he wrote a report in London Academy of Science."
+  },
+  {
+   "start": 649.12,
+   "end": 652.12,
+   "text": "In his report, when he was looking at the blood,"
+  },
+  {
+   "start": 652.12,
+   "end": 656.12,
+   "text": "he looked everywhere, on the water, on the blood, on the sperm."
+  },
+  {
+   "start": 656.12,
+   "end": 664.12,
+   "text": "But he described blood like fight between queen and king."
+  },
+  {
+   "start": 664.12,
+   "end": 672.12,
+   "text": "So, he saw blood cells, red cells, and he imagined that it is army fighting each other."
+  },
+  {
+   "start": 672.12,
+   "end": 677.12,
+   "text": "And it was his interpretation of situation."
+  },
+  {
+   "start": 677.12,
+   "end": 680.12,
+   "text": "And he sent this report in Academy of Science."
+  },
+  {
+   "start": 680.12,
+   "end": 684.12,
+   "text": "They very carefully looked because they believed that he is right."
+  },
+  {
+   "start": 684.12,
+   "end": 685.12,
+   "text": "He saw something."
+  },
+  {
+   "start": 685.12,
+   "end": 686.12,
+   "text": "Yes."
+  },
+  {
+   "start": 686.12,
+   "end": 688.12,
+   "text": "But he gave wrong interpretation."
+  },
+  {
+   "start": 688.12,
+   "end": 692.12,
+   "text": "And I believe the same can happen with brain."
+  },
+  {
+   "start": 692.12,
+   "end": 693.12,
+   "text": "With brain, yeah."
+  },
+  {
+   "start": 693.12,
+   "end": 695.12,
+   "text": "The most important part."
+  },
+  {
+   "start": 695.12,
+   "end": 699.12,
+   "text": "You know, I believe in human language."
+  },
+  {
+   "start": 699.12,
+   "end": 703.12,
+   "text": "In some proverbs, there is so much wisdom."
+  },
+  {
+   "start": 703.12,
+   "end": 714.12,
+   "text": "For example, people say that it is better than thousand days of diligent studies one day with great teacher."
+  },
+  {
+   "start": 714.12,
+   "end": 719.12,
+   "text": "But if I will ask you what teacher does, nobody knows."
+  },
+  {
+   "start": 719.12,
+   "end": 721.12,
+   "text": "And that is intelligence."
+  },
+  {
+   "start": 721.12,
+   "end": 732.12,
+   "text": "But we know from history and now from math and machine learning that teacher can do a lot."
+  },
+  {
+   "start": 732.12,
+   "end": 736.12,
+   "text": "So, what from a mathematical point of view is the great teacher?"
+  },
+  {
+   "start": 736.12,
+   "end": 737.12,
+   "text": "I don't know."
+  },
+  {
+   "start": 737.12,
+   "end": 738.12,
+   "text": "That's an open question."
+  },
+  {
+   "start": 738.12,
+   "end": 745.12,
+   "text": "No, but we can say what teacher can do."
+  },
+  {
+   "start": 745.12,
+   "end": 752.12,
+   "text": "He can introduce some invariants, some predicate for creating invariants."
+  },
+  {
+   "start": 752.12,
+   "end": 753.12,
+   "text": "How he doing it?"
+  },
+  {
+   "start": 753.12,
+   "end": 761.12,
+   "text": "I don't know because teacher knows reality and can describe from this reality a predicate, invariants."
+  },
+  {
+   "start": 761.12,
+   "end": 769.12,
+   "text": "But he knows that when you're using invariant, you can decrease number of observations hundred times."
+  },
+  {
+   "start": 769.12,
+   "end": 773.12,
+   "text": "So, but maybe try to pull that apart a little bit."
+  },
+  {
+   "start": 773.12,
+   "end": 779.12,
+   "text": "I think you mentioned like a piano teacher saying to the student, play like a butterfly."
+  },
+  {
+   "start": 779.12,
+   "end": 780.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 780.12,
+   "end": 781.12,
+   "text": "I play piano."
+  },
+  {
+   "start": 781.12,
+   "end": 783.12,
+   "text": "I play guitar for a long time."
+  },
+  {
+   "start": 783.12,
+   "end": 792.12,
+   "text": "Yeah, maybe it's romantic, poetic, but it feels like there's a lot of truth in that statement."
+  },
+  {
+   "start": 792.12,
+   "end": 795.12,
+   "text": "Like there is a lot of instruction in that statement."
+  },
+  {
+   "start": 795.12,
+   "end": 797.12,
+   "text": "And so, can you pull that apart?"
+  },
+  {
+   "start": 797.12,
+   "end": 799.12,
+   "text": "What is that?"
+  },
+  {
+   "start": 799.12,
+   "end": 802.12,
+   "text": "The language itself may not contain this information."
+  },
+  {
+   "start": 802.12,
+   "end": 804.12,
+   "text": "It is not blah, blah, blah."
+  },
+  {
+   "start": 804.12,
+   "end": 805.12,
+   "text": "It is not blah, blah, blah."
+  },
+  {
+   "start": 805.12,
+   "end": 806.12,
+   "text": "It affects you."
+  },
+  {
+   "start": 806.12,
+   "end": 807.12,
+   "text": "It's what?"
+  },
+  {
+   "start": 807.12,
+   "end": 808.12,
+   "text": "It affects you."
+  },
+  {
+   "start": 808.12,
+   "end": 809.12,
+   "text": "It affects your playing."
+  },
+  {
+   "start": 809.12,
+   "end": 814.12,
+   "text": "Yes, it does, but it's not the laying."
+  },
+  {
+   "start": 814.12,
+   "end": 818.12,
+   "text": "It feels like what is the information being exchanged there?"
+  },
+  {
+   "start": 818.12,
+   "end": 819.12,
+   "text": "What is the nature of information?"
+  },
+  {
+   "start": 819.12,
+   "end": 821.12,
+   "text": "What is the representation of that information?"
+  },
+  {
+   "start": 821.12,
+   "end": 825.12,
+   "text": "I believe that it is sort of predicate, but I don't know."
+  },
+  {
+   "start": 825.12,
+   "end": 829.12,
+   "text": "That is exactly what intelligence and machine learning should be."
+  },
+  {
+   "start": 829.12,
+   "end": 830.12,
+   "text": "Yes."
+  },
+  {
+   "start": 830.12,
+   "end": 833.12,
+   "text": "Because the rest is just mathematical technique."
+  },
+  {
+   "start": 833.12,
+   "end": 843.12,
+   "text": "I think that what was discovered recently is that there is two mechanism of learning."
+  },
+  {
+   "start": 843.12,
+   "end": 848.12,
+   "text": "One called strong convergence mechanism and weak convergence mechanism."
+  },
+  {
+   "start": 848.12,
+   "end": 851.12,
+   "text": "Before, people use only one convergence."
+  },
+  {
+   "start": 851.12,
+   "end": 856.12,
+   "text": "In weak convergence mechanism, you can use predicate."
+  },
+  {
+   "start": 856.12,
+   "end": 863.12,
+   "text": "That's what play like butterfly and it will immediately affect your playing."
+  },
+  {
+   "start": 863.12,
+   "end": 867.12,
+   "text": "You know, there is English proverb, great."
+  },
+  {
+   "start": 867.12,
+   "end": 875.12,
+   "text": "If it looks like a duck, swims like a duck, and quack like a duck, then it is probably duck."
+  },
+  {
+   "start": 875.12,
+   "end": 876.12,
+   "text": "Yes."
+  },
+  {
+   "start": 876.12,
+   "end": 880.12,
+   "text": "But this is exact about predicate."
+  },
+  {
+   "start": 880.12,
+   "end": 883.12,
+   "text": "Looks like a duck, what it means."
+  },
+  {
+   "start": 883.12,
+   "end": 887.12,
+   "text": "You saw many ducks that you're training data."
+  },
+  {
+   "start": 887.12,
+   "end": 896.12,
+   "text": "So, you have description of how looks integral looks ducks."
+  },
+  {
+   "start": 896.12,
+   "end": 897.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 897.12,
+   "end": 899.12,
+   "text": "The visual characteristics of a duck."
+  },
+  {
+   "start": 899.12,
+   "end": 900.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 900.12,
+   "end": 904.12,
+   "text": "But you want and you have model for recognition."
+  },
+  {
+   "start": 904.12,
+   "end": 912.12,
+   "text": "So, you would like so that theoretical description from model coincide with empirical description,"
+  },
+  {
+   "start": 912.12,
+   "end": 914.12,
+   "text": "which you saw on territory."
+  },
+  {
+   "start": 914.12,
+   "end": 918.12,
+   "text": "So, about looks like a duck, it is general."
+  },
+  {
+   "start": 918.12,
+   "end": 921.12,
+   "text": "But what about swims like a duck?"
+  },
+  {
+   "start": 921.12,
+   "end": 923.12,
+   "text": "You should know that duck swims."
+  },
+  {
+   "start": 923.12,
+   "end": 926.12,
+   "text": "You can say it play chess like a duck."
+  },
+  {
+   "start": 926.12,
+   "end": 927.12,
+   "text": "Okay."
+  },
+  {
+   "start": 927.12,
+   "end": 929.12,
+   "text": "Duck doesn't play chess."
+  },
+  {
+   "start": 929.12,
+   "end": 935.12,
+   "text": "And it is completely legal predicate, but it is useless."
+  },
+  {
+   "start": 935.12,
+   "end": 941.12,
+   "text": "So, half teacher can recognize not useless predicate."
+  },
+  {
+   "start": 941.12,
+   "end": 947.12,
+   "text": "So, up to now, we don't use this predicate in existing machine learning."
+  },
+  {
+   "start": 947.12,
+   "end": 950.12,
+   "text": "So, why we need zillions of data."
+  },
+  {
+   "start": 950.12,
+   "end": 955.12,
+   "text": "But in this English proverb, they use only three predicate."
+  },
+  {
+   "start": 955.12,
+   "end": 959.12,
+   "text": "Looks like a duck, swims like a duck, and quack like a duck."
+  },
+  {
+   "start": 959.12,
+   "end": 968.12,
+   "text": "So, you can't deny the fact that swims like a duck and quacks like a duck has humor in it, has ambiguity."
+  },
+  {
+   "start": 968.12,
+   "end": 972.12,
+   "text": "Let's talk about swim like a duck."
+  },
+  {
+   "start": 972.12,
+   "end": 976.12,
+   "text": "It doesn't say jump like a duck."
+  },
+  {
+   "start": 976.12,
+   "end": 977.12,
+   "text": "Why?"
+  },
+  {
+   "start": 977.12,
+   "end": 978.12,
+   "text": "Because..."
+  },
+  {
+   "start": 978.12,
+   "end": 980.12,
+   "text": "It's not relevant."
+  },
+  {
+   "start": 980.12,
+   "end": 987.12,
+   "text": "But that means that you know ducks, you know different birds, you know animals."
+  },
+  {
+   "start": 987.12,
+   "end": 992.12,
+   "text": "And you derive from this that it is relevant to say swim like a duck."
+  },
+  {
+   "start": 992.12,
+   "end": 1002.12,
+   "text": "So, underneath, in order for us to understand swims like a duck, it feels like we need to know millions of other little pieces of information."
+  },
+  {
+   "start": 1002.12,
+   "end": 1004.12,
+   "text": "Which we pick up along the way."
+  },
+  {
+   "start": 1004.12,
+   "end": 1005.12,
+   "text": "You don't think so."
+  },
+  {
+   "start": 1005.12,
+   "end": 1015.12,
+   "text": "There doesn't need to be this knowledge base in those statements carries some rich information that helps us understand the essence of duck."
+  },
+  {
+   "start": 1015.12,
+   "end": 1017.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 1017.12,
+   "end": 1021.12,
+   "text": "How far are we from integrating predicates?"
+  },
+  {
+   "start": 1021.12,
+   "end": 1027.12,
+   "text": "You know that when you consider complete theory of machine learning."
+  },
+  {
+   "start": 1027.12,
+   "end": 1032.12,
+   "text": "So, what it does, you have a lot of functions."
+  },
+  {
+   "start": 1032.12,
+   "end": 1037.12,
+   "text": "And then you're talking it looks like a duck."
+  },
+  {
+   "start": 1037.12,
+   "end": 1040.12,
+   "text": "You see your training data."
+  },
+  {
+   "start": 1040.12,
+   "end": 1051.12,
+   "text": "From training data you recognize like expected duck should look."
+  },
+  {
+   "start": 1051.12,
+   "end": 1060.12,
+   "text": "Then you remove all functions which does not look like you think it should look from training data."
+  },
+  {
+   "start": 1060.12,
+   "end": 1066.12,
+   "text": "So, you decrease amount of function from which you pick up one."
+  },
+  {
+   "start": 1066.12,
+   "end": 1072.12,
+   "text": "Then you give a second predicate and again decrease the set of function."
+  },
+  {
+   "start": 1072.12,
+   "end": 1076.12,
+   "text": "And after that you pick up the best function you can find."
+  },
+  {
+   "start": 1076.12,
+   "end": 1078.12,
+   "text": "It is standard machine learning."
+  },
+  {
+   "start": 1078.12,
+   "end": 1083.12,
+   "text": "So, why you need not too many examples?"
+  },
+  {
+   "start": 1083.12,
+   "end": 1086.12,
+   "text": "Because your predicates aren't very good?"
+  },
+  {
+   "start": 1086.12,
+   "end": 1097.12,
+   "text": "That means that predicates are very good because every predicate is invented to decrease admissible set of function."
+  },
+  {
+   "start": 1097.12,
+   "end": 1102.12,
+   "text": "So, you talk about admissible set of functions and you talk about good functions."
+  },
+  {
+   "start": 1102.12,
+   "end": 1104.12,
+   "text": "So, what makes a good function?"
+  },
+  {
+   "start": 1104.12,
+   "end": 1115.12,
+   "text": "So, admissible set of function is set of function which has small capacity or small diversity, small VC dimension example."
+  },
+  {
+   "start": 1115.12,
+   "end": 1117.12,
+   "text": "Which contain good function inside."
+  },
+  {
+   "start": 1117.12,
+   "end": 1125.12,
+   "text": "So, by the way for people who don't know VC, you're the V in the VC."
+  },
+  {
+   "start": 1125.12,
+   "end": 1130.12,
+   "text": "So, how would you describe to lay person what VC theory is?"
+  },
+  {
+   "start": 1130.12,
+   "end": 1132.12,
+   "text": "How would you describe VC?"
+  },
+  {
+   "start": 1132.12,
+   "end": 1134.12,
+   "text": "So, when you have a machine."
+  },
+  {
+   "start": 1134.12,
+   "end": 1142.12,
+   "text": "So, machine capable to pick up one function from the admissible set of function."
+  },
+  {
+   "start": 1142.12,
+   "end": 1147.12,
+   "text": "But set of admissible function can be big."
+  },
+  {
+   "start": 1147.12,
+   "end": 1151.12,
+   "text": "So, it contain all continuous functions and it's useless."
+  },
+  {
+   "start": 1151.12,
+   "end": 1155.12,
+   "text": "You don't have so many examples to pick up function."
+  },
+  {
+   "start": 1155.12,
+   "end": 1157.12,
+   "text": "But it can be small."
+  },
+  {
+   "start": 1157.12,
+   "end": 1164.12,
+   "text": "Small, we call it capacity but maybe better called diversity."
+  },
+  {
+   "start": 1164.12,
+   "end": 1167.12,
+   "text": "So, not very different function in the set."
+  },
+  {
+   "start": 1167.12,
+   "end": 1171.12,
+   "text": "It's infinite set of function but not very diverse."
+  },
+  {
+   "start": 1171.12,
+   "end": 1174.12,
+   "text": "So, it is small VC dimension."
+  },
+  {
+   "start": 1174.12,
+   "end": 1181.12,
+   "text": "When VC dimension is small, you need small amount of training data."
+  },
+  {
+   "start": 1181.12,
+   "end": 1193.12,
+   "text": "So, the goal is to create admissible set of functions which is have small VC dimension and contain good function."
+  },
+  {
+   "start": 1193.12,
+   "end": 1202.12,
+   "text": "Then you will be able to pick up the function using small amount of observations."
+  },
+  {
+   "start": 1202.12,
+   "end": 1206.12,
+   "text": "So, that is the task of learning?"
+  },
+  {
+   "start": 1206.12,
+   "end": 1207.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 1207.12,
+   "end": 1217.12,
+   "text": "Is creating a set of admissible functions that has a small VC dimension and then you've figure out a clever way of picking up?"
+  },
+  {
+   "start": 1217.12,
+   "end": 1222.12,
+   "text": "No, that is goal of learning which I formulated yesterday."
+  },
+  {
+   "start": 1222.12,
+   "end": 1230.12,
+   "text": "Statistical learning theory does not involve in creating admissible set of function."
+  },
+  {
+   "start": 1230.12,
+   "end": 1239.12,
+   "text": "In classical learning theory, everywhere, 100% in textbook, the set of function, admissible set of function is given."
+  },
+  {
+   "start": 1239.12,
+   "end": 1247.12,
+   "text": "But this is science about nothing because the most difficult problem to create admissible set of functions"
+  },
+  {
+   "start": 1247.12,
+   "end": 1255.12,
+   "text": "given, say, a lot of functions, continuum set of function, create admissible set of functions."
+  },
+  {
+   "start": 1255.12,
+   "end": 1262.12,
+   "text": "That means that it has finite VC dimension, small VC dimension and contain good function."
+  },
+  {
+   "start": 1262.12,
+   "end": 1265.12,
+   "text": "So, this was out of consideration."
+  },
+  {
+   "start": 1265.12,
+   "end": 1267.12,
+   "text": "So, what's the process of doing that?"
+  },
+  {
+   "start": 1267.12,
+   "end": 1268.12,
+   "text": "I mean, it's fascinating."
+  },
+  {
+   "start": 1268.12,
+   "end": 1273.12,
+   "text": "What is the process of creating this admissible set of functions?"
+  },
+  {
+   "start": 1273.12,
+   "end": 1275.12,
+   "text": "That is invariant."
+  },
+  {
+   "start": 1275.12,
+   "end": 1276.12,
+   "text": "That's invariant."
+  },
+  {
+   "start": 1276.12,
+   "end": 1290.12,
+   "text": "Yeah, you're looking of properties of training data and properties means that you have some function"
+  },
+  {
+   "start": 1290.12,
+   "end": 1299.12,
+   "text": "and you just count what is value, average value of function on training data."
+  },
+  {
+   "start": 1299.12,
+   "end": 1306.12,
+   "text": "You have model and what is expectation of this function on the model and they should coincide."
+  },
+  {
+   "start": 1306.12,
+   "end": 1311.12,
+   "text": "So, the problem is about how to pick up functions."
+  },
+  {
+   "start": 1311.12,
+   "end": 1314.12,
+   "text": "It can be any function."
+  },
+  {
+   "start": 1314.12,
+   "end": 1320.12,
+   "text": "In fact, it is true for all functions."
+  },
+  {
+   "start": 1320.12,
+   "end": 1331.12,
+   "text": "But because when we're talking, say, duck does not jumping, so you don't ask question jump like a duck"
+  },
+  {
+   "start": 1331.12,
+   "end": 1333.12,
+   "text": "because it is trivial."
+  },
+  {
+   "start": 1333.12,
+   "end": 1336.12,
+   "text": "It does not jumping and doesn't help you to recognize jump."
+  },
+  {
+   "start": 1336.12,
+   "end": 1344.12,
+   "text": "But you know something, which question to ask and you're asking it seems like a duck,"
+  },
+  {
+   "start": 1344.12,
+   "end": 1348.12,
+   "text": "but looks like a duck at this general situation."
+  },
+  {
+   "start": 1348.12,
+   "end": 1356.12,
+   "text": "Looks like, say, guy who have this illness, this disease."
+  },
+  {
+   "start": 1356.12,
+   "end": 1359.12,
+   "text": "It is legal."
+  },
+  {
+   "start": 1359.12,
+   "end": 1367.12,
+   "text": "So, there is a general type of predicate looks like and special type of predicate,"
+  },
+  {
+   "start": 1367.12,
+   "end": 1371.12,
+   "text": "which related to this specific problem."
+  },
+  {
+   "start": 1371.12,
+   "end": 1376.12,
+   "text": "And that is intelligence part of all this business and that where teacher is involved."
+  },
+  {
+   "start": 1376.12,
+   "end": 1381.12,
+   "text": "Incorporating the specialized predicates."
+  },
+  {
+   "start": 1381.12,
+   "end": 1388.12,
+   "text": "What do you think about deep learning as neural networks, these arbitrary architectures"
+  },
+  {
+   "start": 1388.12,
+   "end": 1393.12,
+   "text": "as helping accomplish some of the tasks you're thinking about?"
+  },
+  {
+   "start": 1393.12,
+   "end": 1395.12,
+   "text": "Their effectiveness or lack thereof?"
+  },
+  {
+   "start": 1395.12,
+   "end": 1400.12,
+   "text": "What are the weaknesses and what are the possible strengths?"
+  },
+  {
+   "start": 1400.12,
+   "end": 1409.12,
+   "text": "You know, I think that this is fantasy, everything which like deep learning, like features."
+  },
+  {
+   "start": 1409.12,
+   "end": 1414.12,
+   "text": "Let me give you this example."
+  },
+  {
+   "start": 1414.12,
+   "end": 1419.12,
+   "text": "One of the greatest books is Churchill book about history of Second World War."
+  },
+  {
+   "start": 1419.12,
+   "end": 1433.12,
+   "text": "And he started this book describing that in old time when war is over, so the great kings,"
+  },
+  {
+   "start": 1433.12,
+   "end": 1440.12,
+   "text": "they gathered together, almost all of them were relatives, and they discussed what should"
+  },
+  {
+   "start": 1440.12,
+   "end": 1443.12,
+   "text": "be done, how to create peace."
+  },
+  {
+   "start": 1443.12,
+   "end": 1445.12,
+   "text": "And they came to agreement."
+  },
+  {
+   "start": 1445.12,
+   "end": 1453.12,
+   "text": "And when happened First World War, the general public came in power."
+  },
+  {
+   "start": 1453.12,
+   "end": 1458.12,
+   "text": "And they were so greedy that robbed Germany."
+  },
+  {
+   "start": 1458.12,
+   "end": 1464.12,
+   "text": "And it was clear for everybody that it is not peace, that peace will last only 20 years"
+  },
+  {
+   "start": 1464.12,
+   "end": 1468.12,
+   "text": "because they were not professionals."
+  },
+  {
+   "start": 1468.12,
+   "end": 1472.12,
+   "text": "And the same I see in machine learning."
+  },
+  {
+   "start": 1472.12,
+   "end": 1478.12,
+   "text": "There are mathematicians who are looking for the problem from a very deep point of view,"
+  },
+  {
+   "start": 1478.12,
+   "end": 1480.12,
+   "text": "mathematical point of view."
+  },
+  {
+   "start": 1480.12,
+   "end": 1486.12,
+   "text": "And there are computer scientists who mostly does not know mathematics."
+  },
+  {
+   "start": 1486.12,
+   "end": 1489.12,
+   "text": "They just have interpretation of that."
+  },
+  {
+   "start": 1489.12,
+   "end": 1494.12,
+   "text": "And they invented a lot of blah, blah, blah interpretations like deep learning."
+  },
+  {
+   "start": 1494.12,
+   "end": 1495.12,
+   "text": "Why you need deep learning?"
+  },
+  {
+   "start": 1495.12,
+   "end": 1497.12,
+   "text": "Mathematic does not know deep learning."
+  },
+  {
+   "start": 1497.12,
+   "end": 1500.12,
+   "text": "Mathematic does not know neurons."
+  },
+  {
+   "start": 1500.12,
+   "end": 1502.12,
+   "text": "It is just function."
+  },
+  {
+   "start": 1502.12,
+   "end": 1509.12,
+   "text": "If you like to say piecewise linear function, say that and do in class of piecewise linear"
+  },
+  {
+   "start": 1509.12,
+   "end": 1510.12,
+   "text": "function."
+  },
+  {
+   "start": 1510.12,
+   "end": 1512.12,
+   "text": "But they invent something."
+  },
+  {
+   "start": 1512.12,
+   "end": 1522.12,
+   "text": "And then they try to prove advantage of that through interpretations, which mostly wrong."
+  },
+  {
+   "start": 1522.12,
+   "end": 1527.12,
+   "text": "And when it's not enough, they appeal to brain, which they know nothing about that."
+  },
+  {
+   "start": 1527.12,
+   "end": 1530.12,
+   "text": "Nobody knows what's going on in the brain."
+  },
+  {
+   "start": 1530.12,
+   "end": 1534.12,
+   "text": "So, I think that more reliable work on math."
+  },
+  {
+   "start": 1534.12,
+   "end": 1536.12,
+   "text": "This is a mathematical problem."
+  },
+  {
+   "start": 1536.12,
+   "end": 1539.12,
+   "text": "Do your best to solve this problem."
+  },
+  {
+   "start": 1539.12,
+   "end": 1545.12,
+   "text": "Try to understand that there is not only one way of convergence, which is strong way of"
+  },
+  {
+   "start": 1545.12,
+   "end": 1546.12,
+   "text": "convergence."
+  },
+  {
+   "start": 1546.12,
+   "end": 1549.12,
+   "text": "There is a weak way of convergence, which requires predicate."
+  },
+  {
+   "start": 1549.12,
+   "end": 1556.12,
+   "text": "And if you will go through all this stuff, you will see that you don't need deep learning."
+  },
+  {
+   "start": 1556.12,
+   "end": 1563.12,
+   "text": "Even more, I would say one of the theory, which called represented theory."
+  },
+  {
+   "start": 1563.12,
+   "end": 1576.12,
+   "text": "It says that optimal solution of mathematical problem, which is described learning is on"
+  },
+  {
+   "start": 1576.12,
+   "end": 1581.12,
+   "text": "shadow network, not on deep learning."
+  },
+  {
+   "start": 1581.12,
+   "end": 1582.12,
+   "text": "And a shallow network."
+  },
+  {
+   "start": 1582.12,
+   "end": 1583.12,
+   "text": "Yeah."
+  },
+  {
+   "start": 1583.12,
+   "end": 1584.12,
+   "text": "The ultimate problem is there."
+  },
+  {
+   "start": 1584.12,
+   "end": 1585.12,
+   "text": "Absolutely."
+  },
+  {
+   "start": 1585.12,
+   "end": 1589.12,
+   "text": "In the end, what you're saying is exactly right."
+  },
+  {
+   "start": 1589.12,
+   "end": 1597.12,
+   "text": "The question is you have no value for throwing something on the table, playing with it, not"
+  },
+  {
+   "start": 1597.12,
+   "end": 1598.12,
+   "text": "math."
+  },
+  {
+   "start": 1598.12,
+   "end": 1603.12,
+   "text": "It's like a neural network where you said throwing something in the bucket or the biological"
+  },
+  {
+   "start": 1603.12,
+   "end": 1607.12,
+   "text": "example and looking at kings and queens or the cells or the microscope."
+  },
+  {
+   "start": 1607.12,
+   "end": 1615.12,
+   "text": "You don't see value in imagining the cells or kings and queens and using that as inspiration"
+  },
+  {
+   "start": 1615.12,
+   "end": 1619.12,
+   "text": "and imagination for where the math will eventually lead you."
+  },
+  {
+   "start": 1619.12,
+   "end": 1626.12,
+   "text": "You think that interpretation basically deceives you in a way that's not productive."
+  },
+  {
+   "start": 1626.12,
+   "end": 1637.12,
+   "text": "I think that if you're trying to analyze this business of learning and especially discussion"
+  },
+  {
+   "start": 1637.12,
+   "end": 1644.12,
+   "text": "about deep learning, it is discussion about interpretation, not about things, about what"
+  },
+  {
+   "start": 1644.12,
+   "end": 1646.12,
+   "text": "you can say about things."
+  },
+  {
+   "start": 1646.12,
+   "end": 1647.12,
+   "text": "That's right."
+  },
+  {
+   "start": 1647.12,
+   "end": 1649.12,
+   "text": "But aren't you surprised by the beauty of it?"
+  },
+  {
+   "start": 1649.12,
+   "end": 1658.2,
+   "text": "So not mathematical beauty, but the fact that it works at all or are you criticizing that"
+  },
+  {
+   "start": 1658.2,
+   "end": 1667.88,
+   "text": "very beauty, our human desire to interpret, to find our silly interpretations in these"
+  },
+  {
+   "start": 1667.88,
+   "end": 1669.84,
+   "text": "constructs?"
+  },
+  {
+   "start": 1669.84,
+   "end": 1671.32,
+   "text": "Let me ask you this."
+  },
+  {
+   "start": 1671.32,
+   "end": 1677.1,
+   "text": "Are you surprised and does it inspire you?"
+  },
+  {
+   "start": 1677.1,
+   "end": 1683.52,
+   "text": "How do you feel about the success of a system like AlphaGo at beating the game of Go?"
+  },
+  {
+   "start": 1683.52,
+   "end": 1691.6,
+   "text": "Using neural networks to estimate the quality of a board and the quality of the position."
+  },
+  {
+   "start": 1691.6,
+   "end": 1694.6,
+   "text": "That is your interpretation, quality of the board."
+  },
+  {
+   "start": 1694.6,
+   "end": 1695.6,
+   "text": "Yeah, yes."
+  },
+  {
+   "start": 1695.6,
+   "end": 1696.6,
+   "text": "Yeah."
+  },
+  {
+   "start": 1696.6,
+   "end": 1700.32,
+   "text": "So it's not our interpretation."
+  },
+  {
+   "start": 1700.32,
+   "end": 1705.92,
+   "text": "The fact is a neural network system, it doesn't matter, a learning system that we don't I"
+  },
+  {
+   "start": 1705.92,
+   "end": 1710.16,
+   "text": "think mathematically understand that well, beats the best human player, does something"
+  },
+  {
+   "start": 1710.16,
+   "end": 1711.16,
+   "text": "that was thought impossible."
+  },
+  {
+   "start": 1711.16,
+   "end": 1715.16,
+   "text": "That means that it's not a very difficult problem."
+  },
+  {
+   "start": 1715.16,
+   "end": 1720.2,
+   "text": "So you empirically, we've empirically have discovered that this is not a very difficult"
+  },
+  {
+   "start": 1720.2,
+   "end": 1721.2,
+   "text": "problem."
+  },
+  {
+   "start": 1721.2,
+   "end": 1722.2,
+   "text": "Yeah."
+  },
+  {
+   "start": 1722.2,
+   "end": 1724.08,
+   "text": "It's true."
+  },
+  {
+   "start": 1724.08,
+   "end": 1728.72,
+   "text": "So maybe, can't argue."
+  },
+  {
+   "start": 1728.72,
+   "end": 1736.68,
+   "text": "So even more I would say that if they use deep learning, it is not the most effective"
+  },
+  {
+   "start": 1736.68,
+   "end": 1740.32,
+   "text": "way of learning theory."
+  },
+  {
+   "start": 1740.32,
+   "end": 1748.8,
+   "text": "And usually when people use deep learning, they're using zillions of training data."
+  },
+  {
+   "start": 1748.8,
+   "end": 1750.48,
+   "text": "Yeah."
+  },
+  {
+   "start": 1750.48,
+   "end": 1753.52,
+   "text": "But you don't need this."
+  },
+  {
+   "start": 1753.52,
+   "end": 1763.24,
+   "text": "So I describe challenge, can we do some problems which do well deep learning method, this deep"
+  },
+  {
+   "start": 1763.24,
+   "end": 1768.4,
+   "text": "net, using hundred times less training data."
+  },
+  {
+   "start": 1768.4,
+   "end": 1778.56,
+   "text": "Even more, some problems deep learning cannot solve because it's not necessary they create"
+  },
+  {
+   "start": 1778.56,
+   "end": 1780.84,
+   "text": "admissible set of function."
+  },
+  {
+   "start": 1780.84,
+   "end": 1785.84,
+   "text": "To create deep architecture means to create admissible set of functions."
+  },
+  {
+   "start": 1785.84,
+   "end": 1790.68,
+   "text": "You cannot say that you're creating good admissible set of functions."
+  },
+  {
+   "start": 1790.68,
+   "end": 1792.76,
+   "text": "You just, it's your fantasy."
+  },
+  {
+   "start": 1792.76,
+   "end": 1794.96,
+   "text": "It does not come from us."
+  },
+  {
+   "start": 1794.96,
+   "end": 1800.28,
+   "text": "But it is possible to create admissible set of functions because you have your training"
+  },
+  {
+   "start": 1800.28,
+   "end": 1801.28,
+   "text": "data."
+  },
+  {
+   "start": 1801.28,
+   "end": 1810.6,
+   "text": "That actually for mathematicians, when you consider a variant, you need to use law of"
+  },
+  {
+   "start": 1810.6,
+   "end": 1811.6,
+   "text": "large numbers."
+  },
+  {
+   "start": 1811.6,
+   "end": 1820.84,
+   "text": "When you're making training in existing algorithm, you need uniform law of large numbers, which"
+  },
+  {
+   "start": 1820.84,
+   "end": 1825.3,
+   "text": "is much more difficult, it requires VC dimension and all this stuff."
+  },
+  {
+   "start": 1825.3,
+   "end": 1833.48,
+   "text": "But nevertheless, if you use both weak and strong way of convergence, you can decrease"
+  },
+  {
+   "start": 1833.48,
+   "end": 1835.24,
+   "text": "a lot of training data."
+  },
+  {
+   "start": 1835.24,
+   "end": 1841.36,
+   "text": "You could do the three, the swims like a duck and quacks like a duck."
+  },
+  {
+   "start": 1841.36,
+   "end": 1848.82,
+   "text": "So let's step back and think about human intelligence in general."
+  },
+  {
+   "start": 1848.82,
+   "end": 1854.12,
+   "text": "Clearly that has evolved in a non mathematical way."
+  },
+  {
+   "start": 1854.12,
+   "end": 1864.28,
+   "text": "It wasn't, as far as we know, God or whoever didn't come up with a model and place in our"
+  },
+  {
+   "start": 1864.28,
+   "end": 1865.88,
+   "text": "brain of admissible functions."
+  },
+  {
+   "start": 1865.88,
+   "end": 1866.88,
+   "text": "It kind of evolved."
+  },
+  {
+   "start": 1866.88,
+   "end": 1869.72,
+   "text": "I don't know, maybe you have a view on this."
+  },
+  {
+   "start": 1869.72,
+   "end": 1876.92,
+   "text": "So Alan Turing in the 50s, in his paper, asked and rejected the question, can machines think?"
+  },
+  {
+   "start": 1876.92,
+   "end": 1883.96,
+   "text": "It's not a very useful question, but can you briefly entertain this useful, useless question?"
+  },
+  {
+   "start": 1883.96,
+   "end": 1885.72,
+   "text": "Can machines think?"
+  },
+  {
+   "start": 1885.72,
+   "end": 1888.56,
+   "text": "So talk about intelligence and your view of it."
+  },
+  {
+   "start": 1888.56,
+   "end": 1889.88,
+   "text": "I don't know that."
+  },
+  {
+   "start": 1889.88,
+   "end": 1895.56,
+   "text": "I know that Turing described imitation."
+  },
+  {
+   "start": 1895.56,
+   "end": 1903.06,
+   "text": "If computer can imitate human being, let's call it intelligent."
+  },
+  {
+   "start": 1903.06,
+   "end": 1906.72,
+   "text": "And he understands that it is not thinking computer."
+  },
+  {
+   "start": 1906.72,
+   "end": 1909.48,
+   "text": "He completely understands what he's doing."
+  },
+  {
+   "start": 1909.48,
+   "end": 1913.84,
+   "text": "But he set up problem of imitation."
+  },
+  {
+   "start": 1913.84,
+   "end": 1918.0,
+   "text": "So now we understand that the problem is not in imitation."
+  },
+  {
+   "start": 1918.0,
+   "end": 1924.36,
+   "text": "I'm not sure that intelligence is just inside of us."
+  },
+  {
+   "start": 1924.36,
+   "end": 1926.68,
+   "text": "It may be also outside of us."
+  },
+  {
+   "start": 1926.68,
+   "end": 1929.44,
+   "text": "I have several observations."
+  },
+  {
+   "start": 1929.44,
+   "end": 1940.36,
+   "text": "So when I prove some theorem, it's very difficult theorem, in couple of years, in several places,"
+  },
+  {
+   "start": 1940.36,
+   "end": 1947.14,
+   "text": "people prove the same theorem, say, Sawyer Lemma, after us was done, then another guys"
+  },
+  {
+   "start": 1947.14,
+   "end": 1948.96,
+   "text": "proved the same theorem."
+  },
+  {
+   "start": 1948.96,
+   "end": 1952.28,
+   "text": "In the history of science, it's happened all the time."
+  },
+  {
+   "start": 1952.28,
+   "end": 1960.6,
+   "text": "For example, geometry, it's happened simultaneously, first it did Lobachevsky and then Gauss and"
+  },
+  {
+   "start": 1960.6,
+   "end": 1968.8,
+   "text": "Boyai and another guys, and it's approximately in 10 times period, 10 years period of time."
+  },
+  {
+   "start": 1968.8,
+   "end": 1971.76,
+   "text": "And I saw a lot of examples like that."
+  },
+  {
+   "start": 1971.76,
+   "end": 1977.8,
+   "text": "And many mathematicians think that when they develop something, they develop something"
+  },
+  {
+   "start": 1977.8,
+   "end": 1981.6,
+   "text": "in general which affect everybody."
+  },
+  {
+   "start": 1981.6,
+   "end": 1987.32,
+   "text": "So maybe our model that intelligence is only inside of us is incorrect."
+  },
+  {
+   "start": 1987.32,
+   "end": 1989.32,
+   "text": "It's our interpretation."
+  },
+  {
+   "start": 1989.32,
+   "end": 1995.8,
+   "text": "It might be there exists some connection with world intelligence."
+  },
+  {
+   "start": 1995.8,
+   "end": 1996.8,
+   "text": "I don't know."
+  },
+  {
+   "start": 1996.8,
+   "end": 1999.04,
+   "text": "You're almost like plugging in into..."
+  },
+  {
+   "start": 1999.04,
+   "end": 2001.24,
+   "text": "Yeah, exactly."
+  },
+  {
+   "start": 2001.24,
+   "end": 2002.64,
+   "text": "And contributing to this..."
+  },
+  {
+   "start": 2002.64,
+   "end": 2004.36,
+   "text": "Into a big network."
+  },
+  {
+   "start": 2004.36,
+   "end": 2008.36,
+   "text": "Into a big, maybe in your own network."
+  },
+  {
+   "start": 2008.36,
+   "end": 2017.4,
+   "text": "On the flip side of that, maybe you can comment on big O complexity and how you see classifying"
+  },
+  {
+   "start": 2017.4,
+   "end": 2022.24,
+   "text": "algorithms by worst case running time in relation to their input."
+  },
+  {
+   "start": 2022.24,
+   "end": 2027.84,
+   "text": "So that way of thinking about functions, do you think p equals np, do you think that's"
+  },
+  {
+   "start": 2027.84,
+   "end": 2029.12,
+   "text": "an interesting question?"
+  },
+  {
+   "start": 2029.12,
+   "end": 2032.0,
+   "text": "Yeah, it is an interesting question."
+  },
+  {
+   "start": 2032.0,
+   "end": 2040.0,
+   "text": "But let me talk about complexity in about worst case scenario."
+  },
+  {
+   "start": 2040.0,
+   "end": 2044.32,
+   "text": "There is a mathematical setting."
+  },
+  {
+   "start": 2044.32,
+   "end": 2051.16,
+   "text": "When I came to United States in 1990, people did not know, they did not know statistical"
+  },
+  {
+   "start": 2051.16,
+   "end": 2053.04,
+   "text": "learning theory."
+  },
+  {
+   "start": 2053.04,
+   "end": 2059.4,
+   "text": "So in Russia, it was published to monographs, our monographs, but in America they didn't"
+  },
+  {
+   "start": 2059.4,
+   "end": 2060.4,
+   "text": "know."
+  },
+  {
+   "start": 2060.4,
+   "end": 2066.64,
+   "text": "Then they learned and somebody told me that it is worst case theory and they will create"
+  },
+  {
+   "start": 2066.64,
+   "end": 2070.8,
+   "text": "real case theory, but till now it did not."
+  },
+  {
+   "start": 2070.8,
+   "end": 2074.1,
+   "text": "Because it is mathematical too."
+  },
+  {
+   "start": 2074.1,
+   "end": 2078.68,
+   "text": "You can do only what you can do using mathematics."
+  },
+  {
+   "start": 2078.68,
+   "end": 2085.92,
+   "text": "And which has a clear understanding and clear description."
+  },
+  {
+   "start": 2085.92,
+   "end": 2092.64,
+   "text": "And for this reason, we introduce complexity."
+  },
+  {
+   "start": 2092.64,
+   "end": 2101.72,
+   "text": "And we need this because using, actually it is diversity, I like this one more."
+  },
+  {
+   "start": 2101.72,
+   "end": 2105.22,
+   "text": "You see the mention, you can prove some theorems."
+  },
+  {
+   "start": 2105.22,
+   "end": 2112.68,
+   "text": "But we also create theory for case when you know probability measure."
+  },
+  {
+   "start": 2112.68,
+   "end": 2118.08,
+   "text": "And that is the best case which can happen, it is entropy theory."
+  },
+  {
+   "start": 2118.08,
+   "end": 2124.08,
+   "text": "So from mathematical point of view, you know the best possible case and the worst possible"
+  },
+  {
+   "start": 2124.08,
+   "end": 2125.08,
+   "text": "case."
+  },
+  {
+   "start": 2125.08,
+   "end": 2130.48,
+   "text": "You can derive different model in medium, but it's not so interesting."
+  },
+  {
+   "start": 2130.48,
+   "end": 2133.44,
+   "text": "You think the edges are interesting?"
+  },
+  {
+   "start": 2133.44,
+   "end": 2144.72,
+   "text": "The edges are interesting because it is not so easy to get good bound, exact bound."
+  },
+  {
+   "start": 2144.72,
+   "end": 2149.28,
+   "text": "It's not many cases where you have the bound is not exact."
+  },
+  {
+   "start": 2149.28,
+   "end": 2154.84,
+   "text": "But interesting principles which discover the mass."
+  },
+  {
+   "start": 2154.84,
+   "end": 2160.34,
+   "text": "Do you think it's interesting because it's challenging and reveals interesting principles"
+  },
+  {
+   "start": 2160.34,
+   "end": 2162.7,
+   "text": "that allow you to get those bounds?"
+  },
+  {
+   "start": 2162.7,
+   "end": 2166.7,
+   "text": "Or do you think it's interesting because it's actually very useful for understanding the"
+  },
+  {
+   "start": 2166.7,
+   "end": 2171.08,
+   "text": "essence of a function of an algorithm?"
+  },
+  {
+   "start": 2171.08,
+   "end": 2177.68,
+   "text": "So it's like me judging your life as a human being by the worst thing you did and the best"
+  },
+  {
+   "start": 2177.68,
+   "end": 2181.84,
+   "text": "thing you did versus all the stuff in the middle."
+  },
+  {
+   "start": 2181.84,
+   "end": 2184.52,
+   "text": "It seems not productive."
+  },
+  {
+   "start": 2184.52,
+   "end": 2191.52,
+   "text": "I don't think so because you cannot describe situation in the middle."
+  },
+  {
+   "start": 2191.52,
+   "end": 2194.6,
+   "text": "So it will be not general."
+  },
+  {
+   "start": 2194.6,
+   "end": 2204.12,
+   "text": "So you can describe edges cases and it is clear it has some model, but you cannot describe"
+  },
+  {
+   "start": 2204.12,
+   "end": 2207.72,
+   "text": "model for every new case."
+  },
+  {
+   "start": 2207.72,
+   "end": 2213.4,
+   "text": "So you will be never accurate when you're using model."
+  },
+  {
+   "start": 2213.4,
+   "end": 2219.36,
+   "text": "But from a statistical point of view, the way you've studied functions and the nature"
+  },
+  {
+   "start": 2219.36,
+   "end": 2227.76,
+   "text": "of learning in the world, don't you think that the real world has a very long tail?"
+  },
+  {
+   "start": 2227.76,
+   "end": 2239.52,
+   "text": "That the edge cases are very far away from the mean, the stuff in the middle or no?"
+  },
+  {
+   "start": 2239.52,
+   "end": 2241.52,
+   "text": "I don't know that."
+  },
+  {
+   "start": 2241.52,
+   "end": 2256.92,
+   "text": "I think that from my point of view, if you will use formal statistic, you need uniform"
+  },
+  {
+   "start": 2256.92,
+   "end": 2260.3,
+   "text": "law of large numbers."
+  },
+  {
+   "start": 2260.3,
+   "end": 2272.24,
+   "text": "If you will use this invariance business, you will need just law of large numbers."
+  },
+  {
+   "start": 2272.24,
+   "end": 2276.76,
+   "text": "And there's this huge difference between uniform law of large numbers and large numbers."
+  },
+  {
+   "start": 2276.76,
+   "end": 2281.88,
+   "text": "Is it useful to describe that a little more or should we just take it to..."
+  },
+  {
+   "start": 2281.88,
+   "end": 2289.8,
+   "text": "For example, when I'm talking about duck, I give three predicates and that was enough."
+  },
+  {
+   "start": 2289.8,
+   "end": 2299.76,
+   "text": "But if you will try to do formal distinguish, you will need a lot of observations."
+  },
+  {
+   "start": 2299.76,
+   "end": 2307.4,
+   "text": "So that means that information about looks like a duck contain a lot of bit of information,"
+  },
+  {
+   "start": 2307.4,
+   "end": 2309.86,
+   "text": "formal bits of information."
+  },
+  {
+   "start": 2309.86,
+   "end": 2319.88,
+   "text": "So we don't know that how much bit of information contain things from artificial and from intelligence."
+  },
+  {
+   "start": 2319.88,
+   "end": 2322.44,
+   "text": "And that is the subject of analysis."
+  },
+  {
+   "start": 2322.44,
+   "end": 2334.78,
+   "text": "Till now, all business, I don't like how people consider artificial intelligence."
+  },
+  {
+   "start": 2334.78,
+   "end": 2341.24,
+   "text": "They consider us some codes which imitate activity of human being."
+  },
+  {
+   "start": 2341.24,
+   "end": 2343.96,
+   "text": "It is not science, it is applications."
+  },
+  {
+   "start": 2343.96,
+   "end": 2349.76,
+   "text": "You would like to imitate go ahead, it is very useful and a good problem."
+  },
+  {
+   "start": 2349.76,
+   "end": 2355.96,
+   "text": "But you need to learn something more."
+  },
+  {
+   "start": 2355.96,
+   "end": 2365.96,
+   "text": "How people try to do, how people can to develop, say, predicates seems like a duck or play"
+  },
+  {
+   "start": 2365.96,
+   "end": 2369.96,
+   "text": "like butterfly or something like that."
+  },
+  {
+   "start": 2369.96,
+   "end": 2377.0,
+   "text": "Not the teacher says you, how it came in his mind, how he choose this image."
+  },
+  {
+   "start": 2377.0,
+   "end": 2378.0,
+   "text": "So that process..."
+  },
+  {
+   "start": 2378.0,
+   "end": 2379.96,
+   "text": "That is problem of intelligence."
+  },
+  {
+   "start": 2379.96,
+   "end": 2384.72,
+   "text": "That is the problem of intelligence and you see that connected to the problem of learning?"
+  },
+  {
+   "start": 2384.72,
+   "end": 2385.72,
+   "text": "Absolutely."
+  },
+  {
+   "start": 2385.72,
+   "end": 2392.24,
+   "text": "Because you immediately give this predicate like specific predicate seems like a duck"
+  },
+  {
+   "start": 2392.24,
+   "end": 2394.84,
+   "text": "or quack like a duck."
+  },
+  {
+   "start": 2394.84,
+   "end": 2397.56,
+   "text": "It was chosen somehow."
+  },
+  {
+   "start": 2397.56,
+   "end": 2401.4,
+   "text": "So what is the line of work, would you say?"
+  },
+  {
+   "start": 2401.4,
+   "end": 2408.68,
+   "text": "If you were to formulate as a set of open problems, that will take us there, to play"
+  },
+  {
+   "start": 2408.68,
+   "end": 2409.68,
+   "text": "like a butterfly."
+  },
+  {
+   "start": 2409.68,
+   "end": 2412.2,
+   "text": "We'll get a system to be able to..."
+  },
+  {
+   "start": 2412.2,
+   "end": 2414.52,
+   "text": "Let's separate two stories."
+  },
+  {
+   "start": 2414.52,
+   "end": 2420.48,
+   "text": "One mathematical story that if you have predicate, you can do something."
+  },
+  {
+   "start": 2420.48,
+   "end": 2423.84,
+   "text": "And another story how to get predicate."
+  },
+  {
+   "start": 2423.84,
+   "end": 2432.28,
+   "text": "It is intelligence problem and people even did not start to understand intelligence."
+  },
+  {
+   "start": 2432.28,
+   "end": 2439.44,
+   "text": "Because to understand intelligence, first of all, try to understand what do teachers."
+  },
+  {
+   "start": 2439.44,
+   "end": 2443.96,
+   "text": "How teacher teach, why one teacher better than another one."
+  },
+  {
+   "start": 2443.96,
+   "end": 2444.96,
+   "text": "Yeah."
+  },
+  {
+   "start": 2444.96,
+   "end": 2450.4,
+   "text": "And so you think we really even haven't started on the journey of generating the predicates?"
+  },
+  {
+   "start": 2450.4,
+   "end": 2451.4,
+   "text": "No."
+  },
+  {
+   "start": 2451.4,
+   "end": 2452.4,
+   "text": "We don't understand."
+  },
+  {
+   "start": 2452.4,
+   "end": 2456.88,
+   "text": "We even don't understand that this problem exists."
+  },
+  {
+   "start": 2456.88,
+   "end": 2457.88,
+   "text": "Because did you hear..."
+  },
+  {
+   "start": 2457.88,
+   "end": 2458.88,
+   "text": "You do."
+  },
+  {
+   "start": 2458.88,
+   "end": 2462.72,
+   "text": "No, I just know name."
+  },
+  {
+   "start": 2462.72,
+   "end": 2473.44,
+   "text": "I want to understand why one teacher better than another and how affect teacher, student."
+  },
+  {
+   "start": 2473.44,
+   "end": 2478.52,
+   "text": "It is not because he repeating the problem which is in textbook."
+  },
+  {
+   "start": 2478.52,
+   "end": 2480.92,
+   "text": "He makes some remarks."
+  },
+  {
+   "start": 2480.92,
+   "end": 2483.04,
+   "text": "He makes some philosophy of reasoning."
+  },
+  {
+   "start": 2483.04,
+   "end": 2484.6,
+   "text": "Yeah, that's a beautiful..."
+  },
+  {
+   "start": 2484.6,
+   "end": 2491.4,
+   "text": "So it is a formulation of a question that is the open problem."
+  },
+  {
+   "start": 2491.4,
+   "end": 2494.2,
+   "text": "Why is one teacher better than another?"
+  },
+  {
+   "start": 2494.2,
+   "end": 2495.32,
+   "text": "Right."
+  },
+  {
+   "start": 2495.32,
+   "end": 2497.36,
+   "text": "What he does better."
+  },
+  {
+   "start": 2497.36,
+   "end": 2498.36,
+   "text": "Yeah."
+  },
+  {
+   "start": 2498.36,
+   "end": 2499.36,
+   "text": "What..."
+  },
+  {
+   "start": 2499.36,
+   "end": 2500.36,
+   "text": "What..."
+  },
+  {
+   "start": 2500.36,
+   "end": 2501.36,
+   "text": "Why in..."
+  },
+  {
+   "start": 2501.36,
+   "end": 2502.36,
+   "text": "At every level?"
+  },
+  {
+   "start": 2502.36,
+   "end": 2505.08,
+   "text": "How do they get better?"
+  },
+  {
+   "start": 2505.08,
+   "end": 2508.56,
+   "text": "What does it mean to be better?"
+  },
+  {
+   "start": 2508.56,
+   "end": 2509.56,
+   "text": "The whole..."
+  },
+  {
+   "start": 2509.56,
+   "end": 2510.56,
+   "text": "Yeah."
+  },
+  {
+   "start": 2510.56,
+   "end": 2511.56,
+   "text": "Yeah."
+  },
+  {
+   "start": 2511.56,
+   "end": 2516.8,
+   "text": "From whatever model I have, one teacher can give a very good predicate."
+  },
+  {
+   "start": 2516.8,
+   "end": 2523.88,
+   "text": "One teacher can say swims like a dog and another can say jump like a dog."
+  },
+  {
+   "start": 2523.88,
+   "end": 2529.4,
+   "text": "And jump like a dog carries zero information."
+  },
+  {
+   "start": 2529.4,
+   "end": 2534.4,
+   "text": "So what is the most exciting problem in statistical learning you've ever worked on or are working"
+  },
+  {
+   "start": 2534.4,
+   "end": 2537.6,
+   "text": "on now?"
+  },
+  {
+   "start": 2537.6,
+   "end": 2544.56,
+   "text": "I just finished this invariant story and I'm happy that..."
+  },
+  {
+   "start": 2544.56,
+   "end": 2550.6,
+   "text": "I believe that it is ultimate learning story."
+  },
+  {
+   "start": 2550.6,
+   "end": 2558.12,
+   "text": "At least I can show that there are no another mechanism, only two mechanisms."
+  },
+  {
+   "start": 2558.12,
+   "end": 2566.76,
+   "text": "But they separate statistical part from intelligent part and I know nothing about intelligent"
+  },
+  {
+   "start": 2566.76,
+   "end": 2567.76,
+   "text": "part."
+  },
+  {
+   "start": 2567.76,
+   "end": 2579.16,
+   "text": "And if you will know this intelligent part, so it will help us a lot in teaching, in learning."
+  },
+  {
+   "start": 2579.16,
+   "end": 2580.16,
+   "text": "In learning."
+  },
+  {
+   "start": 2580.16,
+   "end": 2581.16,
+   "text": "Yeah."
+  },
+  {
+   "start": 2581.16,
+   "end": 2582.92,
+   "text": "You will know it when we see it?"
+  },
+  {
+   "start": 2582.92,
+   "end": 2587.1,
+   "text": "So for example, in my talk, the last slide was a challenge."
+  },
+  {
+   "start": 2587.1,
+   "end": 2594.68,
+   "text": "So you have say NIST digit recognition problem and deep learning claims that they did it"
+  },
+  {
+   "start": 2594.68,
+   "end": 2602.1,
+   "text": "very well, say 99.5% of correct answers."
+  },
+  {
+   "start": 2602.1,
+   "end": 2605.28,
+   "text": "But they use 60,000 observations."
+  },
+  {
+   "start": 2605.28,
+   "end": 2609.56,
+   "text": "Can you do the same using hundred times less?"
+  },
+  {
+   "start": 2609.56,
+   "end": 2615.28,
+   "text": "But incorporating invariants, what it means, you know, digit one, two, three."
+  },
+  {
+   "start": 2615.28,
+   "end": 2624.04,
+   "text": "But looking on that, explain to me which invariant I should keep to use hundred examples or say"
+  },
+  {
+   "start": 2624.04,
+   "end": 2627.8,
+   "text": "hundred times less examples to do the same job."
+  },
+  {
+   "start": 2627.8,
+   "end": 2636.52,
+   "text": "Yeah, that last slide, unfortunately your talk ended quickly, but that last slide was"
+  },
+  {
+   "start": 2636.52,
+   "end": 2641.96,
+   "text": "a powerful open challenge and a formulation of the essence here."
+  },
+  {
+   "start": 2641.96,
+   "end": 2646.3,
+   "text": "What is the exact problem of intelligence?"
+  },
+  {
+   "start": 2646.3,
+   "end": 2655.04,
+   "text": "Because everybody, when machine learning started and it was developed by mathematicians, they"
+  },
+  {
+   "start": 2655.04,
+   "end": 2662.54,
+   "text": "immediately recognized that we use much more training data than humans needed."
+  },
+  {
+   "start": 2662.54,
+   "end": 2667.64,
+   "text": "But now again, we came to the same story, have to decrease."
+  },
+  {
+   "start": 2667.64,
+   "end": 2670.66,
+   "text": "That is the problem of learning."
+  },
+  {
+   "start": 2670.66,
+   "end": 2677.32,
+   "text": "It is not like in deep learning, they use zillions of training data because maybe zillions"
+  },
+  {
+   "start": 2677.32,
+   "end": 2684.72,
+   "text": "are not enough if you have a good invariants."
+  },
+  {
+   "start": 2684.72,
+   "end": 2689.52,
+   "text": "Maybe you will never collect some number of observations."
+  },
+  {
+   "start": 2689.52,
+   "end": 2696.08,
+   "text": "But now it is a question to intelligence, how to do that?"
+  },
+  {
+   "start": 2696.08,
+   "end": 2703.2,
+   "text": "Because statistical part is ready, as soon as you supply us with predicate, we can do"
+  },
+  {
+   "start": 2703.2,
+   "end": 2706.88,
+   "text": "good job with small amount of observations."
+  },
+  {
+   "start": 2706.88,
+   "end": 2711.04,
+   "text": "And the very first challenge is well known digit recognition."
+  },
+  {
+   "start": 2711.04,
+   "end": 2715.56,
+   "text": "And you know digits, and please tell me invariants."
+  },
+  {
+   "start": 2715.56,
+   "end": 2725.76,
+   "text": "I think about that, I can say for digit three, I would introduce concept of horizontal symmetry."
+  },
+  {
+   "start": 2725.76,
+   "end": 2732.44,
+   "text": "So the digit three has horizontal symmetry, say more than, say, digit two or something"
+  },
+  {
+   "start": 2732.44,
+   "end": 2733.44,
+   "text": "like that."
+  },
+  {
+   "start": 2733.44,
+   "end": 2740.48,
+   "text": "But as soon as I get the idea of horizontal symmetry, I can mathematically invent a lot"
+  },
+  {
+   "start": 2740.48,
+   "end": 2747.36,
+   "text": "of measure of horizontal symmetry, or then vertical symmetry, or diagonal symmetry, whatever,"
+  },
+  {
+   "start": 2747.36,
+   "end": 2749.98,
+   "text": "if I have idea of symmetry."
+  },
+  {
+   "start": 2749.98,
+   "end": 2752.8,
+   "text": "But what else?"
+  },
+  {
+   "start": 2752.8,
+   "end": 2767.6,
+   "text": "I think on digit I see that it is meta predicate, which is not shape, it is something like symmetry,"
+  },
+  {
+   "start": 2767.6,
+   "end": 2776.24,
+   "text": "like how dark is whole picture, something like that, which can self rise a predicate."
+  },
+  {
+   "start": 2776.24,
+   "end": 2789.8,
+   "text": "You think such a predicate could rise out of something that is not general, meaning"
+  },
+  {
+   "start": 2789.8,
+   "end": 2795.64,
+   "text": "it feels like for me to be able to understand the difference between two and three, I would"
+  },
+  {
+   "start": 2795.64,
+   "end": 2808.08,
+   "text": "need to have had a childhood of 10 to 15 years playing with kids, going to school, being"
+  },
+  {
+   "start": 2808.08,
+   "end": 2817.88,
+   "text": "yelled by parents, all of that, walking, jumping, looking at ducks, and then I would be able"
+  },
+  {
+   "start": 2817.88,
+   "end": 2823.12,
+   "text": "to generate the right predicate for telling the difference between two and a three."
+  },
+  {
+   "start": 2823.12,
+   "end": 2825.72,
+   "text": "Or do you think there's a more efficient way?"
+  },
+  {
+   "start": 2825.72,
+   "end": 2826.72,
+   "text": "I don't know."
+  },
+  {
+   "start": 2826.72,
+   "end": 2832.2,
+   "text": "I know for sure that you must know something more than digits."
+  },
+  {
+   "start": 2832.2,
+   "end": 2833.2,
+   "text": "Yes."
+  },
+  {
+   "start": 2833.2,
+   "end": 2835.0,
+   "text": "And that's a powerful statement."
+  },
+  {
+   "start": 2835.0,
+   "end": 2836.0,
+   "text": "Yeah."
+  },
+  {
+   "start": 2836.0,
+   "end": 2844.6,
+   "text": "But maybe there are several languages of description, these elements of digits."
+  },
+  {
+   "start": 2844.6,
+   "end": 2852.0,
+   "text": "So I'm talking about symmetry, about some properties of geometry, I'm talking about"
+  },
+  {
+   "start": 2852.0,
+   "end": 2853.0,
+   "text": "something abstract."
+  },
+  {
+   "start": 2853.0,
+   "end": 2854.78,
+   "text": "I don't know that."
+  },
+  {
+   "start": 2854.78,
+   "end": 2858.9,
+   "text": "But this is a problem of intelligence."
+  },
+  {
+   "start": 2858.9,
+   "end": 2867.16,
+   "text": "So in one of our articles, it is trivial to show that every example can carry not more"
+  },
+  {
+   "start": 2867.16,
+   "end": 2870.24,
+   "text": "than one bit of information in real."
+  },
+  {
+   "start": 2870.24,
+   "end": 2880.66,
+   "text": "Because when you show example and you say this is one, you can remove, say, a function"
+  },
+  {
+   "start": 2880.66,
+   "end": 2885.08,
+   "text": "which does not tell you one, say, is the best strategy."
+  },
+  {
+   "start": 2885.08,
+   "end": 2890.16,
+   "text": "If you can do it perfectly, it's remove half of the functions."
+  },
+  {
+   "start": 2890.16,
+   "end": 2897.08,
+   "text": "But when you use one predicate, which looks like a duck, you can remove much more functions"
+  },
+  {
+   "start": 2897.08,
+   "end": 2898.92,
+   "text": "than half."
+  },
+  {
+   "start": 2898.92,
+   "end": 2906.16,
+   "text": "And that means that it contains a lot of bit of information from formal point of view."
+  },
+  {
+   "start": 2906.16,
+   "end": 2914.64,
+   "text": "But when you have a general picture of what you want to recognize and general picture"
+  },
+  {
+   "start": 2914.64,
+   "end": 2920.96,
+   "text": "of the world, can you invent this predicate?"
+  },
+  {
+   "start": 2920.96,
+   "end": 2927.56,
+   "text": "And that predicate carries a lot of information."
+  },
+  {
+   "start": 2927.56,
+   "end": 2928.96,
+   "text": "Beautifully put."
+  },
+  {
+   "start": 2928.96,
+   "end": 2936.0,
+   "text": "Maybe just me, but in all the math you show, in your work, which is some of the most profound"
+  },
+  {
+   "start": 2936.0,
+   "end": 2942.32,
+   "text": "mathematical work in the field of learning AI and just math in general, I hear a lot"
+  },
+  {
+   "start": 2942.32,
+   "end": 2944.4,
+   "text": "of poetry and philosophy."
+  },
+  {
+   "start": 2944.4,
+   "end": 2949.92,
+   "text": "You really kind of talk about philosophy of science."
+  },
+  {
+   "start": 2949.92,
+   "end": 2953.32,
+   "text": "There's a poetry and music to a lot of the work you're doing and the way you're thinking"
+  },
+  {
+   "start": 2953.32,
+   "end": 2954.32,
+   "text": "about it."
+  },
+  {
+   "start": 2954.32,
+   "end": 2956.68,
+   "text": "So do you, where does that come from?"
+  },
+  {
+   "start": 2956.68,
+   "end": 2958.88,
+   "text": "Do you escape to poetry?"
+  },
+  {
+   "start": 2958.88,
+   "end": 2961.36,
+   "text": "Do you escape to music or not?"
+  },
+  {
+   "start": 2961.36,
+   "end": 2963.84,
+   "text": "I think that there exists ground truth."
+  },
+  {
+   "start": 2963.84,
+   "end": 2965.76,
+   "text": "There exists ground truth?"
+  },
+  {
+   "start": 2965.76,
+   "end": 2966.76,
+   "text": "Yeah."
+  },
+  {
+   "start": 2966.76,
+   "end": 2970.72,
+   "text": "And that can be seen everywhere."
+  },
+  {
+   "start": 2970.72,
+   "end": 2979.0,
+   "text": "The smart guy, philosopher, sometimes I'm surprised how they deep see."
+  },
+  {
+   "start": 2979.0,
+   "end": 2985.56,
+   "text": "Sometimes I see that some of them are completely out of subject."
+  },
+  {
+   "start": 2985.56,
+   "end": 2990.96,
+   "text": "But the ground truth I see in music."
+  },
+  {
+   "start": 2990.96,
+   "end": 2991.96,
+   "text": "Music is the ground truth?"
+  },
+  {
+   "start": 2991.96,
+   "end": 2992.96,
+   "text": "Yeah."
+  },
+  {
+   "start": 2992.96,
+   "end": 3001.88,
+   "text": "And in poetry, many poets, they believe, they take dictation."
+  },
+  {
+   "start": 3001.88,
+   "end": 3012.36,
+   "text": "So what piece of music as a piece of empirical evidence gave you a sense that they are touching"
+  },
+  {
+   "start": 3012.36,
+   "end": 3014.56,
+   "text": "something in the ground truth?"
+  },
+  {
+   "start": 3014.56,
+   "end": 3016.72,
+   "text": "It is structure."
+  },
+  {
+   "start": 3016.72,
+   "end": 3017.72,
+   "text": "The structure of the math of music."
+  },
+  {
+   "start": 3017.72,
+   "end": 3022.36,
+   "text": "Yeah, because when you're listening to Bach, you see the structure."
+  },
+  {
+   "start": 3022.36,
+   "end": 3031.16,
+   "text": "Very clear, very classic, very simple, and the same in math when you have axioms in geometry,"
+  },
+  {
+   "start": 3031.16,
+   "end": 3032.16,
+   "text": "you have the same feeling."
+  },
+  {
+   "start": 3032.16,
+   "end": 3038.36,
+   "text": "And in poetry, sometimes you see the same."
+  },
+  {
+   "start": 3038.36,
+   "end": 3044.58,
+   "text": "And if you look back at your childhood, you grew up in Russia, you maybe were born as"
+  },
+  {
+   "start": 3044.58,
+   "end": 3048.68,
+   "text": "a researcher in Russia, you've developed as a researcher in Russia, you've came to United"
+  },
+  {
+   "start": 3048.68,
+   "end": 3051.8,
+   "text": "States and a few places."
+  },
+  {
+   "start": 3051.8,
+   "end": 3060.0,
+   "text": "If you look back, what was some of your happiest moments as a researcher, some of the most"
+  },
+  {
+   "start": 3060.0,
+   "end": 3069.96,
+   "text": "profound moments, not in terms of their impact on society, but in terms of their impact on"
+  },
+  {
+   "start": 3069.96,
+   "end": 3075.4,
+   "text": "how damn good you feel that day and you remember that moment?"
+  },
+  {
+   "start": 3075.4,
+   "end": 3086.6,
+   "text": "You know, every time when you found something, it is great in the life, every simple things."
+  },
+  {
+   "start": 3086.6,
+   "end": 3092.16,
+   "text": "But my general feeling is that most of my time was wrong."
+  },
+  {
+   "start": 3092.16,
+   "end": 3099.52,
+   "text": "You should go again and again and again and try to be honest in front of yourself, not"
+  },
+  {
+   "start": 3099.52,
+   "end": 3107.84,
+   "text": "to make interpretation, but try to understand that it's related to ground truth, it is not"
+  },
+  {
+   "start": 3107.84,
+   "end": 3112.64,
+   "text": "my blah, blah, blah interpretation and something like that."
+  },
+  {
+   "start": 3112.64,
+   "end": 3116.72,
+   "text": "But you're allowed to get excited at the possibility of discovery."
+  },
+  {
+   "start": 3116.72,
+   "end": 3117.72,
+   "text": "Oh yeah."
+  },
+  {
+   "start": 3117.72,
+   "end": 3119.84,
+   "text": "You have to double check it."
+  },
+  {
+   "start": 3119.84,
+   "end": 3130.88,
+   "text": "No, but how it's related to another ground truth, is it just temporary or it is for forever?"
+  },
+  {
+   "start": 3130.88,
+   "end": 3139.88,
+   "text": "You know, you always have a feeling when you found something, how big is that?"
+  },
+  {
+   "start": 3139.88,
+   "end": 3146.56,
+   "text": "So 20 years ago when we discovered statistical learning theory, nobody believed, except for"
+  },
+  {
+   "start": 3146.56,
+   "end": 3157.64,
+   "text": "one guy, Dudley from MIT, and then in 20 years it became fashion, and the same with support"
+  },
+  {
+   "start": 3157.64,
+   "end": 3161.48,
+   "text": "vector machines, that is kernel machines."
+  },
+  {
+   "start": 3161.48,
+   "end": 3169.24,
+   "text": "So with support vector machines and learning theory, when you were working on it, you had"
+  },
+  {
+   "start": 3169.24,
+   "end": 3179.6,
+   "text": "a sense, you had a sense of the profundity of it, how this seems to be right, this seems"
+  },
+  {
+   "start": 3179.6,
+   "end": 3180.6,
+   "text": "to be powerful."
+  },
+  {
+   "start": 3180.6,
+   "end": 3181.6,
+   "text": "Right."
+  },
+  {
+   "start": 3181.6,
+   "end": 3182.6,
+   "text": "Absolutely."
+  },
+  {
+   "start": 3182.6,
+   "end": 3183.6,
+   "text": "Immediately."
+  },
+  {
+   "start": 3183.6,
+   "end": 3198.48,
+   "text": "I recognized that it will last forever, and now when I found this invariant story, I have"
+  },
+  {
+   "start": 3198.48,
+   "end": 3204.72,
+   "text": "a feeling that it is complete learning, because I have proof that there are no different mechanisms."
+  },
+  {
+   "start": 3204.72,
+   "end": 3215.48,
+   "text": "You can have some cosmetic improvement you can do, but in terms of invariants, you need"
+  },
+  {
+   "start": 3215.48,
+   "end": 3221.66,
+   "text": "both invariants and statistical learning, and they should work together."
+  },
+  {
+   "start": 3221.66,
+   "end": 3232.92,
+   "text": "But also I'm happy that we can formulate what is intelligence from that, and to separate"
+  },
+  {
+   "start": 3232.92,
+   "end": 3237.24,
+   "text": "from technical part, and that is completely different."
+  },
+  {
+   "start": 3237.24,
+   "end": 3238.24,
+   "text": "Absolutely."
+  },
+  {
+   "start": 3238.24,
+   "end": 3240.28,
+   "text": "Well, Vladimir, thank you so much for talking today."
+  },
+  {
+   "start": 3240.28,
+   "end": 3241.28,
+   "text": "Thank you."
+  },
+  {
+   "start": 3241.28,
+   "end": 3242.28,
+   "text": "It's an honor."
+  }
+ ]
+}

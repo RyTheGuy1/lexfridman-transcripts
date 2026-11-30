@@ -1,0 +1,7312 @@
+{
+ "id": "2018-12-28_tuomas-sandholm",
+ "title": "Tuomas Sandholm: Poker and Game Theory",
+ "date": "2018-12-28",
+ "page": "https://lexfridman.com/tuomas-sandholm",
+ "audio_url": "https://media.blubrry.com/takeituneasy/content.blubrry.com/takeituneasy/mit_ai_tuomas_sandholm.mp3",
+ "duration": 3986,
+ "official_url": null,
+ "source": "lexicap (Andrej Karpathy, Whisper large; huggingface.co/datasets/nmac/lex_fridman_podcast)",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.44,
+   "text": "The following is a conversation with Thomas Sanholm."
+  },
+  {
+   "start": 3.44,
+   "end": 6.88,
+   "text": "He's a professor at CMU and co creator of Labratus,"
+  },
+  {
+   "start": 6.88,
+   "end": 9.88,
+   "text": "which is the first AI system to beat top human players"
+  },
+  {
+   "start": 9.88,
+   "end": 13.0,
+   "text": "in the game of Heads Up No Limit Texas Holdem."
+  },
+  {
+   "start": 13.0,
+   "end": 15.6,
+   "text": "He has published over 450 papers"
+  },
+  {
+   "start": 15.6,
+   "end": 17.32,
+   "text": "on game theory and machine learning,"
+  },
+  {
+   "start": 17.32,
+   "end": 21.12,
+   "text": "including a best paper in 2017 at NIPS,"
+  },
+  {
+   "start": 21.12,
+   "end": 23.56,
+   "text": "now renamed to Newrips,"
+  },
+  {
+   "start": 23.56,
+   "end": 27.04,
+   "text": "which is where I caught up with him for this conversation."
+  },
+  {
+   "start": 27.04,
+   "end": 30.68,
+   "text": "His research and companies have had wide reaching impact"
+  },
+  {
+   "start": 30.68,
+   "end": 32.16,
+   "text": "in the real world,"
+  },
+  {
+   "start": 32.16,
+   "end": 34.4,
+   "text": "especially because he and his group"
+  },
+  {
+   "start": 34.4,
+   "end": 36.64,
+   "text": "not only propose new ideas,"
+  },
+  {
+   "start": 36.64,
+   "end": 40.44,
+   "text": "but also build systems to prove that these ideas work"
+  },
+  {
+   "start": 40.44,
+   "end": 42.12,
+   "text": "in the real world."
+  },
+  {
+   "start": 42.12,
+   "end": 44.64,
+   "text": "This conversation is part of the MIT course"
+  },
+  {
+   "start": 44.64,
+   "end": 46.44,
+   "text": "on artificial general intelligence"
+  },
+  {
+   "start": 46.44,
+   "end": 49.04,
+   "text": "and the artificial intelligence podcast."
+  },
+  {
+   "start": 49.04,
+   "end": 52.4,
+   "text": "If you enjoy it, subscribe on YouTube, iTunes,"
+  },
+  {
+   "start": 52.4,
+   "end": 54.32,
+   "text": "or simply connect with me on Twitter"
+  },
+  {
+   "start": 54.32,
+   "end": 58.08,
+   "text": "at Lex Friedman, spelled F R I D."
+  },
+  {
+   "start": 58.08,
+   "end": 62.12,
+   "text": "And now here's my conversation with Thomas Sanholm."
+  },
+  {
+   "start": 63.08,
+   "end": 66.12,
+   "text": "Can you describe at the high level"
+  },
+  {
+   "start": 66.12,
+   "end": 69.32,
+   "text": "the game of poker, Texas Holdem, Heads Up Texas Holdem"
+  },
+  {
+   "start": 69.32,
+   "end": 73.28,
+   "text": "for people who might not be familiar with this card game?"
+  },
+  {
+   "start": 73.28,
+   "end": 74.44,
+   "text": "Yeah, happy to."
+  },
+  {
+   "start": 74.44,
+   "end": 76.52,
+   "text": "So Heads Up No Limit Texas Holdem"
+  },
+  {
+   "start": 76.52,
+   "end": 78.84,
+   "text": "has really emerged in the AI community"
+  },
+  {
+   "start": 78.84,
+   "end": 81.36,
+   "text": "as a main benchmark for testing these"
+  },
+  {
+   "start": 81.36,
+   "end": 83.56,
+   "text": "application independent algorithms"
+  },
+  {
+   "start": 83.56,
+   "end": 86.44,
+   "text": "for imperfect information game solving."
+  },
+  {
+   "start": 86.44,
+   "end": 90.96,
+   "text": "And this is a game that's actually played by humans."
+  },
+  {
+   "start": 90.96,
+   "end": 93.96,
+   "text": "You don't see that much on TV or casinos"
+  },
+  {
+   "start": 93.96,
+   "end": 96.16,
+   "text": "because well, for various reasons,"
+  },
+  {
+   "start": 96.16,
+   "end": 100.24,
+   "text": "but you do see it in some expert level casinos"
+  },
+  {
+   "start": 100.24,
+   "end": 103.08,
+   "text": "and you see it in the best poker movies of all time."
+  },
+  {
+   "start": 103.08,
+   "end": 105.72,
+   "text": "It's actually an event in the World Series of Poker,"
+  },
+  {
+   "start": 105.72,
+   "end": 108.2,
+   "text": "but mostly it's played online"
+  },
+  {
+   "start": 108.2,
+   "end": 110.88,
+   "text": "and typically for pretty big sums of money."
+  },
+  {
+   "start": 110.88,
+   "end": 114.56,
+   "text": "And this is a game that usually only experts play."
+  },
+  {
+   "start": 114.56,
+   "end": 118.72,
+   "text": "So if you go to your home game on a Friday night,"
+  },
+  {
+   "start": 118.72,
+   "end": 121.28,
+   "text": "it probably is not gonna be Heads Up No Limit Texas Holdem."
+  },
+  {
+   "start": 121.28,
+   "end": 124.64,
+   "text": "It might be No Limit Texas Holdem in some cases,"
+  },
+  {
+   "start": 124.64,
+   "end": 128.72,
+   "text": "but typically for a big group and it's not as competitive."
+  },
+  {
+   "start": 128.72,
+   "end": 130.52,
+   "text": "While Heads Up means it's two players."
+  },
+  {
+   "start": 130.52,
+   "end": 133.36,
+   "text": "So it's really like me against you."
+  },
+  {
+   "start": 133.36,
+   "end": 134.68,
+   "text": "Am I better or are you better?"
+  },
+  {
+   "start": 134.68,
+   "end": 137.52,
+   "text": "Much like chess or go in that sense,"
+  },
+  {
+   "start": 137.52,
+   "end": 139.52,
+   "text": "but an imperfect information game,"
+  },
+  {
+   "start": 139.52,
+   "end": 141.52,
+   "text": "which makes it much harder because I have to deal"
+  },
+  {
+   "start": 141.52,
+   "end": 145.56,
+   "text": "with issues of you knowing things that I don't know"
+  },
+  {
+   "start": 145.56,
+   "end": 147.2,
+   "text": "and I know things that you don't know"
+  },
+  {
+   "start": 147.2,
+   "end": 149.72,
+   "text": "instead of pieces being nicely laid on the board"
+  },
+  {
+   "start": 149.72,
+   "end": 151.12,
+   "text": "for both of us to see."
+  },
+  {
+   "start": 151.12,
+   "end": 154.84,
+   "text": "So in Texas Holdem, there's two cards"
+  },
+  {
+   "start": 154.84,
+   "end": 157.44,
+   "text": "that you only see that belong to you."
+  },
+  {
+   "start": 157.44,
+   "end": 158.52,
+   "text": "Yeah. And there is,"
+  },
+  {
+   "start": 158.52,
+   "end": 160.4,
+   "text": "they gradually lay out some cards"
+  },
+  {
+   "start": 160.4,
+   "end": 164.08,
+   "text": "that add up overall to five cards that everybody can see."
+  },
+  {
+   "start": 164.08,
+   "end": 165.72,
+   "text": "Yeah. So the imperfect nature"
+  },
+  {
+   "start": 165.72,
+   "end": 167.56,
+   "text": "of the information is the two cards"
+  },
+  {
+   "start": 167.56,
+   "end": 168.4,
+   "text": "that you're holding in your hand."
+  },
+  {
+   "start": 168.4,
+   "end": 169.38,
+   "text": "Up front, yeah."
+  },
+  {
+   "start": 169.38,
+   "end": 171.84,
+   "text": "So as you said, you first get two cards"
+  },
+  {
+   "start": 171.84,
+   "end": 175.2,
+   "text": "in private each and then there's a betting round."
+  },
+  {
+   "start": 175.2,
+   "end": 178.32,
+   "text": "Then you get three cards in public on the table."
+  },
+  {
+   "start": 178.32,
+   "end": 179.24,
+   "text": "Then there's a betting round."
+  },
+  {
+   "start": 179.24,
+   "end": 181.68,
+   "text": "Then you get the fourth card in public on the table."
+  },
+  {
+   "start": 181.68,
+   "end": 182.58,
+   "text": "There's a betting round."
+  },
+  {
+   "start": 182.58,
+   "end": 184.92,
+   "text": "Then you get the 5th card on the table."
+  },
+  {
+   "start": 184.92,
+   "end": 185.76,
+   "text": "There's a betting round."
+  },
+  {
+   "start": 185.76,
+   "end": 187.48,
+   "text": "So there's a total of four betting rounds"
+  },
+  {
+   "start": 187.48,
+   "end": 191.14,
+   "text": "and four tranches of information revelation if you will."
+  },
+  {
+   "start": 191.14,
+   "end": 194.12,
+   "text": "The only the first tranche is private"
+  },
+  {
+   "start": 194.12,
+   "end": 196.52,
+   "text": "and then it's public from there."
+  },
+  {
+   "start": 196.52,
+   "end": 201.52,
+   "text": "And this is probably by far the most popular game in AI"
+  },
+  {
+   "start": 204.04,
+   "end": 206.38,
+   "text": "and just the general public"
+  },
+  {
+   "start": 206.38,
+   "end": 208.4,
+   "text": "in terms of imperfect information."
+  },
+  {
+   "start": 208.4,
+   "end": 212.52,
+   "text": "So that's probably the most popular spectator game"
+  },
+  {
+   "start": 212.52,
+   "end": 213.4,
+   "text": "to watch, right?"
+  },
+  {
+   "start": 213.4,
+   "end": 217.26,
+   "text": "So, which is why it's a super exciting game to tackle."
+  },
+  {
+   "start": 217.26,
+   "end": 220.48,
+   "text": "So it's on the order of chess, I would say,"
+  },
+  {
+   "start": 220.48,
+   "end": 223.68,
+   "text": "in terms of popularity, in terms of AI setting it"
+  },
+  {
+   "start": 223.68,
+   "end": 226.36,
+   "text": "as the bar of what is intelligence."
+  },
+  {
+   "start": 226.36,
+   "end": 230.4,
+   "text": "So in 2017, Labratus, how do you pronounce it?"
+  },
+  {
+   "start": 230.4,
+   "end": 231.22,
+   "text": "Labratus."
+  },
+  {
+   "start": 231.22,
+   "end": 232.06,
+   "text": "Labratus."
+  },
+  {
+   "start": 232.06,
+   "end": 232.9,
+   "text": "Labratus beats."
+  },
+  {
+   "start": 232.9,
+   "end": 234.08,
+   "text": "A little Latin there."
+  },
+  {
+   "start": 234.08,
+   "end": 235.52,
+   "text": "A little bit of Latin."
+  },
+  {
+   "start": 235.52,
+   "end": 240.52,
+   "text": "Labratus beats a few, four expert human players."
+  },
+  {
+   "start": 241.04,
+   "end": 243.08,
+   "text": "Can you describe that event?"
+  },
+  {
+   "start": 243.08,
+   "end": 244.06,
+   "text": "What you learned from it?"
+  },
+  {
+   "start": 244.06,
+   "end": 244.9,
+   "text": "What was it like?"
+  },
+  {
+   "start": 244.9,
+   "end": 246.86,
+   "text": "What was the process in general"
+  },
+  {
+   "start": 246.86,
+   "end": 249.96,
+   "text": "for people who have not read the papers and the study?"
+  },
+  {
+   "start": 249.96,
+   "end": 252.92,
+   "text": "Yeah, so the event was that we invited"
+  },
+  {
+   "start": 252.92,
+   "end": 254.84,
+   "text": "four of the top 10 players,"
+  },
+  {
+   "start": 254.84,
+   "end": 257.08,
+   "text": "with these specialist players in Heads Up No Limit,"
+  },
+  {
+   "start": 257.08,
+   "end": 259.08,
+   "text": "Texas Holden, which is very important"
+  },
+  {
+   "start": 259.08,
+   "end": 261.4,
+   "text": "because this game is actually quite different"
+  },
+  {
+   "start": 261.4,
+   "end": 263.9,
+   "text": "than the multiplayer version."
+  },
+  {
+   "start": 263.9,
+   "end": 265.68,
+   "text": "We brought them in to Pittsburgh"
+  },
+  {
+   "start": 265.68,
+   "end": 268.92,
+   "text": "to play at the Reverse Casino for 20 days."
+  },
+  {
+   "start": 268.92,
+   "end": 271.84,
+   "text": "We wanted to get 120,000 hands in"
+  },
+  {
+   "start": 271.84,
+   "end": 276.16,
+   "text": "because we wanted to get statistical significance."
+  },
+  {
+   "start": 276.16,
+   "end": 279.04,
+   "text": "So it's a lot of hands for humans to play,"
+  },
+  {
+   "start": 279.04,
+   "end": 282.84,
+   "text": "even for these top pros who play fairly quickly normally."
+  },
+  {
+   "start": 282.84,
+   "end": 286.4,
+   "text": "So we couldn't just have one of them play so many hands."
+  },
+  {
+   "start": 286.4,
+   "end": 290.4,
+   "text": "20 days, they were playing basically morning to evening."
+  },
+  {
+   "start": 290.4,
+   "end": 295.4,
+   "text": "And I raised 200,000 as a little incentive for them to play."
+  },
+  {
+   "start": 295.66,
+   "end": 300.06,
+   "text": "And the setting was so that they didn't all get 50,000."
+  },
+  {
+   "start": 301.08,
+   "end": 302.64,
+   "text": "We actually paid them out"
+  },
+  {
+   "start": 302.64,
+   "end": 305.48,
+   "text": "based on how they did against the AI each."
+  },
+  {
+   "start": 305.48,
+   "end": 309.44,
+   "text": "So they had an incentive to play as hard as they could,"
+  },
+  {
+   "start": 309.44,
+   "end": 311.16,
+   "text": "whether they're way ahead or way behind"
+  },
+  {
+   "start": 311.16,
+   "end": 313.76,
+   "text": "or right at the mark of beating the AI."
+  },
+  {
+   "start": 313.76,
+   "end": 316.0,
+   "text": "And you don't make any money, unfortunately."
+  },
+  {
+   "start": 316.0,
+   "end": 317.92,
+   "text": "Right, no, we can't make any money."
+  },
+  {
+   "start": 317.92,
+   "end": 320.32,
+   "text": "So originally, a couple of years earlier,"
+  },
+  {
+   "start": 320.32,
+   "end": 324.08,
+   "text": "I actually explored whether we could actually play for money"
+  },
+  {
+   "start": 324.08,
+   "end": 328.0,
+   "text": "because that would be, of course, interesting as well,"
+  },
+  {
+   "start": 328.0,
+   "end": 329.52,
+   "text": "to play against the top people for money."
+  },
+  {
+   "start": 329.52,
+   "end": 333.04,
+   "text": "But the Pennsylvania Gaming Board said no, so we couldn't."
+  },
+  {
+   "start": 333.04,
+   "end": 335.52,
+   "text": "So this is much like an exhibit,"
+  },
+  {
+   "start": 336.4,
+   "end": 339.76,
+   "text": "like for a musician or a boxer or something like that."
+  },
+  {
+   "start": 339.76,
+   "end": 341.6,
+   "text": "Nevertheless, they were keeping track of the money"
+  },
+  {
+   "start": 341.6,
+   "end": 346.6,
+   "text": "and brought us close to $2 million, I think."
+  },
+  {
+   "start": 348.2,
+   "end": 351.84,
+   "text": "So if it was for real money, if you were able to earn money,"
+  },
+  {
+   "start": 351.84,
+   "end": 355.36,
+   "text": "that was a quite impressive and inspiring achievement."
+  },
+  {
+   "start": 355.36,
+   "end": 359.28,
+   "text": "Just a few details, what were the players looking at?"
+  },
+  {
+   "start": 359.28,
+   "end": 360.46,
+   "text": "Were they behind a computer?"
+  },
+  {
+   "start": 360.46,
+   "end": 362.08,
+   "text": "What was the interface like?"
+  },
+  {
+   "start": 362.08,
+   "end": 365.24,
+   "text": "Yes, they were playing much like they normally do."
+  },
+  {
+   "start": 365.24,
+   "end": 367.2,
+   "text": "These top players, when they play this game,"
+  },
+  {
+   "start": 367.2,
+   "end": 368.68,
+   "text": "they play mostly online."
+  },
+  {
+   "start": 368.68,
+   "end": 371.64,
+   "text": "So they're used to playing through a UI."
+  },
+  {
+   "start": 371.64,
+   "end": 373.28,
+   "text": "And they did the same thing here."
+  },
+  {
+   "start": 373.28,
+   "end": 374.52,
+   "text": "So there was this layout."
+  },
+  {
+   "start": 374.52,
+   "end": 377.92,
+   "text": "You could imagine there's a table on a screen."
+  },
+  {
+   "start": 377.92,
+   "end": 380.08,
+   "text": "There's the human sitting there,"
+  },
+  {
+   "start": 380.08,
+   "end": 381.72,
+   "text": "and then there's the AI sitting there."
+  },
+  {
+   "start": 381.72,
+   "end": 384.56,
+   "text": "And the screen shows everything that's happening."
+  },
+  {
+   "start": 384.56,
+   "end": 387.48,
+   "text": "The cards coming out and shows the bets being made."
+  },
+  {
+   "start": 387.48,
+   "end": 389.94,
+   "text": "And we also had the betting history for the human."
+  },
+  {
+   "start": 389.94,
+   "end": 393.32,
+   "text": "So if the human forgot what had happened in the hand so far,"
+  },
+  {
+   "start": 393.32,
+   "end": 397.24,
+   "text": "they could actually reference back and so forth."
+  },
+  {
+   "start": 397.24,
+   "end": 399.48,
+   "text": "Is there a reason they were given access"
+  },
+  {
+   "start": 399.48,
+   "end": 401.2,
+   "text": "to the betting history for?"
+  },
+  {
+   "start": 401.2,
+   "end": 405.86,
+   "text": "Well, we just, it didn't really matter."
+  },
+  {
+   "start": 405.86,
+   "end": 407.36,
+   "text": "They wouldn't have forgotten anyway."
+  },
+  {
+   "start": 407.36,
+   "end": 408.8,
+   "text": "These are top quality people."
+  },
+  {
+   "start": 408.8,
+   "end": 411.3,
+   "text": "But we just wanted to put out there"
+  },
+  {
+   "start": 411.3,
+   "end": 413.46,
+   "text": "so it's not a question of the human forgetting"
+  },
+  {
+   "start": 413.46,
+   "end": 415.32,
+   "text": "and the AI somehow trying to get advantage"
+  },
+  {
+   "start": 415.32,
+   "end": 416.76,
+   "text": "of better memory."
+  },
+  {
+   "start": 416.76,
+   "end": 417.64,
+   "text": "So what was that like?"
+  },
+  {
+   "start": 417.64,
+   "end": 419.72,
+   "text": "I mean, that was an incredible accomplishment."
+  },
+  {
+   "start": 419.72,
+   "end": 422.76,
+   "text": "So what did it feel like before the event?"
+  },
+  {
+   "start": 422.76,
+   "end": 425.64,
+   "text": "Did you have doubt, hope?"
+  },
+  {
+   "start": 425.64,
+   "end": 428.16,
+   "text": "Where was your confidence at?"
+  },
+  {
+   "start": 428.16,
+   "end": 429.24,
+   "text": "Yeah, that's great."
+  },
+  {
+   "start": 429.24,
+   "end": 430.16,
+   "text": "So great question."
+  },
+  {
+   "start": 430.16,
+   "end": 434.2,
+   "text": "So 18 months earlier, I had organized a similar brains"
+  },
+  {
+   "start": 434.2,
+   "end": 437.84,
+   "text": "versus AI competition with a previous AI called Cloudyco"
+  },
+  {
+   "start": 437.84,
+   "end": 440.56,
+   "text": "and we couldn't beat the humans."
+  },
+  {
+   "start": 440.56,
+   "end": 443.8,
+   "text": "So this time around, it was only 18 months later."
+  },
+  {
+   "start": 443.8,
+   "end": 447.82,
+   "text": "And I knew that this new AI, Libratus, was way stronger,"
+  },
+  {
+   "start": 447.82,
+   "end": 451.36,
+   "text": "but it's hard to say how you'll do against the top humans"
+  },
+  {
+   "start": 451.36,
+   "end": 452.44,
+   "text": "before you try."
+  },
+  {
+   "start": 452.44,
+   "end": 455.16,
+   "text": "So I thought we had about a 50, 50 shot."
+  },
+  {
+   "start": 455.16,
+   "end": 458.88,
+   "text": "And the international betting sites put us"
+  },
+  {
+   "start": 458.88,
+   "end": 461.8,
+   "text": "as a four to one or five to one underdog."
+  },
+  {
+   "start": 461.8,
+   "end": 464.7,
+   "text": "So it's kind of interesting that people really believe"
+  },
+  {
+   "start": 464.7,
+   "end": 468.44,
+   "text": "in people and over AI, not just people."
+  },
+  {
+   "start": 468.44,
+   "end": 470.72,
+   "text": "People don't just over believe in themselves,"
+  },
+  {
+   "start": 470.72,
+   "end": 473.28,
+   "text": "but they have overconfidence in other people as well"
+  },
+  {
+   "start": 473.28,
+   "end": 475.44,
+   "text": "compared to the performance of AI."
+  },
+  {
+   "start": 475.44,
+   "end": 479.12,
+   "text": "And yeah, so we were a four to one or five to one underdog."
+  },
+  {
+   "start": 479.12,
+   "end": 482.88,
+   "text": "And even after three days of beating the humans in a row,"
+  },
+  {
+   "start": 482.88,
+   "end": 486.52,
+   "text": "we were still 50, 50 on the international betting sites."
+  },
+  {
+   "start": 486.52,
+   "end": 489.04,
+   "text": "Do you think there's something special and magical"
+  },
+  {
+   "start": 489.04,
+   "end": 492.16,
+   "text": "about poker and the way people think about it,"
+  },
+  {
+   "start": 492.16,
+   "end": 494.6,
+   "text": "in the sense you have,"
+  },
+  {
+   "start": 494.6,
+   "end": 497.32,
+   "text": "I mean, even in chess, there's no Hollywood movies."
+  },
+  {
+   "start": 497.32,
+   "end": 501.2,
+   "text": "Poker is the star of many movies."
+  },
+  {
+   "start": 501.2,
+   "end": 506.2,
+   "text": "And there's this feeling that certain human facial"
+  },
+  {
+   "start": 506.64,
+   "end": 510.76,
+   "text": "expressions and body language, eye movement,"
+  },
+  {
+   "start": 510.76,
+   "end": 513.36,
+   "text": "all these tells are critical to poker."
+  },
+  {
+   "start": 513.36,
+   "end": 515.0,
+   "text": "Like you can look into somebody's soul"
+  },
+  {
+   "start": 515.0,
+   "end": 517.88,
+   "text": "and understand their betting strategy and so on."
+  },
+  {
+   "start": 517.88,
+   "end": 521.52,
+   "text": "So that's probably why, possibly,"
+  },
+  {
+   "start": 521.52,
+   "end": 523.64,
+   "text": "do you think that is why people have a confidence"
+  },
+  {
+   "start": 523.64,
+   "end": 525.64,
+   "text": "that humans will outperform?"
+  },
+  {
+   "start": 525.64,
+   "end": 528.92,
+   "text": "Because AI systems cannot, in this construct,"
+  },
+  {
+   "start": 528.92,
+   "end": 531.04,
+   "text": "perceive these kinds of tells."
+  },
+  {
+   "start": 531.04,
+   "end": 533.2,
+   "text": "They're only looking at betting patterns"
+  },
+  {
+   "start": 533.2,
+   "end": 538.2,
+   "text": "and nothing else, betting patterns and statistics."
+  },
+  {
+   "start": 538.2,
+   "end": 542.2,
+   "text": "So what's more important to you"
+  },
+  {
+   "start": 542.2,
+   "end": 546.12,
+   "text": "if you step back on human players, human versus human?"
+  },
+  {
+   "start": 546.12,
+   "end": 548.6,
+   "text": "What's the role of these tells,"
+  },
+  {
+   "start": 548.6,
+   "end": 551.88,
+   "text": "of these ideas that we romanticize?"
+  },
+  {
+   "start": 551.88,
+   "end": 555.48,
+   "text": "Yeah, so I'll split it into two parts."
+  },
+  {
+   "start": 555.48,
+   "end": 560.48,
+   "text": "So one is why do humans trust humans more than AI"
+  },
+  {
+   "start": 560.48,
+   "end": 562.6,
+   "text": "and have overconfidence in humans?"
+  },
+  {
+   "start": 562.6,
+   "end": 565.92,
+   "text": "I think that's not really related to the tell question."
+  },
+  {
+   "start": 565.92,
+   "end": 568.6,
+   "text": "It's just that they've seen these top players,"
+  },
+  {
+   "start": 568.6,
+   "end": 571.04,
+   "text": "how good they are, and they're really fantastic."
+  },
+  {
+   "start": 571.04,
+   "end": 576.04,
+   "text": "So it's just hard to believe that an AI could beat them."
+  },
+  {
+   "start": 576.04,
+   "end": 577.68,
+   "text": "So I think that's where that comes from."
+  },
+  {
+   "start": 577.68,
+   "end": 580.6,
+   "text": "And that's actually maybe a more general lesson about AI."
+  },
+  {
+   "start": 580.6,
+   "end": 583.2,
+   "text": "That until you've seen it overperform a human,"
+  },
+  {
+   "start": 583.2,
+   "end": 585.08,
+   "text": "it's hard to believe that it could."
+  },
+  {
+   "start": 585.08,
+   "end": 590.08,
+   "text": "But then the tells, a lot of these top players,"
+  },
+  {
+   "start": 590.56,
+   "end": 592.76,
+   "text": "they're so good at hiding tells"
+  },
+  {
+   "start": 592.76,
+   "end": 596.24,
+   "text": "that among the top players,"
+  },
+  {
+   "start": 596.24,
+   "end": 599.48,
+   "text": "it's actually not really worth it"
+  },
+  {
+   "start": 599.48,
+   "end": 601.2,
+   "text": "for them to invest a lot of effort"
+  },
+  {
+   "start": 601.2,
+   "end": 603.16,
+   "text": "trying to find tells in each other"
+  },
+  {
+   "start": 603.16,
+   "end": 605.64,
+   "text": "because they're so good at hiding them."
+  },
+  {
+   "start": 605.64,
+   "end": 609.84,
+   "text": "So yes, at the kind of Friday evening game,"
+  },
+  {
+   "start": 609.84,
+   "end": 611.8,
+   "text": "tells are gonna be a huge thing."
+  },
+  {
+   "start": 611.8,
+   "end": 613.16,
+   "text": "You can read other people."
+  },
+  {
+   "start": 613.16,
+   "end": 614.12,
+   "text": "And if you're a good reader,"
+  },
+  {
+   "start": 614.12,
+   "end": 616.44,
+   "text": "you'll read them like an open book."
+  },
+  {
+   "start": 616.44,
+   "end": 618.28,
+   "text": "But at the top levels of poker now,"
+  },
+  {
+   "start": 618.28,
+   "end": 621.96,
+   "text": "the tells become a much smaller and smaller aspect"
+  },
+  {
+   "start": 621.96,
+   "end": 624.48,
+   "text": "of the game as you go to the top levels."
+  },
+  {
+   "start": 624.48,
+   "end": 628.12,
+   "text": "The amount of strategies, the amount of possible actions"
+  },
+  {
+   "start": 628.12,
+   "end": 633.12,
+   "text": "is very large, 10 to the power of 100 plus."
+  },
+  {
+   "start": 635.4,
+   "end": 637.88,
+   "text": "So there has to be some, I've read a few of the papers"
+  },
+  {
+   "start": 637.88,
+   "end": 642.08,
+   "text": "related, it has to form some abstractions"
+  },
+  {
+   "start": 642.08,
+   "end": 644.04,
+   "text": "of various hands and actions."
+  },
+  {
+   "start": 644.04,
+   "end": 647.56,
+   "text": "So what kind of abstractions are effective"
+  },
+  {
+   "start": 647.56,
+   "end": 649.2,
+   "text": "for the game of poker?"
+  },
+  {
+   "start": 649.2,
+   "end": 650.88,
+   "text": "Yeah, so you're exactly right."
+  },
+  {
+   "start": 650.88,
+   "end": 655.36,
+   "text": "So when you go from a game tree that's 10 to the 161,"
+  },
+  {
+   "start": 655.36,
+   "end": 658.0,
+   "text": "especially in an imperfect information game,"
+  },
+  {
+   "start": 658.0,
+   "end": 660.2,
+   "text": "it's way too large to solve directly,"
+  },
+  {
+   "start": 660.2,
+   "end": 663.28,
+   "text": "even with our fastest equilibrium finding algorithms."
+  },
+  {
+   "start": 663.28,
+   "end": 667.2,
+   "text": "So you wanna abstract it first."
+  },
+  {
+   "start": 667.2,
+   "end": 670.92,
+   "text": "And abstraction in games is much trickier"
+  },
+  {
+   "start": 670.92,
+   "end": 675.44,
+   "text": "than abstraction in MDPs or other single agent settings."
+  },
+  {
+   "start": 675.44,
+   "end": 677.76,
+   "text": "Because you have these abstraction pathologies"
+  },
+  {
+   "start": 677.76,
+   "end": 679.88,
+   "text": "that if I have a finer grained abstraction,"
+  },
+  {
+   "start": 679.88,
+   "end": 683.24,
+   "text": "the strategy that I can get from that for the real game"
+  },
+  {
+   "start": 683.24,
+   "end": 685.24,
+   "text": "might actually be worse than the strategy"
+  },
+  {
+   "start": 685.24,
+   "end": 687.16,
+   "text": "I can get from the coarse grained abstraction."
+  },
+  {
+   "start": 687.16,
+   "end": 688.76,
+   "text": "So you have to be very careful."
+  },
+  {
+   "start": 688.76,
+   "end": 691.08,
+   "text": "Now the kinds of abstractions, just to zoom out,"
+  },
+  {
+   "start": 691.08,
+   "end": 694.48,
+   "text": "we're talking about, there's the hands abstractions"
+  },
+  {
+   "start": 694.48,
+   "end": 697.28,
+   "text": "and then there's betting strategies."
+  },
+  {
+   "start": 697.28,
+   "end": 698.6,
+   "text": "Yeah, betting actions, yeah."
+  },
+  {
+   "start": 698.6,
+   "end": 699.44,
+   "text": "Baiting actions."
+  },
+  {
+   "start": 699.44,
+   "end": 701.64,
+   "text": "So there's information abstraction,"
+  },
+  {
+   "start": 701.64,
+   "end": 704.72,
+   "text": "don't talk about general games, information abstraction,"
+  },
+  {
+   "start": 704.72,
+   "end": 707.56,
+   "text": "which is the abstraction of what chance does."
+  },
+  {
+   "start": 707.56,
+   "end": 710.08,
+   "text": "And this would be the cards in the case of poker."
+  },
+  {
+   "start": 710.08,
+   "end": 712.48,
+   "text": "And then there's action abstraction,"
+  },
+  {
+   "start": 712.48,
+   "end": 717.0,
+   "text": "which is abstracting the actions of the actual players,"
+  },
+  {
+   "start": 717.0,
+   "end": 719.56,
+   "text": "which would be bets in the case of poker."
+  },
+  {
+   "start": 719.56,
+   "end": 721.32,
+   "text": "Yourself and the other players?"
+  },
+  {
+   "start": 721.32,
+   "end": 723.68,
+   "text": "Yes, yourself and other players."
+  },
+  {
+   "start": 723.68,
+   "end": 728.28,
+   "text": "And for information abstraction,"
+  },
+  {
+   "start": 728.28,
+   "end": 731.16,
+   "text": "we were completely automated."
+  },
+  {
+   "start": 731.16,
+   "end": 733.84,
+   "text": "So these are algorithms,"
+  },
+  {
+   "start": 733.84,
+   "end": 736.76,
+   "text": "but they do what we call potential aware abstraction,"
+  },
+  {
+   "start": 736.76,
+   "end": 739.0,
+   "text": "where we don't just look at the value of the hand,"
+  },
+  {
+   "start": 739.0,
+   "end": 740.84,
+   "text": "but also how it might materialize"
+  },
+  {
+   "start": 740.84,
+   "end": 742.56,
+   "text": "into good or bad hands over time."
+  },
+  {
+   "start": 742.56,
+   "end": 745.28,
+   "text": "And it's a certain kind of bottom up process"
+  },
+  {
+   "start": 745.28,
+   "end": 747.64,
+   "text": "with integer programming there and clustering"
+  },
+  {
+   "start": 747.64,
+   "end": 751.48,
+   "text": "and various aspects, how do you build this abstraction?"
+  },
+  {
+   "start": 751.48,
+   "end": 754.4,
+   "text": "And then in the action abstraction,"
+  },
+  {
+   "start": 754.4,
+   "end": 759.4,
+   "text": "there it's largely based on how humans and other AIs"
+  },
+  {
+   "start": 760.52,
+   "end": 762.32,
+   "text": "have played this game in the past."
+  },
+  {
+   "start": 762.32,
+   "end": 763.88,
+   "text": "But in the beginning,"
+  },
+  {
+   "start": 763.88,
+   "end": 767.68,
+   "text": "we actually used an automated action abstraction technology,"
+  },
+  {
+   "start": 767.68,
+   "end": 770.24,
+   "text": "which is provably convergent"
+  },
+  {
+   "start": 771.24,
+   "end": 774.04,
+   "text": "that it finds the optimal combination of bet sizes,"
+  },
+  {
+   "start": 774.04,
+   "end": 775.48,
+   "text": "but it's not very scalable."
+  },
+  {
+   "start": 775.48,
+   "end": 777.28,
+   "text": "So we couldn't use it for the whole game,"
+  },
+  {
+   "start": 777.28,
+   "end": 779.88,
+   "text": "but we use it for the first couple of betting actions."
+  },
+  {
+   "start": 779.88,
+   "end": 783.08,
+   "text": "So what's more important, the strength of the hand,"
+  },
+  {
+   "start": 783.08,
+   "end": 788.08,
+   "text": "so the information abstraction or the how you play them,"
+  },
+  {
+   "start": 789.32,
+   "end": 791.64,
+   "text": "the actions, does it, you know,"
+  },
+  {
+   "start": 791.64,
+   "end": 793.2,
+   "text": "the romanticized notion again,"
+  },
+  {
+   "start": 793.2,
+   "end": 795.6,
+   "text": "is that it doesn't matter what hands you have,"
+  },
+  {
+   "start": 795.6,
+   "end": 799.24,
+   "text": "that the actions, the betting may be the way you win"
+  },
+  {
+   "start": 799.24,
+   "end": 800.32,
+   "text": "no matter what hands you have."
+  },
+  {
+   "start": 800.32,
+   "end": 803.28,
+   "text": "Yeah, so that's why you have to play a lot of hands"
+  },
+  {
+   "start": 803.28,
+   "end": 806.8,
+   "text": "so that the role of luck gets smaller."
+  },
+  {
+   "start": 806.8,
+   "end": 809.92,
+   "text": "So you could otherwise get lucky and get some good hands"
+  },
+  {
+   "start": 809.92,
+   "end": 811.48,
+   "text": "and then you're gonna win the match."
+  },
+  {
+   "start": 811.48,
+   "end": 814.4,
+   "text": "Even with thousands of hands, you can get lucky"
+  },
+  {
+   "start": 815.28,
+   "end": 816.72,
+   "text": "because there's so much variance"
+  },
+  {
+   "start": 816.72,
+   "end": 820.88,
+   "text": "in No Limit Texas Holden because if we both go all in,"
+  },
+  {
+   "start": 820.88,
+   "end": 823.64,
+   "text": "it's a huge stack of variance, so there are these"
+  },
+  {
+   "start": 823.64,
+   "end": 827.8,
+   "text": "massive swings in No Limit Texas Holden."
+  },
+  {
+   "start": 827.8,
+   "end": 830.24,
+   "text": "So that's why you have to play not just thousands,"
+  },
+  {
+   "start": 830.24,
+   "end": 835.0,
+   "text": "but over 100,000 hands to get statistical significance."
+  },
+  {
+   "start": 835.0,
+   "end": 837.88,
+   "text": "So let me ask another way this question."
+  },
+  {
+   "start": 837.88,
+   "end": 840.88,
+   "text": "If you didn't even look at your hands,"
+  },
+  {
+   "start": 842.0,
+   "end": 844.56,
+   "text": "but they didn't know that, the opponents didn't know that,"
+  },
+  {
+   "start": 844.56,
+   "end": 846.68,
+   "text": "how well would you be able to do?"
+  },
+  {
+   "start": 846.68,
+   "end": 847.76,
+   "text": "Oh, that's a good question."
+  },
+  {
+   "start": 847.76,
+   "end": 849.6,
+   "text": "There's actually, I heard this story"
+  },
+  {
+   "start": 849.6,
+   "end": 851.8,
+   "text": "that there's this Norwegian female poker player"
+  },
+  {
+   "start": 851.8,
+   "end": 855.24,
+   "text": "called Annette Oberstad who's actually won a tournament"
+  },
+  {
+   "start": 855.24,
+   "end": 858.64,
+   "text": "by doing exactly that, but that would be extremely rare."
+  },
+  {
+   "start": 858.64,
+   "end": 863.44,
+   "text": "So you cannot really play well that way."
+  },
+  {
+   "start": 863.44,
+   "end": 867.84,
+   "text": "Okay, so the hands do have some role to play, okay."
+  },
+  {
+   "start": 867.84,
+   "end": 872.84,
+   "text": "So Labradus does not use, as far as I understand,"
+  },
+  {
+   "start": 873.12,
+   "end": 875.32,
+   "text": "they use learning methods, deep learning."
+  },
+  {
+   "start": 875.32,
+   "end": 880.32,
+   "text": "Is there room for learning in,"
+  },
+  {
+   "start": 880.6,
+   "end": 884.12,
+   "text": "there's no reason why Labradus doesn't combine"
+  },
+  {
+   "start": 884.12,
+   "end": 886.4,
+   "text": "with an AlphaGo type approach for estimating"
+  },
+  {
+   "start": 886.4,
+   "end": 889.2,
+   "text": "the quality for function estimator."
+  },
+  {
+   "start": 889.2,
+   "end": 892.04,
+   "text": "What are your thoughts on this,"
+  },
+  {
+   "start": 892.04,
+   "end": 894.76,
+   "text": "maybe as compared to another algorithm"
+  },
+  {
+   "start": 894.76,
+   "end": 896.72,
+   "text": "which I'm not that familiar with, DeepStack,"
+  },
+  {
+   "start": 896.72,
+   "end": 899.28,
+   "text": "the engine that does use deep learning,"
+  },
+  {
+   "start": 899.28,
+   "end": 901.56,
+   "text": "that it's unclear how well it does,"
+  },
+  {
+   "start": 901.56,
+   "end": 903.48,
+   "text": "but nevertheless uses deep learning."
+  },
+  {
+   "start": 903.48,
+   "end": 905.4,
+   "text": "So what are your thoughts about learning methods"
+  },
+  {
+   "start": 905.4,
+   "end": 909.28,
+   "text": "to aid in the way that Labradus plays in the game of poker?"
+  },
+  {
+   "start": 909.28,
+   "end": 910.64,
+   "text": "Yeah, so as you said,"
+  },
+  {
+   "start": 910.64,
+   "end": 913.08,
+   "text": "Labradus did not use learning methods"
+  },
+  {
+   "start": 913.08,
+   "end": 915.68,
+   "text": "and played very well without them."
+  },
+  {
+   "start": 915.68,
+   "end": 917.84,
+   "text": "Since then, we have actually, actually here,"
+  },
+  {
+   "start": 917.84,
+   "end": 920.0,
+   "text": "we have a couple of papers on things"
+  },
+  {
+   "start": 920.0,
+   "end": 922.36,
+   "text": "that do use learning techniques."
+  },
+  {
+   "start": 922.36,
+   "end": 923.2,
+   "text": "Excellent."
+  },
+  {
+   "start": 924.44,
+   "end": 926.36,
+   "text": "And deep learning in particular."
+  },
+  {
+   "start": 926.36,
+   "end": 929.92,
+   "text": "And sort of the way you're talking about"
+  },
+  {
+   "start": 929.92,
+   "end": 933.36,
+   "text": "where it's learning an evaluation function,"
+  },
+  {
+   "start": 933.36,
+   "end": 937.4,
+   "text": "but in imperfect information games,"
+  },
+  {
+   "start": 937.4,
+   "end": 942.4,
+   "text": "unlike let's say in Go or now also in chess and shogi,"
+  },
+  {
+   "start": 942.44,
+   "end": 947.4,
+   "text": "it's not sufficient to learn an evaluation for a state"
+  },
+  {
+   "start": 947.4,
+   "end": 952.4,
+   "text": "because the value of an information set"
+  },
+  {
+   "start": 952.92,
+   "end": 955.4,
+   "text": "depends not only on the exact state,"
+  },
+  {
+   "start": 955.4,
+   "end": 959.2,
+   "text": "but it also depends on both players beliefs."
+  },
+  {
+   "start": 959.2,
+   "end": 961.24,
+   "text": "Like if I have a bad hand,"
+  },
+  {
+   "start": 961.24,
+   "end": 964.72,
+   "text": "I'm much better off if the opponent thinks I have a good hand"
+  },
+  {
+   "start": 964.72,
+   "end": 965.56,
+   "text": "and vice versa."
+  },
+  {
+   "start": 965.56,
+   "end": 966.48,
+   "text": "If I have a good hand,"
+  },
+  {
+   "start": 966.48,
+   "end": 969.36,
+   "text": "I'm much better off if the opponent believes"
+  },
+  {
+   "start": 969.36,
+   "end": 970.28,
+   "text": "I have a bad hand."
+  },
+  {
+   "start": 971.36,
+   "end": 975.64,
+   "text": "So the value of a state is not just a function of the cards."
+  },
+  {
+   "start": 975.64,
+   "end": 979.6,
+   "text": "It depends on, if you will, the path of play,"
+  },
+  {
+   "start": 979.6,
+   "end": 982.04,
+   "text": "but only to the extent that it's captured"
+  },
+  {
+   "start": 982.04,
+   "end": 983.72,
+   "text": "in the belief distributions."
+  },
+  {
+   "start": 983.72,
+   "end": 986.24,
+   "text": "So that's why it's not as simple"
+  },
+  {
+   "start": 986.24,
+   "end": 989.32,
+   "text": "as it is in perfect information games."
+  },
+  {
+   "start": 989.32,
+   "end": 991.08,
+   "text": "And I don't wanna say it's simple there either."
+  },
+  {
+   "start": 991.08,
+   "end": 994.2,
+   "text": "It's of course very complicated computationally there too,"
+  },
+  {
+   "start": 994.2,
+   "end": 996.52,
+   "text": "but at least conceptually, it's very straightforward."
+  },
+  {
+   "start": 996.52,
+   "end": 998.76,
+   "text": "There's a state, there's an evaluation function."
+  },
+  {
+   "start": 998.76,
+   "end": 999.8,
+   "text": "You can try to learn it."
+  },
+  {
+   "start": 999.8,
+   "end": 1003.28,
+   "text": "Here, you have to do something more."
+  },
+  {
+   "start": 1003.28,
+   "end": 1007.16,
+   "text": "And what we do is in one of these papers,"
+  },
+  {
+   "start": 1007.16,
+   "end": 1010.8,
+   "text": "we're looking at where we allow the opponent"
+  },
+  {
+   "start": 1010.8,
+   "end": 1013.0,
+   "text": "to actually take different strategies"
+  },
+  {
+   "start": 1013.0,
+   "end": 1016.44,
+   "text": "at the leaf of the search tree, if you will."
+  },
+  {
+   "start": 1016.44,
+   "end": 1019.84,
+   "text": "And that is a different way of doing it."
+  },
+  {
+   "start": 1019.84,
+   "end": 1022.56,
+   "text": "And it doesn't assume therefore a particular way"
+  },
+  {
+   "start": 1022.56,
+   "end": 1024.04,
+   "text": "that the opponent plays,"
+  },
+  {
+   "start": 1024.04,
+   "end": 1025.84,
+   "text": "but it allows the opponent to choose"
+  },
+  {
+   "start": 1025.84,
+   "end": 1029.8,
+   "text": "from a set of different continuation strategies."
+  },
+  {
+   "start": 1029.8,
+   "end": 1033.4,
+   "text": "And that forces us to not be too optimistic"
+  },
+  {
+   "start": 1033.4,
+   "end": 1035.52,
+   "text": "in a look ahead search."
+  },
+  {
+   "start": 1035.52,
+   "end": 1039.04,
+   "text": "And that's one way you can do sound look ahead search"
+  },
+  {
+   "start": 1039.04,
+   "end": 1041.48,
+   "text": "in imperfect information games,"
+  },
+  {
+   "start": 1041.48,
+   "end": 1043.36,
+   "text": "which is very difficult."
+  },
+  {
+   "start": 1043.36,
+   "end": 1046.08,
+   "text": "And you were asking about DeepStack."
+  },
+  {
+   "start": 1046.08,
+   "end": 1049.28,
+   "text": "What they did, it was very different than what we do,"
+  },
+  {
+   "start": 1049.28,
+   "end": 1052.0,
+   "text": "either in Libratus or in this new work."
+  },
+  {
+   "start": 1052.0,
+   "end": 1055.44,
+   "text": "They were randomly generating various situations"
+  },
+  {
+   "start": 1055.44,
+   "end": 1056.44,
+   "text": "in the game."
+  },
+  {
+   "start": 1056.44,
+   "end": 1058.08,
+   "text": "Then they were doing the look ahead"
+  },
+  {
+   "start": 1058.08,
+   "end": 1059.84,
+   "text": "from there to the end of the game,"
+  },
+  {
+   "start": 1059.84,
+   "end": 1062.96,
+   "text": "as if that was the start of a different game."
+  },
+  {
+   "start": 1062.96,
+   "end": 1064.92,
+   "text": "And then they were using deep learning"
+  },
+  {
+   "start": 1064.92,
+   "end": 1067.96,
+   "text": "to learn those values of those states,"
+  },
+  {
+   "start": 1067.96,
+   "end": 1070.28,
+   "text": "but the states were not just the physical states."
+  },
+  {
+   "start": 1070.28,
+   "end": 1072.56,
+   "text": "They include belief distributions."
+  },
+  {
+   "start": 1072.56,
+   "end": 1076.8,
+   "text": "When you talk about look ahead for DeepStack"
+  },
+  {
+   "start": 1076.8,
+   "end": 1079.48,
+   "text": "or with Libratus, does it mean,"
+  },
+  {
+   "start": 1079.48,
+   "end": 1082.68,
+   "text": "considering every possibility that the game can evolve,"
+  },
+  {
+   "start": 1082.68,
+   "end": 1084.28,
+   "text": "are we talking about extremely,"
+  },
+  {
+   "start": 1084.28,
+   "end": 1086.88,
+   "text": "sort of this exponentially growth of a tree?"
+  },
+  {
+   "start": 1086.88,
+   "end": 1089.72,
+   "text": "Yes, so we're talking about exactly that."
+  },
+  {
+   "start": 1091.28,
+   "end": 1094.28,
+   "text": "Much like you do in alpha beta search"
+  },
+  {
+   "start": 1094.28,
+   "end": 1097.48,
+   "text": "or Monte Carlo tree search, but with different techniques."
+  },
+  {
+   "start": 1097.48,
+   "end": 1099.28,
+   "text": "So there's a different search algorithm."
+  },
+  {
+   "start": 1099.28,
+   "end": 1101.92,
+   "text": "And then we have to deal with the leaves differently."
+  },
+  {
+   "start": 1101.92,
+   "end": 1104.0,
+   "text": "So if you think about what Libratus did,"
+  },
+  {
+   "start": 1104.0,
+   "end": 1105.52,
+   "text": "we didn't have to worry about this"
+  },
+  {
+   "start": 1105.52,
+   "end": 1108.56,
+   "text": "because we only did it at the end of the game."
+  },
+  {
+   "start": 1108.56,
+   "end": 1112.28,
+   "text": "So we would always terminate into a real situation"
+  },
+  {
+   "start": 1112.28,
+   "end": 1114.0,
+   "text": "and we would know what the payout is."
+  },
+  {
+   "start": 1114.0,
+   "end": 1116.88,
+   "text": "It didn't do these depth limited lookaheads,"
+  },
+  {
+   "start": 1116.88,
+   "end": 1120.68,
+   "text": "but now in this new paper, which is called depth limited,"
+  },
+  {
+   "start": 1120.68,
+   "end": 1122.12,
+   "text": "I think it's called depth limited search"
+  },
+  {
+   "start": 1122.12,
+   "end": 1123.88,
+   "text": "for imperfect information games,"
+  },
+  {
+   "start": 1123.88,
+   "end": 1127.04,
+   "text": "we can actually do sound depth limited lookahead."
+  },
+  {
+   "start": 1127.04,
+   "end": 1129.24,
+   "text": "So we can actually start to do the look ahead"
+  },
+  {
+   "start": 1129.24,
+   "end": 1131.08,
+   "text": "from the beginning of the game on,"
+  },
+  {
+   "start": 1131.08,
+   "end": 1133.4,
+   "text": "because that's too complicated to do"
+  },
+  {
+   "start": 1133.4,
+   "end": 1134.92,
+   "text": "for this whole long game."
+  },
+  {
+   "start": 1134.92,
+   "end": 1137.68,
+   "text": "So in Libratus, we were just doing it for the end."
+  },
+  {
+   "start": 1137.68,
+   "end": 1140.72,
+   "text": "So, and then the other side, this belief distribution,"
+  },
+  {
+   "start": 1140.72,
+   "end": 1145.32,
+   "text": "so is it explicitly modeled what kind of beliefs"
+  },
+  {
+   "start": 1145.32,
+   "end": 1147.4,
+   "text": "that the opponent might have?"
+  },
+  {
+   "start": 1147.4,
+   "end": 1151.84,
+   "text": "Yeah, it is explicitly modeled, but it's not assumed."
+  },
+  {
+   "start": 1151.84,
+   "end": 1155.4,
+   "text": "The beliefs are actually output, not input."
+  },
+  {
+   "start": 1155.4,
+   "end": 1158.84,
+   "text": "Of course, the starting beliefs are input,"
+  },
+  {
+   "start": 1158.84,
+   "end": 1160.64,
+   "text": "but they just fall from the rules of the game"
+  },
+  {
+   "start": 1160.64,
+   "end": 1163.52,
+   "text": "because we know that the dealer deals uniformly"
+  },
+  {
+   "start": 1163.52,
+   "end": 1167.72,
+   "text": "from the deck, so I know that every pair of cards"
+  },
+  {
+   "start": 1167.72,
+   "end": 1170.44,
+   "text": "that you might have is equally likely."
+  },
+  {
+   "start": 1170.44,
+   "end": 1172.2,
+   "text": "I know that for a fact, that just follows"
+  },
+  {
+   "start": 1172.2,
+   "end": 1173.16,
+   "text": "from the rules of the game."
+  },
+  {
+   "start": 1173.16,
+   "end": 1175.2,
+   "text": "Of course, except the two cards that I have,"
+  },
+  {
+   "start": 1175.2,
+   "end": 1176.56,
+   "text": "I know you don't have those."
+  },
+  {
+   "start": 1176.56,
+   "end": 1177.56,
+   "text": "Yeah."
+  },
+  {
+   "start": 1177.56,
+   "end": 1178.72,
+   "text": "You have to take that into account."
+  },
+  {
+   "start": 1178.72,
+   "end": 1180.92,
+   "text": "That's called card removal and that's very important."
+  },
+  {
+   "start": 1180.92,
+   "end": 1183.76,
+   "text": "Is the dealing always coming from a single deck"
+  },
+  {
+   "start": 1183.76,
+   "end": 1185.88,
+   "text": "in Heads Up, so you can assume."
+  },
+  {
+   "start": 1185.88,
+   "end": 1190.88,
+   "text": "Single deck, so you know that if I have the ace of spades,"
+  },
+  {
+   "start": 1190.88,
+   "end": 1193.56,
+   "text": "I know you don't have an ace of spades."
+  },
+  {
+   "start": 1193.56,
+   "end": 1196.88,
+   "text": "Great, so in the beginning, your belief is basically"
+  },
+  {
+   "start": 1196.88,
+   "end": 1199.32,
+   "text": "the fact that it's a fair dealing of hands,"
+  },
+  {
+   "start": 1199.32,
+   "end": 1202.8,
+   "text": "but how do you start to adjust that belief?"
+  },
+  {
+   "start": 1202.8,
+   "end": 1206.8,
+   "text": "Well, that's where this beauty of game theory comes."
+  },
+  {
+   "start": 1206.8,
+   "end": 1210.92,
+   "text": "So Nash equilibrium, which John Nash introduced in 1950,"
+  },
+  {
+   "start": 1210.92,
+   "end": 1213.8,
+   "text": "introduces what rational play is"
+  },
+  {
+   "start": 1213.8,
+   "end": 1216.04,
+   "text": "when you have more than one player."
+  },
+  {
+   "start": 1216.04,
+   "end": 1218.44,
+   "text": "And these are pairs of strategies"
+  },
+  {
+   "start": 1218.44,
+   "end": 1220.36,
+   "text": "where strategies are contingency plans,"
+  },
+  {
+   "start": 1220.36,
+   "end": 1221.6,
+   "text": "one for each player."
+  },
+  {
+   "start": 1222.88,
+   "end": 1225.72,
+   "text": "So that neither player wants to deviate"
+  },
+  {
+   "start": 1225.72,
+   "end": 1226.96,
+   "text": "to a different strategy,"
+  },
+  {
+   "start": 1226.96,
+   "end": 1229.16,
+   "text": "given that the other doesn't deviate."
+  },
+  {
+   "start": 1229.16,
+   "end": 1233.84,
+   "text": "But as a side effect, you get the beliefs from base roll."
+  },
+  {
+   "start": 1233.84,
+   "end": 1236.44,
+   "text": "So Nash equilibrium really isn't just deriving"
+  },
+  {
+   "start": 1236.44,
+   "end": 1238.36,
+   "text": "in these imperfect information games,"
+  },
+  {
+   "start": 1238.36,
+   "end": 1241.92,
+   "text": "Nash equilibrium, it doesn't just define strategies."
+  },
+  {
+   "start": 1241.92,
+   "end": 1244.96,
+   "text": "It also defines beliefs for both of us"
+  },
+  {
+   "start": 1244.96,
+   "end": 1248.84,
+   "text": "and defines beliefs for each state."
+  },
+  {
+   "start": 1248.84,
+   "end": 1253.28,
+   "text": "So at each state, it's called information sets."
+  },
+  {
+   "start": 1253.28,
+   "end": 1255.56,
+   "text": "At each information set in the game,"
+  },
+  {
+   "start": 1255.56,
+   "end": 1259.0,
+   "text": "there's a set of different states that we might be in,"
+  },
+  {
+   "start": 1259.0,
+   "end": 1260.88,
+   "text": "but I don't know which one we're in."
+  },
+  {
+   "start": 1261.76,
+   "end": 1263.4,
+   "text": "Nash equilibrium tells me exactly"
+  },
+  {
+   "start": 1263.4,
+   "end": 1265.0,
+   "text": "what is the probability distribution"
+  },
+  {
+   "start": 1265.0,
+   "end": 1268.28,
+   "text": "over those real world states in my mind."
+  },
+  {
+   "start": 1268.28,
+   "end": 1271.44,
+   "text": "How does Nash equilibrium give you that distribution?"
+  },
+  {
+   "start": 1271.44,
+   "end": 1272.28,
+   "text": "So why?"
+  },
+  {
+   "start": 1272.28,
+   "end": 1273.32,
+   "text": "I'll do a simple example."
+  },
+  {
+   "start": 1273.32,
+   "end": 1276.76,
+   "text": "So you know the game Rock, Paper, Scissors?"
+  },
+  {
+   "start": 1276.76,
+   "end": 1280.0,
+   "text": "So we can draw it as player one moves first"
+  },
+  {
+   "start": 1280.0,
+   "end": 1281.6,
+   "text": "and then player two moves."
+  },
+  {
+   "start": 1281.6,
+   "end": 1284.52,
+   "text": "But of course, it's important that player two"
+  },
+  {
+   "start": 1284.52,
+   "end": 1286.4,
+   "text": "doesn't know what player one moved,"
+  },
+  {
+   "start": 1286.4,
+   "end": 1288.6,
+   "text": "otherwise player two would win every time."
+  },
+  {
+   "start": 1288.6,
+   "end": 1290.48,
+   "text": "So we can draw that as an information set"
+  },
+  {
+   "start": 1290.48,
+   "end": 1293.28,
+   "text": "where player one makes one of three moves first,"
+  },
+  {
+   "start": 1293.28,
+   "end": 1296.2,
+   "text": "and then there's an information set for player two."
+  },
+  {
+   "start": 1296.2,
+   "end": 1299.92,
+   "text": "So player two doesn't know which of those nodes"
+  },
+  {
+   "start": 1299.92,
+   "end": 1301.8,
+   "text": "the world is in."
+  },
+  {
+   "start": 1301.8,
+   "end": 1304.92,
+   "text": "But once we know the strategy for player one,"
+  },
+  {
+   "start": 1304.92,
+   "end": 1307.32,
+   "text": "Nash equilibrium will say that you play 1 3rd Rock,"
+  },
+  {
+   "start": 1307.32,
+   "end": 1309.4,
+   "text": "1 3rd Paper, 1 3rd Scissors."
+  },
+  {
+   "start": 1309.4,
+   "end": 1312.6,
+   "text": "From that, I can derive my beliefs on the information set"
+  },
+  {
+   "start": 1312.6,
+   "end": 1314.48,
+   "text": "that they're 1 3rd, 1 3rd, 1 3rd."
+  },
+  {
+   "start": 1314.48,
+   "end": 1316.28,
+   "text": "So Bayes gives you that."
+  },
+  {
+   "start": 1316.28,
+   "end": 1317.56,
+   "text": "Bayes gives you."
+  },
+  {
+   "start": 1317.56,
+   "end": 1319.76,
+   "text": "But is that specific to a particular player,"
+  },
+  {
+   "start": 1319.76,
+   "end": 1323.96,
+   "text": "or is it something you quickly update"
+  },
+  {
+   "start": 1323.96,
+   "end": 1325.04,
+   "text": "with the specific player?"
+  },
+  {
+   "start": 1325.04,
+   "end": 1328.8,
+   "text": "No, the game theory isn't really player specific."
+  },
+  {
+   "start": 1328.8,
+   "end": 1331.72,
+   "text": "So that's also why we don't need any data."
+  },
+  {
+   "start": 1331.72,
+   "end": 1332.76,
+   "text": "We don't need any history"
+  },
+  {
+   "start": 1332.76,
+   "end": 1334.8,
+   "text": "how these particular humans played in the past"
+  },
+  {
+   "start": 1334.8,
+   "end": 1337.4,
+   "text": "or how any AI or human had played before."
+  },
+  {
+   "start": 1337.4,
+   "end": 1340.24,
+   "text": "It's all about rationality."
+  },
+  {
+   "start": 1340.24,
+   "end": 1342.72,
+   "text": "So the AI just thinks about"
+  },
+  {
+   "start": 1342.72,
+   "end": 1344.88,
+   "text": "what would a rational opponent do?"
+  },
+  {
+   "start": 1344.88,
+   "end": 1348.0,
+   "text": "And what would I do if I am rational?"
+  },
+  {
+   "start": 1348.0,
+   "end": 1351.08,
+   "text": "And that's the idea of game theory."
+  },
+  {
+   "start": 1351.08,
+   "end": 1355.56,
+   "text": "So it's really a data free, opponent free approach."
+  },
+  {
+   "start": 1355.56,
+   "end": 1357.68,
+   "text": "So it comes from the design of the game"
+  },
+  {
+   "start": 1357.68,
+   "end": 1360.04,
+   "text": "as opposed to the design of the player."
+  },
+  {
+   "start": 1360.04,
+   "end": 1363.08,
+   "text": "Exactly, there's no opponent modeling per se."
+  },
+  {
+   "start": 1363.08,
+   "end": 1365.6,
+   "text": "I mean, we've done some work on combining opponent modeling"
+  },
+  {
+   "start": 1365.6,
+   "end": 1368.84,
+   "text": "with game theory so you can exploit weak players even more,"
+  },
+  {
+   "start": 1368.84,
+   "end": 1370.28,
+   "text": "but that's another strand."
+  },
+  {
+   "start": 1370.28,
+   "end": 1372.32,
+   "text": "And in Librarus, we didn't turn that on."
+  },
+  {
+   "start": 1372.32,
+   "end": 1375.0,
+   "text": "So I decided that these players are too good."
+  },
+  {
+   "start": 1375.0,
+   "end": 1378.08,
+   "text": "And when you start to exploit an opponent,"
+  },
+  {
+   "start": 1378.08,
+   "end": 1381.8,
+   "text": "you typically open yourself up to exploitation."
+  },
+  {
+   "start": 1381.8,
+   "end": 1384.0,
+   "text": "And these guys have so few holes to exploit"
+  },
+  {
+   "start": 1384.0,
+   "end": 1386.76,
+   "text": "and they're world's leading experts in counter exploitation."
+  },
+  {
+   "start": 1386.76,
+   "end": 1389.2,
+   "text": "So I decided that we're not gonna turn that stuff on."
+  },
+  {
+   "start": 1389.2,
+   "end": 1392.16,
+   "text": "Actually, I saw a few of your papers exploiting opponents."
+  },
+  {
+   "start": 1392.16,
+   "end": 1394.8,
+   "text": "It sounded very interesting to explore."
+  },
+  {
+   "start": 1395.72,
+   "end": 1397.88,
+   "text": "Do you think there's room for exploitation"
+  },
+  {
+   "start": 1397.88,
+   "end": 1399.92,
+   "text": "generally outside of Librarus?"
+  },
+  {
+   "start": 1399.92,
+   "end": 1404.08,
+   "text": "Is there a subject or people differences"
+  },
+  {
+   "start": 1404.08,
+   "end": 1407.92,
+   "text": "that could be exploited, maybe not just in poker,"
+  },
+  {
+   "start": 1407.92,
+   "end": 1410.44,
+   "text": "but in general interactions and negotiations,"
+  },
+  {
+   "start": 1410.44,
+   "end": 1413.48,
+   "text": "all these other domains that you're considering?"
+  },
+  {
+   "start": 1413.48,
+   "end": 1414.68,
+   "text": "Yeah, definitely."
+  },
+  {
+   "start": 1414.68,
+   "end": 1415.92,
+   "text": "We've done some work on that."
+  },
+  {
+   "start": 1415.92,
+   "end": 1419.88,
+   "text": "And I really like the work at hybrid digested too."
+  },
+  {
+   "start": 1419.88,
+   "end": 1423.44,
+   "text": "So you figure out what would a rational opponent do."
+  },
+  {
+   "start": 1423.44,
+   "end": 1426.28,
+   "text": "And by the way, that's safe in these zero sum games,"
+  },
+  {
+   "start": 1426.28,
+   "end": 1427.48,
+   "text": "two player zero sum games,"
+  },
+  {
+   "start": 1427.48,
+   "end": 1429.56,
+   "text": "because if the opponent does something irrational,"
+  },
+  {
+   "start": 1429.56,
+   "end": 1432.2,
+   "text": "yes, it might throw off my beliefs,"
+  },
+  {
+   "start": 1433.08,
+   "end": 1435.76,
+   "text": "but the amount that the player can gain"
+  },
+  {
+   "start": 1435.76,
+   "end": 1439.16,
+   "text": "by throwing off my belief is always less"
+  },
+  {
+   "start": 1439.16,
+   "end": 1441.8,
+   "text": "than they lose by playing poorly."
+  },
+  {
+   "start": 1441.8,
+   "end": 1443.08,
+   "text": "So it's safe."
+  },
+  {
+   "start": 1443.08,
+   "end": 1446.72,
+   "text": "But still, if somebody's weak as a player,"
+  },
+  {
+   "start": 1446.72,
+   "end": 1450.24,
+   "text": "you might wanna play differently to exploit them more."
+  },
+  {
+   "start": 1450.24,
+   "end": 1452.04,
+   "text": "So you can think about it this way,"
+  },
+  {
+   "start": 1452.04,
+   "end": 1455.6,
+   "text": "a game theoretic strategy is unbeatable,"
+  },
+  {
+   "start": 1455.6,
+   "end": 1459.6,
+   "text": "but it doesn't maximally beat the other opponent."
+  },
+  {
+   "start": 1459.6,
+   "end": 1462.8,
+   "text": "So the winnings per hand might be better"
+  },
+  {
+   "start": 1462.8,
+   "end": 1464.24,
+   "text": "with a different strategy."
+  },
+  {
+   "start": 1464.24,
+   "end": 1465.72,
+   "text": "And the hybrid is that you start"
+  },
+  {
+   "start": 1465.72,
+   "end": 1467.08,
+   "text": "from a game theoretic approach."
+  },
+  {
+   "start": 1467.08,
+   "end": 1470.84,
+   "text": "And then as you gain data about the opponent"
+  },
+  {
+   "start": 1470.84,
+   "end": 1472.6,
+   "text": "in certain parts of the game tree,"
+  },
+  {
+   "start": 1472.6,
+   "end": 1474.36,
+   "text": "then in those parts of the game tree,"
+  },
+  {
+   "start": 1474.36,
+   "end": 1477.8,
+   "text": "you start to tweak your strategy more and more"
+  },
+  {
+   "start": 1477.8,
+   "end": 1480.96,
+   "text": "towards exploitation while still staying fairly close"
+  },
+  {
+   "start": 1480.96,
+   "end": 1482.16,
+   "text": "to the game theoretic strategy"
+  },
+  {
+   "start": 1482.16,
+   "end": 1486.84,
+   "text": "so as to not open yourself up to exploitation too much."
+  },
+  {
+   "start": 1486.84,
+   "end": 1488.32,
+   "text": "How do you do that?"
+  },
+  {
+   "start": 1488.32,
+   "end": 1493.32,
+   "text": "Do you try to vary up strategies, make it unpredictable?"
+  },
+  {
+   "start": 1493.64,
+   "end": 1497.52,
+   "text": "It's like, what is it, tit for tat strategies"
+  },
+  {
+   "start": 1497.52,
+   "end": 1500.72,
+   "text": "in Prisoner's Dilemma or?"
+  },
+  {
+   "start": 1500.72,
+   "end": 1503.24,
+   "text": "Well, that's a repeated game."
+  },
+  {
+   "start": 1503.24,
+   "end": 1504.08,
+   "text": "Repeated games."
+  },
+  {
+   "start": 1504.08,
+   "end": 1506.52,
+   "text": "Simple Prisoner's Dilemma, repeated games."
+  },
+  {
+   "start": 1506.52,
+   "end": 1508.76,
+   "text": "But even there, there's no proof that says"
+  },
+  {
+   "start": 1508.76,
+   "end": 1510.08,
+   "text": "that that's the best thing."
+  },
+  {
+   "start": 1510.08,
+   "end": 1513.28,
+   "text": "But experimentally, it actually does well."
+  },
+  {
+   "start": 1513.28,
+   "end": 1515.32,
+   "text": "So what kind of games are there, first of all?"
+  },
+  {
+   "start": 1515.32,
+   "end": 1517.04,
+   "text": "I don't know if this is something"
+  },
+  {
+   "start": 1517.04,
+   "end": 1518.6,
+   "text": "that you could just summarize."
+  },
+  {
+   "start": 1518.6,
+   "end": 1520.36,
+   "text": "There's perfect information games"
+  },
+  {
+   "start": 1520.36,
+   "end": 1522.4,
+   "text": "where all the information's on the table."
+  },
+  {
+   "start": 1522.4,
+   "end": 1525.48,
+   "text": "There is imperfect information games."
+  },
+  {
+   "start": 1525.48,
+   "end": 1528.56,
+   "text": "There's repeated games that you play over and over."
+  },
+  {
+   "start": 1528.56,
+   "end": 1531.32,
+   "text": "There's zero sum games."
+  },
+  {
+   "start": 1531.32,
+   "end": 1534.44,
+   "text": "There's non zero sum games."
+  },
+  {
+   "start": 1534.44,
+   "end": 1537.52,
+   "text": "And then there's a really important distinction"
+  },
+  {
+   "start": 1537.52,
+   "end": 1540.72,
+   "text": "you're making, two player versus more players."
+  },
+  {
+   "start": 1540.72,
+   "end": 1544.76,
+   "text": "So what are, what other games are there?"
+  },
+  {
+   "start": 1544.76,
+   "end": 1546.16,
+   "text": "And what's the difference, for example,"
+  },
+  {
+   "start": 1546.16,
+   "end": 1550.04,
+   "text": "with this two player game versus more players?"
+  },
+  {
+   "start": 1550.04,
+   "end": 1551.68,
+   "text": "What are the key differences in your view?"
+  },
+  {
+   "start": 1551.68,
+   "end": 1554.6,
+   "text": "So let me start from the basics."
+  },
+  {
+   "start": 1554.6,
+   "end": 1559.6,
+   "text": "So a repeated game is a game where the same exact game"
+  },
+  {
+   "start": 1559.6,
+   "end": 1561.8,
+   "text": "is played over and over."
+  },
+  {
+   "start": 1561.8,
+   "end": 1565.8,
+   "text": "In these extensive form games, where it's,"
+  },
+  {
+   "start": 1565.8,
+   "end": 1568.48,
+   "text": "think about three form, maybe with these information sets"
+  },
+  {
+   "start": 1568.48,
+   "end": 1571.4,
+   "text": "to represent incomplete information,"
+  },
+  {
+   "start": 1571.4,
+   "end": 1574.84,
+   "text": "you can have kind of repetitive interactions."
+  },
+  {
+   "start": 1574.84,
+   "end": 1577.76,
+   "text": "Even repeated games are a special case of that, by the way."
+  },
+  {
+   "start": 1577.76,
+   "end": 1581.52,
+   "text": "But the game doesn't have to be exactly the same."
+  },
+  {
+   "start": 1581.52,
+   "end": 1583.04,
+   "text": "It's like in sourcing auctions."
+  },
+  {
+   "start": 1583.04,
+   "end": 1586.32,
+   "text": "Yes, we're gonna see the same supply base year to year,"
+  },
+  {
+   "start": 1586.32,
+   "end": 1588.8,
+   "text": "but what I'm buying is a little different every time."
+  },
+  {
+   "start": 1588.8,
+   "end": 1591.0,
+   "text": "And the supply base is a little different every time"
+  },
+  {
+   "start": 1591.0,
+   "end": 1591.84,
+   "text": "and so on."
+  },
+  {
+   "start": 1591.84,
+   "end": 1593.4,
+   "text": "So it's not really repeated."
+  },
+  {
+   "start": 1593.4,
+   "end": 1595.68,
+   "text": "So to find a purely repeated game"
+  },
+  {
+   "start": 1595.68,
+   "end": 1597.84,
+   "text": "is actually very rare in the world."
+  },
+  {
+   "start": 1597.84,
+   "end": 1602.84,
+   "text": "So they're really a very course model of what's going on."
+  },
+  {
+   "start": 1602.84,
+   "end": 1606.36,
+   "text": "Then if you move up from just repeated,"
+  },
+  {
+   "start": 1606.36,
+   "end": 1609.04,
+   "text": "simple repeated matrix games,"
+  },
+  {
+   "start": 1609.04,
+   "end": 1610.8,
+   "text": "not all the way to extensive form games,"
+  },
+  {
+   "start": 1610.8,
+   "end": 1613.6,
+   "text": "but in between, they're stochastic games,"
+  },
+  {
+   "start": 1613.6,
+   "end": 1617.0,
+   "text": "where, you know, there's these,"
+  },
+  {
+   "start": 1617.0,
+   "end": 1620.52,
+   "text": "you think about it like these little matrix games."
+  },
+  {
+   "start": 1620.52,
+   "end": 1624.2,
+   "text": "And when you take an action and your opponent takes an action,"
+  },
+  {
+   "start": 1624.2,
+   "end": 1627.68,
+   "text": "they determine not which next state I'm going to,"
+  },
+  {
+   "start": 1627.68,
+   "end": 1629.12,
+   "text": "next game I'm going to,"
+  },
+  {
+   "start": 1629.12,
+   "end": 1631.44,
+   "text": "but the distribution over next games"
+  },
+  {
+   "start": 1631.44,
+   "end": 1633.36,
+   "text": "where I might be going to."
+  },
+  {
+   "start": 1633.36,
+   "end": 1635.36,
+   "text": "So that's the stochastic game."
+  },
+  {
+   "start": 1635.36,
+   "end": 1639.0,
+   "text": "But it's like matrix games, repeated stochastic games,"
+  },
+  {
+   "start": 1639.0,
+   "end": 1640.4,
+   "text": "extensive form games."
+  },
+  {
+   "start": 1640.4,
+   "end": 1643.04,
+   "text": "That is from less to more general."
+  },
+  {
+   "start": 1643.04,
+   "end": 1646.28,
+   "text": "And poker is an example of the last one."
+  },
+  {
+   "start": 1646.28,
+   "end": 1648.4,
+   "text": "So it's really in the most general setting."
+  },
+  {
+   "start": 1649.56,
+   "end": 1650.64,
+   "text": "Extensive form games."
+  },
+  {
+   "start": 1650.64,
+   "end": 1654.52,
+   "text": "And that's kind of what the AI community has been working on"
+  },
+  {
+   "start": 1654.52,
+   "end": 1656.28,
+   "text": "and being benchmarked on"
+  },
+  {
+   "start": 1656.28,
+   "end": 1658.04,
+   "text": "with this Heads Up No Limit Texas Holdem."
+  },
+  {
+   "start": 1658.04,
+   "end": 1659.76,
+   "text": "Can you describe extensive form games?"
+  },
+  {
+   "start": 1659.76,
+   "end": 1661.56,
+   "text": "What's the model here?"
+  },
+  {
+   "start": 1661.56,
+   "end": 1664.32,
+   "text": "Yeah, so if you're familiar with the tree form,"
+  },
+  {
+   "start": 1664.32,
+   "end": 1665.76,
+   "text": "so it's really the tree form."
+  },
+  {
+   "start": 1665.76,
+   "end": 1667.56,
+   "text": "Like in chess, there's a search tree."
+  },
+  {
+   "start": 1667.56,
+   "end": 1668.72,
+   "text": "Versus a matrix."
+  },
+  {
+   "start": 1668.72,
+   "end": 1670.08,
+   "text": "Versus a matrix, yeah."
+  },
+  {
+   "start": 1670.08,
+   "end": 1673.0,
+   "text": "And the matrix is called the matrix form"
+  },
+  {
+   "start": 1673.0,
+   "end": 1675.32,
+   "text": "or bi matrix form or normal form game."
+  },
+  {
+   "start": 1675.32,
+   "end": 1677.08,
+   "text": "And here you have the tree form."
+  },
+  {
+   "start": 1677.08,
+   "end": 1680.0,
+   "text": "So you can actually do certain types of reasoning there"
+  },
+  {
+   "start": 1680.0,
+   "end": 1684.68,
+   "text": "that you lose the information when you go to normal form."
+  },
+  {
+   "start": 1684.68,
+   "end": 1687.0,
+   "text": "There's a certain form of equivalence."
+  },
+  {
+   "start": 1687.0,
+   "end": 1688.88,
+   "text": "Like if you go from tree form and you say it,"
+  },
+  {
+   "start": 1688.88,
+   "end": 1692.72,
+   "text": "every possible contingency plan is a strategy."
+  },
+  {
+   "start": 1692.72,
+   "end": 1695.08,
+   "text": "Then I can actually go back to the normal form,"
+  },
+  {
+   "start": 1695.08,
+   "end": 1698.6,
+   "text": "but I lose some information from the lack of sequentiality."
+  },
+  {
+   "start": 1698.6,
+   "end": 1701.28,
+   "text": "Then the multiplayer versus two player distinction"
+  },
+  {
+   "start": 1701.28,
+   "end": 1702.88,
+   "text": "is an important one."
+  },
+  {
+   "start": 1702.88,
+   "end": 1707.32,
+   "text": "So two player games in zero sum"
+  },
+  {
+   "start": 1707.32,
+   "end": 1712.32,
+   "text": "are conceptually easier and computationally easier."
+  },
+  {
+   "start": 1712.84,
+   "end": 1716.0,
+   "text": "They're still huge like this one,"
+  },
+  {
+   "start": 1716.0,
+   "end": 1719.68,
+   "text": "but they're conceptually easier and computationally easier"
+  },
+  {
+   "start": 1719.68,
+   "end": 1722.92,
+   "text": "in that conceptually, you don't have to worry about"
+  },
+  {
+   "start": 1722.92,
+   "end": 1725.36,
+   "text": "which equilibrium is the other guy going to play"
+  },
+  {
+   "start": 1725.36,
+   "end": 1726.64,
+   "text": "when there are multiple,"
+  },
+  {
+   "start": 1726.64,
+   "end": 1729.92,
+   "text": "because any equilibrium strategy is a best response"
+  },
+  {
+   "start": 1729.92,
+   "end": 1732.0,
+   "text": "to any other equilibrium strategy."
+  },
+  {
+   "start": 1732.0,
+   "end": 1734.36,
+   "text": "So I can play a different equilibrium from you"
+  },
+  {
+   "start": 1734.36,
+   "end": 1737.32,
+   "text": "and we'll still get the right values of the game."
+  },
+  {
+   "start": 1737.32,
+   "end": 1739.24,
+   "text": "That falls apart even with two players"
+  },
+  {
+   "start": 1739.24,
+   "end": 1741.36,
+   "text": "when you have general sum games."
+  },
+  {
+   "start": 1741.36,
+   "end": 1743.12,
+   "text": "Even without cooperation just in general."
+  },
+  {
+   "start": 1743.12,
+   "end": 1744.8,
+   "text": "Even without cooperation."
+  },
+  {
+   "start": 1744.8,
+   "end": 1747.64,
+   "text": "So there's a big gap from two player zero sum"
+  },
+  {
+   "start": 1747.64,
+   "end": 1751.16,
+   "text": "to two player general sum or even to three player zero sum."
+  },
+  {
+   "start": 1751.16,
+   "end": 1754.28,
+   "text": "That's a big gap, at least in theory."
+  },
+  {
+   "start": 1754.28,
+   "end": 1758.92,
+   "text": "Can you maybe non mathematically provide the intuition"
+  },
+  {
+   "start": 1758.92,
+   "end": 1762.12,
+   "text": "why it all falls apart with three or more players?"
+  },
+  {
+   "start": 1762.12,
+   "end": 1764.4,
+   "text": "It seems like you should still be able to have"
+  },
+  {
+   "start": 1764.4,
+   "end": 1769.4,
+   "text": "a Nash equilibrium that's instructive, that holds."
+  },
+  {
+   "start": 1771.28,
+   "end": 1776.0,
+   "text": "Okay, so it is true that all finite games"
+  },
+  {
+   "start": 1776.0,
+   "end": 1778.2,
+   "text": "have a Nash equilibrium."
+  },
+  {
+   "start": 1778.2,
+   "end": 1781.08,
+   "text": "So this is what John Nash actually proved."
+  },
+  {
+   "start": 1781.08,
+   "end": 1782.92,
+   "text": "So they do have a Nash equilibrium."
+  },
+  {
+   "start": 1782.92,
+   "end": 1783.84,
+   "text": "That's not the problem."
+  },
+  {
+   "start": 1783.84,
+   "end": 1786.6,
+   "text": "The problem is that there can be many."
+  },
+  {
+   "start": 1786.6,
+   "end": 1790.4,
+   "text": "And then there's a question of which equilibrium to select."
+  },
+  {
+   "start": 1790.4,
+   "end": 1792.2,
+   "text": "So, and if you select your strategy"
+  },
+  {
+   "start": 1792.2,
+   "end": 1794.64,
+   "text": "from a different equilibrium and I select mine,"
+  },
+  {
+   "start": 1797.92,
+   "end": 1799.92,
+   "text": "then what does that mean?"
+  },
+  {
+   "start": 1799.92,
+   "end": 1802.08,
+   "text": "And in these non zero sum games,"
+  },
+  {
+   "start": 1802.08,
+   "end": 1805.72,
+   "text": "we may lose some joint benefit"
+  },
+  {
+   "start": 1805.72,
+   "end": 1807.04,
+   "text": "by being just simply stupid."
+  },
+  {
+   "start": 1807.04,
+   "end": 1808.4,
+   "text": "We could actually both be better off"
+  },
+  {
+   "start": 1808.4,
+   "end": 1809.92,
+   "text": "if we did something else."
+  },
+  {
+   "start": 1809.92,
+   "end": 1811.76,
+   "text": "And in three player, you get other problems"
+  },
+  {
+   "start": 1811.76,
+   "end": 1813.2,
+   "text": "also like collusion."
+  },
+  {
+   "start": 1813.2,
+   "end": 1816.56,
+   "text": "Like maybe you and I can gang up on a third player"
+  },
+  {
+   "start": 1816.56,
+   "end": 1819.8,
+   "text": "and we can do radically better by colluding."
+  },
+  {
+   "start": 1819.8,
+   "end": 1822.2,
+   "text": "So there are lots of issues that come up there."
+  },
+  {
+   "start": 1822.2,
+   "end": 1825.64,
+   "text": "So Noah Brown, the student you work with on this"
+  },
+  {
+   "start": 1825.64,
+   "end": 1829.36,
+   "text": "has mentioned, I looked through the AMA on Reddit."
+  },
+  {
+   "start": 1829.36,
+   "end": 1831.28,
+   "text": "He mentioned that the ability of poker players"
+  },
+  {
+   "start": 1831.28,
+   "end": 1833.8,
+   "text": "to collaborate will make the game."
+  },
+  {
+   "start": 1833.8,
+   "end": 1835.2,
+   "text": "He was asked the question of,"
+  },
+  {
+   "start": 1835.2,
+   "end": 1837.92,
+   "text": "how would you make the game of poker,"
+  },
+  {
+   "start": 1837.92,
+   "end": 1839.28,
+   "text": "or both of you were asked the question,"
+  },
+  {
+   "start": 1839.28,
+   "end": 1841.56,
+   "text": "how would you make the game of poker"
+  },
+  {
+   "start": 1841.56,
+   "end": 1846.56,
+   "text": "beyond being solvable by current AI methods?"
+  },
+  {
+   "start": 1847.0,
+   "end": 1850.56,
+   "text": "And he said that there's not many ways"
+  },
+  {
+   "start": 1850.56,
+   "end": 1853.12,
+   "text": "of making poker more difficult,"
+  },
+  {
+   "start": 1853.12,
+   "end": 1857.76,
+   "text": "but a collaboration or cooperation between players"
+  },
+  {
+   "start": 1857.76,
+   "end": 1859.76,
+   "text": "would make it extremely difficult."
+  },
+  {
+   "start": 1859.76,
+   "end": 1863.32,
+   "text": "So can you provide the intuition behind why that is,"
+  },
+  {
+   "start": 1863.32,
+   "end": 1865.28,
+   "text": "if you agree with that idea?"
+  },
+  {
+   "start": 1865.28,
+   "end": 1870.2,
+   "text": "Yeah, so I've done a lot of work on coalitional games"
+  },
+  {
+   "start": 1870.2,
+   "end": 1871.68,
+   "text": "and we actually have a paper here"
+  },
+  {
+   "start": 1871.68,
+   "end": 1873.68,
+   "text": "with my other student Gabriele Farina"
+  },
+  {
+   "start": 1873.68,
+   "end": 1876.64,
+   "text": "and some other collaborators at NIPS on that."
+  },
+  {
+   "start": 1876.64,
+   "end": 1878.52,
+   "text": "Actually just came back from the poster session"
+  },
+  {
+   "start": 1878.52,
+   "end": 1879.76,
+   "text": "where we presented this."
+  },
+  {
+   "start": 1879.76,
+   "end": 1883.8,
+   "text": "But so when you have a collusion, it's a different problem."
+  },
+  {
+   "start": 1883.8,
+   "end": 1886.12,
+   "text": "And it typically gets even harder then."
+  },
+  {
+   "start": 1887.52,
+   "end": 1889.6,
+   "text": "Even the game representations,"
+  },
+  {
+   "start": 1889.6,
+   "end": 1892.32,
+   "text": "some of the game representations don't really allow"
+  },
+  {
+   "start": 1893.6,
+   "end": 1894.48,
+   "text": "good computation."
+  },
+  {
+   "start": 1894.48,
+   "end": 1897.6,
+   "text": "So we actually introduced a new game representation"
+  },
+  {
+   "start": 1897.6,
+   "end": 1898.72,
+   "text": "for that."
+  },
+  {
+   "start": 1898.72,
+   "end": 1902.04,
+   "text": "Is that kind of cooperation part of the model?"
+  },
+  {
+   "start": 1902.04,
+   "end": 1904.56,
+   "text": "Are you, do you have, do you have information"
+  },
+  {
+   "start": 1904.56,
+   "end": 1907.04,
+   "text": "about the fact that other players are cooperating"
+  },
+  {
+   "start": 1907.04,
+   "end": 1910.0,
+   "text": "or is it just this chaos that where nothing is known?"
+  },
+  {
+   "start": 1910.0,
+   "end": 1912.36,
+   "text": "So there's some things unknown."
+  },
+  {
+   "start": 1912.36,
+   "end": 1915.84,
+   "text": "Can you give an example of a collusion type game"
+  },
+  {
+   "start": 1915.84,
+   "end": 1916.68,
+   "text": "or is it usually?"
+  },
+  {
+   "start": 1916.68,
+   "end": 1918.36,
+   "text": "So like bridge."
+  },
+  {
+   "start": 1918.36,
+   "end": 1919.64,
+   "text": "So think about bridge."
+  },
+  {
+   "start": 1919.64,
+   "end": 1922.32,
+   "text": "It's like when you and I are on a team,"
+  },
+  {
+   "start": 1922.32,
+   "end": 1924.48,
+   "text": "our payoffs are the same."
+  },
+  {
+   "start": 1924.48,
+   "end": 1926.4,
+   "text": "The problem is that we can't talk."
+  },
+  {
+   "start": 1926.4,
+   "end": 1929.0,
+   "text": "So when I get my cards, I can't whisper to you"
+  },
+  {
+   "start": 1929.0,
+   "end": 1930.32,
+   "text": "what my cards are."
+  },
+  {
+   "start": 1930.32,
+   "end": 1932.48,
+   "text": "That would not be allowed."
+  },
+  {
+   "start": 1932.48,
+   "end": 1936.08,
+   "text": "So we have to somehow coordinate our strategies"
+  },
+  {
+   "start": 1936.08,
+   "end": 1939.92,
+   "text": "ahead of time and only ahead of time."
+  },
+  {
+   "start": 1939.92,
+   "end": 1942.76,
+   "text": "And then there's certain signals we can talk about,"
+  },
+  {
+   "start": 1942.76,
+   "end": 1945.24,
+   "text": "but they have to be such that the other team"
+  },
+  {
+   "start": 1945.24,
+   "end": 1946.84,
+   "text": "also understands them."
+  },
+  {
+   "start": 1946.84,
+   "end": 1950.44,
+   "text": "So that's an example where the coordination"
+  },
+  {
+   "start": 1950.44,
+   "end": 1953.0,
+   "text": "is already built into the rules of the game."
+  },
+  {
+   "start": 1953.0,
+   "end": 1955.64,
+   "text": "But in many other situations like auctions"
+  },
+  {
+   "start": 1955.64,
+   "end": 1960.64,
+   "text": "or negotiations or diplomatic relationships, poker,"
+  },
+  {
+   "start": 1960.88,
+   "end": 1964.16,
+   "text": "it's not really built in, but it still can be very helpful"
+  },
+  {
+   "start": 1964.16,
+   "end": 1965.28,
+   "text": "for the colluders."
+  },
+  {
+   "start": 1965.28,
+   "end": 1968.24,
+   "text": "I've read you write somewhere,"
+  },
+  {
+   "start": 1968.24,
+   "end": 1972.8,
+   "text": "the negotiations you come to the table with prior,"
+  },
+  {
+   "start": 1972.8,
+   "end": 1976.08,
+   "text": "like a strategy that you're willing to do"
+  },
+  {
+   "start": 1976.08,
+   "end": 1978.32,
+   "text": "and not willing to do those kinds of things."
+  },
+  {
+   "start": 1978.32,
+   "end": 1981.96,
+   "text": "So how do you start to now moving away from poker,"
+  },
+  {
+   "start": 1981.96,
+   "end": 1984.52,
+   "text": "moving beyond poker into other applications"
+  },
+  {
+   "start": 1984.52,
+   "end": 1987.0,
+   "text": "like negotiations, how do you start applying this"
+  },
+  {
+   "start": 1987.0,
+   "end": 1991.64,
+   "text": "to other domains, even real world domains"
+  },
+  {
+   "start": 1991.64,
+   "end": 1992.52,
+   "text": "that you've worked on?"
+  },
+  {
+   "start": 1992.52,
+   "end": 1994.44,
+   "text": "Yeah, I actually have two startup companies"
+  },
+  {
+   "start": 1994.44,
+   "end": 1995.48,
+   "text": "doing exactly that."
+  },
+  {
+   "start": 1995.48,
+   "end": 1997.8,
+   "text": "One is called Strategic Machine,"
+  },
+  {
+   "start": 1997.8,
+   "end": 2000.0,
+   "text": "and that's for kind of business applications,"
+  },
+  {
+   "start": 2000.0,
+   "end": 2002.88,
+   "text": "gaming, sports, all sorts of things like that."
+  },
+  {
+   "start": 2002.88,
+   "end": 2007.2,
+   "text": "Any applications of this to business and to sports"
+  },
+  {
+   "start": 2007.2,
+   "end": 2012.12,
+   "text": "and to gaming, to various types of things"
+  },
+  {
+   "start": 2012.12,
+   "end": 2014.24,
+   "text": "in finance, electricity markets and so on."
+  },
+  {
+   "start": 2014.24,
+   "end": 2016.6,
+   "text": "And the other is called Strategy Robot,"
+  },
+  {
+   "start": 2016.6,
+   "end": 2020.64,
+   "text": "where we are taking these to military security,"
+  },
+  {
+   "start": 2020.64,
+   "end": 2023.52,
+   "text": "cyber security and intelligence applications."
+  },
+  {
+   "start": 2023.52,
+   "end": 2026.24,
+   "text": "I think you worked a little bit in,"
+  },
+  {
+   "start": 2028.0,
+   "end": 2031.0,
+   "text": "how do you put it, advertisement,"
+  },
+  {
+   "start": 2031.0,
+   "end": 2035.36,
+   "text": "sort of suggesting ads kind of thing, auction."
+  },
+  {
+   "start": 2035.36,
+   "end": 2037.8,
+   "text": "That's another company, optimized markets."
+  },
+  {
+   "start": 2037.8,
+   "end": 2040.88,
+   "text": "But that's much more about a combinatorial market"
+  },
+  {
+   "start": 2040.88,
+   "end": 2042.84,
+   "text": "and optimization based technology."
+  },
+  {
+   "start": 2042.84,
+   "end": 2046.84,
+   "text": "That's not using these game theoretic reasoning technologies."
+  },
+  {
+   "start": 2046.84,
+   "end": 2051.6,
+   "text": "I see, okay, so what sort of high level"
+  },
+  {
+   "start": 2051.6,
+   "end": 2055.28,
+   "text": "do you think about our ability to use"
+  },
+  {
+   "start": 2055.28,
+   "end": 2058.04,
+   "text": "game theoretic concepts to model human behavior?"
+  },
+  {
+   "start": 2058.04,
+   "end": 2061.64,
+   "text": "Do you think human behavior is amenable"
+  },
+  {
+   "start": 2061.64,
+   "end": 2064.72,
+   "text": "to this kind of modeling outside of the poker games,"
+  },
+  {
+   "start": 2064.72,
+   "end": 2067.52,
+   "text": "and where have you seen it done successfully in your work?"
+  },
+  {
+   "start": 2067.52,
+   "end": 2072.52,
+   "text": "I'm not sure the goal really is modeling humans."
+  },
+  {
+   "start": 2073.64,
+   "end": 2076.48,
+   "text": "Like for example, if I'm playing a zero sum game,"
+  },
+  {
+   "start": 2076.48,
+   "end": 2079.84,
+   "text": "I don't really care that the opponent"
+  },
+  {
+   "start": 2079.84,
+   "end": 2082.96,
+   "text": "is actually following my model of rational behavior,"
+  },
+  {
+   "start": 2082.96,
+   "end": 2086.4,
+   "text": "because if they're not, that's even better for me."
+  },
+  {
+   "start": 2086.4,
+   "end": 2090.2,
+   "text": "Right, so see with the opponents in games,"
+  },
+  {
+   "start": 2091.12,
+   "end": 2096.12,
+   "text": "the prerequisite is that you formalize"
+  },
+  {
+   "start": 2096.12,
+   "end": 2097.8,
+   "text": "the interaction in some way"
+  },
+  {
+   "start": 2097.8,
+   "end": 2101.0,
+   "text": "that can be amenable to analysis."
+  },
+  {
+   "start": 2101.0,
+   "end": 2104.16,
+   "text": "And you've done this amazing work with mechanism design,"
+  },
+  {
+   "start": 2104.16,
+   "end": 2108.16,
+   "text": "designing games that have certain outcomes."
+  },
+  {
+   "start": 2110.04,
+   "end": 2112.32,
+   "text": "But, so I'll tell you an example"
+  },
+  {
+   "start": 2112.32,
+   "end": 2115.46,
+   "text": "from my world of autonomous vehicles, right?"
+  },
+  {
+   "start": 2115.46,
+   "end": 2117.04,
+   "text": "We're studying pedestrians,"
+  },
+  {
+   "start": 2117.04,
+   "end": 2120.2,
+   "text": "and pedestrians and cars negotiate"
+  },
+  {
+   "start": 2120.2,
+   "end": 2122.16,
+   "text": "in this nonverbal communication."
+  },
+  {
+   "start": 2122.16,
+   "end": 2125.04,
+   "text": "There's this weird game dance of tension"
+  },
+  {
+   "start": 2125.04,
+   "end": 2127.28,
+   "text": "where pedestrians are basically saying,"
+  },
+  {
+   "start": 2127.28,
+   "end": 2128.8,
+   "text": "I trust that you won't kill me,"
+  },
+  {
+   "start": 2128.8,
+   "end": 2131.84,
+   "text": "and so as a jaywalker, I will step onto the road"
+  },
+  {
+   "start": 2131.84,
+   "end": 2134.72,
+   "text": "even though I'm breaking the law, and there's this tension."
+  },
+  {
+   "start": 2134.72,
+   "end": 2136.64,
+   "text": "And the question is, we really don't know"
+  },
+  {
+   "start": 2136.64,
+   "end": 2140.72,
+   "text": "how to model that well in trying to model intent."
+  },
+  {
+   "start": 2140.72,
+   "end": 2143.08,
+   "text": "And so people sometimes bring up ideas"
+  },
+  {
+   "start": 2143.08,
+   "end": 2144.88,
+   "text": "of game theory and so on."
+  },
+  {
+   "start": 2144.88,
+   "end": 2149.12,
+   "text": "Do you think that aspect of human behavior"
+  },
+  {
+   "start": 2149.12,
+   "end": 2153.08,
+   "text": "can use these kinds of imperfect information approaches,"
+  },
+  {
+   "start": 2153.08,
+   "end": 2157.86,
+   "text": "modeling, how do you start to attack a problem like that"
+  },
+  {
+   "start": 2157.86,
+   "end": 2160.94,
+   "text": "when you don't even know how to design the game"
+  },
+  {
+   "start": 2160.94,
+   "end": 2164.28,
+   "text": "to describe the situation in order to solve it?"
+  },
+  {
+   "start": 2164.28,
+   "end": 2166.8,
+   "text": "Okay, so I haven't really thought about jaywalking,"
+  },
+  {
+   "start": 2166.8,
+   "end": 2170.12,
+   "text": "but one thing that I think could be a good application"
+  },
+  {
+   "start": 2170.12,
+   "end": 2173.0,
+   "text": "in autonomous vehicles is the following."
+  },
+  {
+   "start": 2173.0,
+   "end": 2176.32,
+   "text": "So let's say that you have fleets of autonomous cars"
+  },
+  {
+   "start": 2176.32,
+   "end": 2178.34,
+   "text": "operating by different companies."
+  },
+  {
+   "start": 2178.34,
+   "end": 2182.12,
+   "text": "So maybe here's the Waymo fleet and here's the Uber fleet."
+  },
+  {
+   "start": 2182.12,
+   "end": 2184.32,
+   "text": "If you think about the rules of the road,"
+  },
+  {
+   "start": 2184.32,
+   "end": 2186.56,
+   "text": "they define certain legal rules,"
+  },
+  {
+   "start": 2186.56,
+   "end": 2190.08,
+   "text": "but that still leaves a huge strategy space open."
+  },
+  {
+   "start": 2190.08,
+   "end": 2192.84,
+   "text": "Like as a simple example, when cars merge,"
+  },
+  {
+   "start": 2192.84,
+   "end": 2196.0,
+   "text": "how humans merge, they slow down and look at each other"
+  },
+  {
+   "start": 2196.0,
+   "end": 2199.24,
+   "text": "and try to merge."
+  },
+  {
+   "start": 2199.24,
+   "end": 2200.92,
+   "text": "Wouldn't it be better if these situations"
+  },
+  {
+   "start": 2200.92,
+   "end": 2203.48,
+   "text": "would already be prenegotiated"
+  },
+  {
+   "start": 2203.48,
+   "end": 2205.2,
+   "text": "so we can actually merge at full speed"
+  },
+  {
+   "start": 2205.2,
+   "end": 2207.44,
+   "text": "and we know that this is the situation,"
+  },
+  {
+   "start": 2207.44,
+   "end": 2210.54,
+   "text": "this is how we do it, and it's all gonna be faster."
+  },
+  {
+   "start": 2210.54,
+   "end": 2214.12,
+   "text": "But there are way too many situations to negotiate manually."
+  },
+  {
+   "start": 2214.12,
+   "end": 2216.4,
+   "text": "So you could use automated negotiation,"
+  },
+  {
+   "start": 2216.4,
+   "end": 2217.78,
+   "text": "this is the idea at least,"
+  },
+  {
+   "start": 2217.78,
+   "end": 2219.84,
+   "text": "you could use automated negotiation"
+  },
+  {
+   "start": 2219.84,
+   "end": 2222.06,
+   "text": "to negotiate all of these situations"
+  },
+  {
+   "start": 2222.06,
+   "end": 2224.32,
+   "text": "or many of them in advance."
+  },
+  {
+   "start": 2224.32,
+   "end": 2225.46,
+   "text": "And of course it might be that,"
+  },
+  {
+   "start": 2225.46,
+   "end": 2229.18,
+   "text": "hey, maybe you're not gonna always let me go first."
+  },
+  {
+   "start": 2229.18,
+   "end": 2231.28,
+   "text": "Maybe you said, okay, well, in these situations,"
+  },
+  {
+   "start": 2231.28,
+   "end": 2233.56,
+   "text": "I'll let you go first, but in exchange,"
+  },
+  {
+   "start": 2233.56,
+   "end": 2234.52,
+   "text": "you're gonna give me too much,"
+  },
+  {
+   "start": 2234.52,
+   "end": 2237.26,
+   "text": "you're gonna let me go first in this situation."
+  },
+  {
+   "start": 2237.26,
+   "end": 2240.68,
+   "text": "So it's this huge combinatorial negotiation."
+  },
+  {
+   "start": 2240.68,
+   "end": 2244.08,
+   "text": "And do you think there's room in that example of merging"
+  },
+  {
+   "start": 2244.08,
+   "end": 2245.6,
+   "text": "to model this whole situation"
+  },
+  {
+   "start": 2245.6,
+   "end": 2247.16,
+   "text": "as an imperfect information game"
+  },
+  {
+   "start": 2247.16,
+   "end": 2250.12,
+   "text": "or do you really want to consider it to be a perfect?"
+  },
+  {
+   "start": 2250.12,
+   "end": 2252.24,
+   "text": "No, that's a good question, yeah."
+  },
+  {
+   "start": 2252.24,
+   "end": 2253.08,
+   "text": "That's a good question."
+  },
+  {
+   "start": 2253.08,
+   "end": 2257.08,
+   "text": "Do you pay the price of assuming"
+  },
+  {
+   "start": 2257.08,
+   "end": 2258.64,
+   "text": "that you don't know everything?"
+  },
+  {
+   "start": 2259.8,
+   "end": 2260.76,
+   "text": "Yeah, I don't know."
+  },
+  {
+   "start": 2260.76,
+   "end": 2262.12,
+   "text": "It's certainly much easier."
+  },
+  {
+   "start": 2262.12,
+   "end": 2265.06,
+   "text": "Games with perfect information are much easier."
+  },
+  {
+   "start": 2265.06,
+   "end": 2269.28,
+   "text": "So if you can't get away with it, you should."
+  },
+  {
+   "start": 2269.28,
+   "end": 2272.64,
+   "text": "But if the real situation is of imperfect information,"
+  },
+  {
+   "start": 2272.64,
+   "end": 2275.16,
+   "text": "then you're gonna have to deal with imperfect information."
+  },
+  {
+   "start": 2275.16,
+   "end": 2278.08,
+   "text": "Great, so what lessons have you learned"
+  },
+  {
+   "start": 2278.08,
+   "end": 2280.68,
+   "text": "the Annual Computer Poker Competition?"
+  },
+  {
+   "start": 2280.68,
+   "end": 2283.44,
+   "text": "An incredible accomplishment of AI."
+  },
+  {
+   "start": 2283.44,
+   "end": 2287.0,
+   "text": "You look at the history of Deep Blue, AlphaGo,"
+  },
+  {
+   "start": 2287.0,
+   "end": 2290.4,
+   "text": "these kind of moments when AI stepped up"
+  },
+  {
+   "start": 2290.4,
+   "end": 2293.96,
+   "text": "in an engineering effort and a scientific effort combined"
+  },
+  {
+   "start": 2293.96,
+   "end": 2296.4,
+   "text": "to beat the best of human players."
+  },
+  {
+   "start": 2296.4,
+   "end": 2299.48,
+   "text": "So what do you take away from this whole experience?"
+  },
+  {
+   "start": 2299.48,
+   "end": 2302.44,
+   "text": "What have you learned about designing AI systems"
+  },
+  {
+   "start": 2302.44,
+   "end": 2303.96,
+   "text": "that play these kinds of games?"
+  },
+  {
+   "start": 2303.96,
+   "end": 2308.28,
+   "text": "And what does that mean for AI in general,"
+  },
+  {
+   "start": 2308.28,
+   "end": 2310.76,
+   "text": "for the future of AI development?"
+  },
+  {
+   "start": 2310.76,
+   "end": 2312.8,
+   "text": "Yeah, so that's a good question."
+  },
+  {
+   "start": 2312.8,
+   "end": 2314.56,
+   "text": "So there's so much to say about it."
+  },
+  {
+   "start": 2315.44,
+   "end": 2319.12,
+   "text": "I do like this type of performance oriented research."
+  },
+  {
+   "start": 2319.12,
+   "end": 2322.0,
+   "text": "Although in my group, we go all the way from like idea"
+  },
+  {
+   "start": 2322.0,
+   "end": 2324.88,
+   "text": "to theory, to experiments, to big system building,"
+  },
+  {
+   "start": 2324.88,
+   "end": 2327.96,
+   "text": "to commercialization, so we span that spectrum."
+  },
+  {
+   "start": 2327.96,
+   "end": 2331.08,
+   "text": "But I think that in a lot of situations in AI,"
+  },
+  {
+   "start": 2331.08,
+   "end": 2333.44,
+   "text": "you really have to build the big systems"
+  },
+  {
+   "start": 2333.44,
+   "end": 2335.64,
+   "text": "and evaluate them at scale"
+  },
+  {
+   "start": 2335.64,
+   "end": 2337.52,
+   "text": "before you know what works and doesn't."
+  },
+  {
+   "start": 2337.52,
+   "end": 2340.08,
+   "text": "And we've seen that in the computational"
+  },
+  {
+   "start": 2340.08,
+   "end": 2342.88,
+   "text": "game theory community, that there are a lot of techniques"
+  },
+  {
+   "start": 2342.88,
+   "end": 2344.28,
+   "text": "that look good in the small,"
+  },
+  {
+   "start": 2345.2,
+   "end": 2347.12,
+   "text": "but then they cease to look good in the large."
+  },
+  {
+   "start": 2347.12,
+   "end": 2350.16,
+   "text": "And we've also seen that there are a lot of techniques"
+  },
+  {
+   "start": 2350.16,
+   "end": 2353.28,
+   "text": "that look superior in theory."
+  },
+  {
+   "start": 2353.28,
+   "end": 2356.2,
+   "text": "And I really mean in terms of convergence rates,"
+  },
+  {
+   "start": 2356.2,
+   "end": 2358.44,
+   "text": "like first order methods, better convergence rates,"
+  },
+  {
+   "start": 2358.44,
+   "end": 2360.88,
+   "text": "like the CFR based algorithms,"
+  },
+  {
+   "start": 2360.88,
+   "end": 2364.88,
+   "text": "yet the CFR based algorithms are the fastest in practice."
+  },
+  {
+   "start": 2364.88,
+   "end": 2368.24,
+   "text": "So it really tells me that you have to test this in reality."
+  },
+  {
+   "start": 2368.24,
+   "end": 2370.88,
+   "text": "The theory isn't tight enough, if you will,"
+  },
+  {
+   "start": 2370.88,
+   "end": 2374.36,
+   "text": "to tell you which algorithms are better than the others."
+  },
+  {
+   "start": 2374.36,
+   "end": 2378.6,
+   "text": "And you have to look at these things in the large,"
+  },
+  {
+   "start": 2378.6,
+   "end": 2381.48,
+   "text": "because any sort of projections you do from the small"
+  },
+  {
+   "start": 2381.48,
+   "end": 2383.8,
+   "text": "can at least in this domain be very misleading."
+  },
+  {
+   "start": 2383.8,
+   "end": 2386.24,
+   "text": "So that's kind of from a kind of a science"
+  },
+  {
+   "start": 2386.24,
+   "end": 2389.12,
+   "text": "and engineering perspective, from a personal perspective,"
+  },
+  {
+   "start": 2389.12,
+   "end": 2391.28,
+   "text": "it's been just a wild experience"
+  },
+  {
+   "start": 2391.28,
+   "end": 2394.16,
+   "text": "in that with the first poker competition,"
+  },
+  {
+   "start": 2394.16,
+   "end": 2397.2,
+   "text": "the first brains versus AI,"
+  },
+  {
+   "start": 2397.2,
+   "end": 2399.84,
+   "text": "man machine poker competition that we organized."
+  },
+  {
+   "start": 2399.84,
+   "end": 2401.76,
+   "text": "There had been, by the way, for other poker games,"
+  },
+  {
+   "start": 2401.76,
+   "end": 2403.24,
+   "text": "there had been previous competitions,"
+  },
+  {
+   "start": 2403.24,
+   "end": 2406.36,
+   "text": "but this was for Heads Up No Limit, this was the first."
+  },
+  {
+   "start": 2406.36,
+   "end": 2409.56,
+   "text": "And I probably became the most hated person"
+  },
+  {
+   "start": 2409.56,
+   "end": 2410.88,
+   "text": "in the world of poker."
+  },
+  {
+   "start": 2410.88,
+   "end": 2412.88,
+   "text": "And I didn't mean to, I just saw."
+  },
+  {
+   "start": 2412.88,
+   "end": 2413.72,
+   "text": "Why is that?"
+  },
+  {
+   "start": 2413.72,
+   "end": 2415.84,
+   "text": "For cracking the game, for something."
+  },
+  {
+   "start": 2415.84,
+   "end": 2420.0,
+   "text": "Yeah, a lot of people felt that it was a real threat"
+  },
+  {
+   "start": 2420.0,
+   "end": 2422.76,
+   "text": "to the whole game, the whole existence of the game."
+  },
+  {
+   "start": 2422.76,
+   "end": 2426.08,
+   "text": "If AI becomes better than humans,"
+  },
+  {
+   "start": 2426.08,
+   "end": 2428.52,
+   "text": "people would be scared to play poker"
+  },
+  {
+   "start": 2428.52,
+   "end": 2430.68,
+   "text": "because there are these superhuman AIs running around"
+  },
+  {
+   "start": 2430.68,
+   "end": 2432.76,
+   "text": "taking their money and all of that."
+  },
+  {
+   "start": 2432.76,
+   "end": 2436.2,
+   "text": "So I just, it's just really aggressive."
+  },
+  {
+   "start": 2436.2,
+   "end": 2437.88,
+   "text": "The comments were super aggressive."
+  },
+  {
+   "start": 2437.88,
+   "end": 2440.92,
+   "text": "I got everything just short of death threats."
+  },
+  {
+   "start": 2440.92,
+   "end": 2444.0,
+   "text": "Do you think the same was true for chess?"
+  },
+  {
+   "start": 2444.0,
+   "end": 2445.76,
+   "text": "Because right now they just completed"
+  },
+  {
+   "start": 2445.76,
+   "end": 2447.72,
+   "text": "the world championships in chess,"
+  },
+  {
+   "start": 2447.72,
+   "end": 2449.56,
+   "text": "and humans just started ignoring the fact"
+  },
+  {
+   "start": 2449.56,
+   "end": 2452.92,
+   "text": "that there's AI systems now that outperform humans"
+  },
+  {
+   "start": 2452.92,
+   "end": 2455.52,
+   "text": "and they still enjoy the game, it's still a beautiful game."
+  },
+  {
+   "start": 2455.52,
+   "end": 2456.36,
+   "text": "That's what I think."
+  },
+  {
+   "start": 2456.36,
+   "end": 2458.8,
+   "text": "And I think the same thing happens in poker."
+  },
+  {
+   "start": 2458.8,
+   "end": 2461.04,
+   "text": "And so I didn't think of myself"
+  },
+  {
+   "start": 2461.04,
+   "end": 2462.36,
+   "text": "as somebody who was gonna kill the game,"
+  },
+  {
+   "start": 2462.36,
+   "end": 2463.8,
+   "text": "and I don't think I did."
+  },
+  {
+   "start": 2463.8,
+   "end": 2465.6,
+   "text": "I've really learned to love this game."
+  },
+  {
+   "start": 2465.6,
+   "end": 2466.96,
+   "text": "I wasn't a poker player before,"
+  },
+  {
+   "start": 2466.96,
+   "end": 2470.52,
+   "text": "but learned so many nuances about it from these AIs,"
+  },
+  {
+   "start": 2470.52,
+   "end": 2472.48,
+   "text": "and they've really changed how the game is played,"
+  },
+  {
+   "start": 2472.48,
+   "end": 2473.32,
+   "text": "by the way."
+  },
+  {
+   "start": 2473.32,
+   "end": 2476.24,
+   "text": "So they have these very Martian ways of playing poker,"
+  },
+  {
+   "start": 2476.24,
+   "end": 2478.4,
+   "text": "and the top humans are now incorporating"
+  },
+  {
+   "start": 2478.4,
+   "end": 2481.4,
+   "text": "those types of strategies into their own play."
+  },
+  {
+   "start": 2481.4,
+   "end": 2486.4,
+   "text": "So if anything, to me, our work has made poker"
+  },
+  {
+   "start": 2486.56,
+   "end": 2489.8,
+   "text": "a richer, more interesting game for humans to play,"
+  },
+  {
+   "start": 2489.8,
+   "end": 2492.16,
+   "text": "not something that is gonna steer humans"
+  },
+  {
+   "start": 2492.16,
+   "end": 2494.2,
+   "text": "away from it entirely."
+  },
+  {
+   "start": 2494.2,
+   "end": 2495.96,
+   "text": "Just a quick comment on something you said,"
+  },
+  {
+   "start": 2495.96,
+   "end": 2499.4,
+   "text": "which is, if I may say so,"
+  },
+  {
+   "start": 2499.4,
+   "end": 2502.4,
+   "text": "in academia is a little bit rare sometimes."
+  },
+  {
+   "start": 2502.4,
+   "end": 2505.52,
+   "text": "It's pretty brave to put your ideas to the test"
+  },
+  {
+   "start": 2505.52,
+   "end": 2507.2,
+   "text": "in the way you described,"
+  },
+  {
+   "start": 2507.2,
+   "end": 2509.36,
+   "text": "saying that sometimes good ideas don't work"
+  },
+  {
+   "start": 2509.36,
+   "end": 2512.76,
+   "text": "when you actually try to apply them at scale."
+  },
+  {
+   "start": 2512.76,
+   "end": 2514.2,
+   "text": "So where does that come from?"
+  },
+  {
+   "start": 2514.2,
+   "end": 2518.88,
+   "text": "I mean, if you could do advice for people,"
+  },
+  {
+   "start": 2518.88,
+   "end": 2520.76,
+   "text": "what drives you in that sense?"
+  },
+  {
+   "start": 2520.76,
+   "end": 2522.36,
+   "text": "Were you always this way?"
+  },
+  {
+   "start": 2522.36,
+   "end": 2524.08,
+   "text": "I mean, it takes a brave person."
+  },
+  {
+   "start": 2524.08,
+   "end": 2526.76,
+   "text": "I guess is what I'm saying, to test their ideas"
+  },
+  {
+   "start": 2526.76,
+   "end": 2528.64,
+   "text": "and to see if this thing actually works"
+  },
+  {
+   "start": 2528.64,
+   "end": 2531.68,
+   "text": "against human top human players and so on."
+  },
+  {
+   "start": 2531.68,
+   "end": 2532.96,
+   "text": "Yeah, I don't know about brave,"
+  },
+  {
+   "start": 2532.96,
+   "end": 2535.0,
+   "text": "but it takes a lot of work."
+  },
+  {
+   "start": 2535.0,
+   "end": 2537.32,
+   "text": "It takes a lot of work and a lot of time"
+  },
+  {
+   "start": 2538.4,
+   "end": 2540.36,
+   "text": "to organize, to make something big"
+  },
+  {
+   "start": 2540.36,
+   "end": 2542.92,
+   "text": "and to organize an event and stuff like that."
+  },
+  {
+   "start": 2542.92,
+   "end": 2544.76,
+   "text": "And what drives you in that effort?"
+  },
+  {
+   "start": 2544.76,
+   "end": 2546.88,
+   "text": "Because you could still, I would argue,"
+  },
+  {
+   "start": 2546.88,
+   "end": 2550.28,
+   "text": "get a best paper award at NIPS as you did in 17"
+  },
+  {
+   "start": 2550.28,
+   "end": 2551.44,
+   "text": "without doing this."
+  },
+  {
+   "start": 2551.44,
+   "end": 2552.96,
+   "text": "That's right, yes."
+  },
+  {
+   "start": 2552.96,
+   "end": 2557.64,
+   "text": "And so in general, I believe it's very important"
+  },
+  {
+   "start": 2557.64,
+   "end": 2561.48,
+   "text": "to do things in the real world and at scale."
+  },
+  {
+   "start": 2561.48,
+   "end": 2566.16,
+   "text": "And that's really where the pudding, if you will,"
+  },
+  {
+   "start": 2566.16,
+   "end": 2568.4,
+   "text": "proof is in the pudding, that's where it is."
+  },
+  {
+   "start": 2568.4,
+   "end": 2570.08,
+   "text": "In this particular case,"
+  },
+  {
+   "start": 2570.08,
+   "end": 2575.08,
+   "text": "it was kind of a competition between different groups"
+  },
+  {
+   "start": 2575.16,
+   "end": 2579.08,
+   "text": "and for many years as to who can be the first one"
+  },
+  {
+   "start": 2579.08,
+   "end": 2582.04,
+   "text": "to beat the top humans at Heads Up No Limit, Texas Holdem."
+  },
+  {
+   "start": 2582.04,
+   "end": 2587.04,
+   "text": "So it became kind of like a competition who can get there."
+  },
+  {
+   "start": 2589.56,
+   "end": 2591.8,
+   "text": "Yeah, so a little friendly competition"
+  },
+  {
+   "start": 2591.8,
+   "end": 2594.04,
+   "text": "could do wonders for progress."
+  },
+  {
+   "start": 2594.04,
+   "end": 2595.04,
+   "text": "Yes, absolutely."
+  },
+  {
+   "start": 2596.4,
+   "end": 2599.04,
+   "text": "So the topic of mechanism design,"
+  },
+  {
+   "start": 2599.04,
+   "end": 2602.28,
+   "text": "which is really interesting, also kind of new to me,"
+  },
+  {
+   "start": 2602.28,
+   "end": 2605.68,
+   "text": "except as an observer of, I don't know, politics and any,"
+  },
+  {
+   "start": 2605.68,
+   "end": 2607.6,
+   "text": "I'm an observer of mechanisms,"
+  },
+  {
+   "start": 2607.6,
+   "end": 2611.44,
+   "text": "but you write in your paper an automated mechanism design"
+  },
+  {
+   "start": 2611.44,
+   "end": 2614.0,
+   "text": "that I quickly read."
+  },
+  {
+   "start": 2614.0,
+   "end": 2617.88,
+   "text": "So mechanism design is designing the rules of the game"
+  },
+  {
+   "start": 2617.88,
+   "end": 2620.2,
+   "text": "so you get a certain desirable outcome."
+  },
+  {
+   "start": 2620.2,
+   "end": 2624.92,
+   "text": "And you have this work on doing so in an automatic fashion"
+  },
+  {
+   "start": 2624.92,
+   "end": 2626.72,
+   "text": "as opposed to fine tuning it."
+  },
+  {
+   "start": 2626.72,
+   "end": 2630.68,
+   "text": "So what have you learned from those efforts?"
+  },
+  {
+   "start": 2630.68,
+   "end": 2632.28,
+   "text": "If you look, say, I don't know,"
+  },
+  {
+   "start": 2632.28,
+   "end": 2636.2,
+   "text": "at complexes like our political system,"
+  },
+  {
+   "start": 2636.2,
+   "end": 2638.56,
+   "text": "can we design our political system"
+  },
+  {
+   "start": 2638.56,
+   "end": 2641.8,
+   "text": "to have, in an automated fashion,"
+  },
+  {
+   "start": 2641.8,
+   "end": 2643.36,
+   "text": "to have outcomes that we want?"
+  },
+  {
+   "start": 2643.36,
+   "end": 2648.36,
+   "text": "Can we design something like traffic lights to be smart"
+  },
+  {
+   "start": 2649.0,
+   "end": 2651.8,
+   "text": "where it gets outcomes that we want?"
+  },
+  {
+   "start": 2651.8,
+   "end": 2654.84,
+   "text": "So what are the lessons that you draw from that work?"
+  },
+  {
+   "start": 2654.84,
+   "end": 2657.24,
+   "text": "Yeah, so I still very much believe"
+  },
+  {
+   "start": 2657.24,
+   "end": 2659.4,
+   "text": "in the automated mechanism design direction."
+  },
+  {
+   "start": 2659.4,
+   "end": 2660.84,
+   "text": "Yes."
+  },
+  {
+   "start": 2660.84,
+   "end": 2663.0,
+   "text": "But it's not a panacea."
+  },
+  {
+   "start": 2663.0,
+   "end": 2666.52,
+   "text": "There are impossibility results in mechanism design"
+  },
+  {
+   "start": 2666.52,
+   "end": 2670.24,
+   "text": "saying that there is no mechanism that accomplishes"
+  },
+  {
+   "start": 2670.24,
+   "end": 2673.92,
+   "text": "objective X in class C."
+  },
+  {
+   "start": 2673.92,
+   "end": 2676.12,
+   "text": "So it's not going to,"
+  },
+  {
+   "start": 2676.12,
+   "end": 2679.0,
+   "text": "there's no way using any mechanism design tools,"
+  },
+  {
+   "start": 2679.0,
+   "end": 2681.0,
+   "text": "manual or automated,"
+  },
+  {
+   "start": 2681.0,
+   "end": 2682.8,
+   "text": "to do certain things in mechanism design."
+  },
+  {
+   "start": 2682.8,
+   "end": 2683.8,
+   "text": "Can you describe that again?"
+  },
+  {
+   "start": 2683.8,
+   "end": 2687.48,
+   "text": "So meaning it's impossible to achieve that?"
+  },
+  {
+   "start": 2687.48,
+   "end": 2688.32,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 2688.32,
+   "end": 2690.44,
+   "text": "And it's unlikely."
+  },
+  {
+   "start": 2690.44,
+   "end": 2691.28,
+   "text": "Impossible."
+  },
+  {
+   "start": 2691.28,
+   "end": 2692.12,
+   "text": "Impossible."
+  },
+  {
+   "start": 2692.12,
+   "end": 2695.24,
+   "text": "So these are not statements about human ingenuity"
+  },
+  {
+   "start": 2695.24,
+   "end": 2697.12,
+   "text": "who might come up with something smart."
+  },
+  {
+   "start": 2697.12,
+   "end": 2699.88,
+   "text": "These are proofs that if you want to accomplish"
+  },
+  {
+   "start": 2699.88,
+   "end": 2702.48,
+   "text": "properties X in class C,"
+  },
+  {
+   "start": 2702.48,
+   "end": 2704.88,
+   "text": "that is not doable with any mechanism."
+  },
+  {
+   "start": 2704.88,
+   "end": 2707.08,
+   "text": "The good thing about automated mechanism design"
+  },
+  {
+   "start": 2707.08,
+   "end": 2710.84,
+   "text": "is that we're not really designing for a class."
+  },
+  {
+   "start": 2710.84,
+   "end": 2714.16,
+   "text": "We're designing for specific settings at a time."
+  },
+  {
+   "start": 2714.16,
+   "end": 2716.72,
+   "text": "So even if there's an impossibility result"
+  },
+  {
+   "start": 2716.72,
+   "end": 2718.24,
+   "text": "for the whole class,"
+  },
+  {
+   "start": 2718.24,
+   "end": 2721.36,
+   "text": "it just doesn't mean that all of the cases"
+  },
+  {
+   "start": 2721.36,
+   "end": 2722.56,
+   "text": "in the class are impossible."
+  },
+  {
+   "start": 2722.56,
+   "end": 2725.08,
+   "text": "It just means that some of the cases are impossible."
+  },
+  {
+   "start": 2725.08,
+   "end": 2728.24,
+   "text": "So we can actually carve these islands of possibility"
+  },
+  {
+   "start": 2728.24,
+   "end": 2730.92,
+   "text": "within these known impossible classes."
+  },
+  {
+   "start": 2730.92,
+   "end": 2731.96,
+   "text": "And we've actually done that."
+  },
+  {
+   "start": 2731.96,
+   "end": 2735.16,
+   "text": "So one of the famous results in mechanism design"
+  },
+  {
+   "start": 2735.16,
+   "end": 2737.36,
+   "text": "is the Meyerson Satethweight theorem"
+  },
+  {
+   "start": 2737.36,
+   "end": 2741.0,
+   "text": "by Roger Meyerson and Mark Satethweight from 1983."
+  },
+  {
+   "start": 2741.0,
+   "end": 2743.48,
+   "text": "It's an impossibility of efficient trade"
+  },
+  {
+   "start": 2743.48,
+   "end": 2745.2,
+   "text": "under imperfect information."
+  },
+  {
+   "start": 2745.2,
+   "end": 2748.56,
+   "text": "We show that you can, in many settings,"
+  },
+  {
+   "start": 2748.56,
+   "end": 2751.48,
+   "text": "avoid that and get efficient trade anyway."
+  },
+  {
+   "start": 2751.48,
+   "end": 2754.16,
+   "text": "Depending on how they design the game, okay."
+  },
+  {
+   "start": 2754.16,
+   "end": 2755.88,
+   "text": "Depending how you design the game."
+  },
+  {
+   "start": 2755.88,
+   "end": 2760.24,
+   "text": "And of course, it doesn't in any way"
+  },
+  {
+   "start": 2760.24,
+   "end": 2761.8,
+   "text": "contradict the impossibility result."
+  },
+  {
+   "start": 2761.8,
+   "end": 2763.92,
+   "text": "The impossibility result is still there,"
+  },
+  {
+   "start": 2763.92,
+   "end": 2768.0,
+   "text": "but it just finds spots within this impossible class"
+  },
+  {
+   "start": 2768.92,
+   "end": 2772.44,
+   "text": "where in those spots, you don't have the impossibility."
+  },
+  {
+   "start": 2772.44,
+   "end": 2774.76,
+   "text": "Sorry if I'm going a bit philosophical,"
+  },
+  {
+   "start": 2774.76,
+   "end": 2777.48,
+   "text": "but what lessons do you draw towards,"
+  },
+  {
+   "start": 2777.48,
+   "end": 2780.16,
+   "text": "like I mentioned, politics or human interaction"
+  },
+  {
+   "start": 2780.16,
+   "end": 2784.88,
+   "text": "and designing mechanisms for outside of just"
+  },
+  {
+   "start": 2784.88,
+   "end": 2786.96,
+   "text": "these kinds of trading or auctioning"
+  },
+  {
+   "start": 2786.96,
+   "end": 2791.96,
+   "text": "or purely formal games or human interaction,"
+  },
+  {
+   "start": 2793.48,
+   "end": 2794.92,
+   "text": "like a political system?"
+  },
+  {
+   "start": 2794.92,
+   "end": 2799.16,
+   "text": "How, do you think it's applicable to, yeah, politics"
+  },
+  {
+   "start": 2799.16,
+   "end": 2804.16,
+   "text": "or to business, to negotiations, these kinds of things,"
+  },
+  {
+   "start": 2806.28,
+   "end": 2809.04,
+   "text": "designing rules that have certain outcomes?"
+  },
+  {
+   "start": 2809.04,
+   "end": 2811.36,
+   "text": "Yeah, yeah, I do think so."
+  },
+  {
+   "start": 2811.36,
+   "end": 2814.2,
+   "text": "Have you seen that successfully done?"
+  },
+  {
+   "start": 2814.2,
+   "end": 2816.44,
+   "text": "They haven't really, oh, you mean mechanism design"
+  },
+  {
+   "start": 2816.44,
+   "end": 2817.28,
+   "text": "or automated mechanism design?"
+  },
+  {
+   "start": 2817.28,
+   "end": 2819.0,
+   "text": "Automated mechanism design."
+  },
+  {
+   "start": 2819.0,
+   "end": 2821.52,
+   "text": "So mechanism design itself"
+  },
+  {
+   "start": 2821.52,
+   "end": 2826.44,
+   "text": "has had fairly limited success so far."
+  },
+  {
+   "start": 2826.44,
+   "end": 2827.6,
+   "text": "There are certain cases,"
+  },
+  {
+   "start": 2827.6,
+   "end": 2830.2,
+   "text": "but most of the real world situations"
+  },
+  {
+   "start": 2830.2,
+   "end": 2834.68,
+   "text": "are actually not sound from a mechanism design perspective,"
+  },
+  {
+   "start": 2834.68,
+   "end": 2836.92,
+   "text": "even in those cases where they've been designed"
+  },
+  {
+   "start": 2836.92,
+   "end": 2840.0,
+   "text": "by very knowledgeable mechanism design people,"
+  },
+  {
+   "start": 2840.0,
+   "end": 2842.76,
+   "text": "the people are typically just taking some insights"
+  },
+  {
+   "start": 2842.76,
+   "end": 2845.04,
+   "text": "from the theory and applying those insights"
+  },
+  {
+   "start": 2845.04,
+   "end": 2846.28,
+   "text": "into the real world,"
+  },
+  {
+   "start": 2846.28,
+   "end": 2849.28,
+   "text": "rather than applying the mechanisms directly."
+  },
+  {
+   "start": 2849.28,
+   "end": 2853.52,
+   "text": "So one famous example of is the FCC spectrum auctions."
+  },
+  {
+   "start": 2853.52,
+   "end": 2856.88,
+   "text": "So I've also had a small role in that"
+  },
+  {
+   "start": 2856.88,
+   "end": 2860.6,
+   "text": "and very good economists have been working,"
+  },
+  {
+   "start": 2860.6,
+   "end": 2862.56,
+   "text": "excellent economists have been working on that"
+  },
+  {
+   "start": 2862.56,
+   "end": 2864.04,
+   "text": "with no game theory,"
+  },
+  {
+   "start": 2864.04,
+   "end": 2867.44,
+   "text": "yet the rules that are designed in practice there,"
+  },
+  {
+   "start": 2867.44,
+   "end": 2869.84,
+   "text": "they're such that bidding truthfully"
+  },
+  {
+   "start": 2869.84,
+   "end": 2871.8,
+   "text": "is not the best strategy."
+  },
+  {
+   "start": 2871.8,
+   "end": 2872.96,
+   "text": "Usually mechanism design,"
+  },
+  {
+   "start": 2872.96,
+   "end": 2876.16,
+   "text": "we try to make things easy for the participants."
+  },
+  {
+   "start": 2876.16,
+   "end": 2878.56,
+   "text": "So telling the truth is the best strategy,"
+  },
+  {
+   "start": 2878.56,
+   "end": 2881.48,
+   "text": "but even in those very high stakes auctions"
+  },
+  {
+   "start": 2881.48,
+   "end": 2883.08,
+   "text": "where you have tens of billions of dollars"
+  },
+  {
+   "start": 2883.08,
+   "end": 2885.2,
+   "text": "worth of spectrum being auctioned,"
+  },
+  {
+   "start": 2886.36,
+   "end": 2888.28,
+   "text": "truth telling is not the best strategy."
+  },
+  {
+   "start": 2888.28,
+   "end": 2890.04,
+   "text": "And by the way,"
+  },
+  {
+   "start": 2890.04,
+   "end": 2892.92,
+   "text": "nobody knows even a single optimal bidding strategy"
+  },
+  {
+   "start": 2892.92,
+   "end": 2894.12,
+   "text": "for those auctions."
+  },
+  {
+   "start": 2894.12,
+   "end": 2895.96,
+   "text": "What's the challenge of coming up with an optimal,"
+  },
+  {
+   "start": 2895.96,
+   "end": 2898.16,
+   "text": "because there's a lot of players and there's imperfect."
+  },
+  {
+   "start": 2898.16,
+   "end": 2900.04,
+   "text": "It's not so much that a lot of players,"
+  },
+  {
+   "start": 2900.04,
+   "end": 2902.32,
+   "text": "but many items for sale,"
+  },
+  {
+   "start": 2902.32,
+   "end": 2906.0,
+   "text": "and these mechanisms are such that even with just two items"
+  },
+  {
+   "start": 2906.0,
+   "end": 2908.4,
+   "text": "or one item, bidding truthfully"
+  },
+  {
+   "start": 2908.4,
+   "end": 2910.4,
+   "text": "wouldn't be the best strategy."
+  },
+  {
+   "start": 2911.4,
+   "end": 2914.56,
+   "text": "If you look at the history of AI,"
+  },
+  {
+   "start": 2914.56,
+   "end": 2917.16,
+   "text": "it's marked by seminal events."
+  },
+  {
+   "start": 2917.16,
+   "end": 2920.16,
+   "text": "AlphaGo beating a world champion human Go player,"
+  },
+  {
+   "start": 2920.16,
+   "end": 2923.68,
+   "text": "I would put Liberatus winning the Heads Up No Limit Holdem"
+  },
+  {
+   "start": 2923.68,
+   "end": 2925.0,
+   "text": "as one of such event."
+  },
+  {
+   "start": 2925.0,
+   "end": 2926.04,
+   "text": "Thank you."
+  },
+  {
+   "start": 2926.04,
+   "end": 2931.04,
+   "text": "And what do you think is the next such event,"
+  },
+  {
+   "start": 2932.56,
+   "end": 2936.64,
+   "text": "whether it's in your life or in the broadly AI community"
+  },
+  {
+   "start": 2936.64,
+   "end": 2939.04,
+   "text": "that you think might be out there"
+  },
+  {
+   "start": 2939.04,
+   "end": 2941.64,
+   "text": "that would surprise the world?"
+  },
+  {
+   "start": 2941.64,
+   "end": 2942.8,
+   "text": "So that's a great question,"
+  },
+  {
+   "start": 2942.8,
+   "end": 2944.52,
+   "text": "and I don't really know the answer."
+  },
+  {
+   "start": 2944.52,
+   "end": 2946.16,
+   "text": "In terms of game solving,"
+  },
+  {
+   "start": 2947.36,
+   "end": 2948.92,
+   "text": "Heads Up No Limit Texas Holdem"
+  },
+  {
+   "start": 2948.92,
+   "end": 2953.92,
+   "text": "really was the one remaining widely agreed upon benchmark."
+  },
+  {
+   "start": 2954.4,
+   "end": 2955.88,
+   "text": "So that was the big milestone."
+  },
+  {
+   "start": 2955.88,
+   "end": 2957.8,
+   "text": "Now, are there other things?"
+  },
+  {
+   "start": 2957.8,
+   "end": 2958.92,
+   "text": "Yeah, certainly there are,"
+  },
+  {
+   "start": 2958.92,
+   "end": 2961.08,
+   "text": "but there's not one that the community"
+  },
+  {
+   "start": 2961.08,
+   "end": 2962.92,
+   "text": "has kind of focused on."
+  },
+  {
+   "start": 2962.92,
+   "end": 2965.24,
+   "text": "So what could be other things?"
+  },
+  {
+   "start": 2965.24,
+   "end": 2967.64,
+   "text": "There are groups working on StarCraft."
+  },
+  {
+   "start": 2967.64,
+   "end": 2969.84,
+   "text": "There are groups working on Dota 2."
+  },
+  {
+   "start": 2969.84,
+   "end": 2971.56,
+   "text": "These are video games."
+  },
+  {
+   "start": 2971.56,
+   "end": 2976.24,
+   "text": "Or you could have like Diplomacy or Hanabi,"
+  },
+  {
+   "start": 2976.24,
+   "end": 2977.08,
+   "text": "things like that."
+  },
+  {
+   "start": 2977.08,
+   "end": 2978.64,
+   "text": "These are like recreational games,"
+  },
+  {
+   "start": 2978.64,
+   "end": 2982.04,
+   "text": "but none of them are really acknowledged"
+  },
+  {
+   "start": 2982.04,
+   "end": 2985.84,
+   "text": "as kind of the main next challenge problem,"
+  },
+  {
+   "start": 2985.84,
+   "end": 2990.0,
+   "text": "like chess or Go or Heads Up No Limit Texas Holdem was."
+  },
+  {
+   "start": 2990.0,
+   "end": 2992.36,
+   "text": "So I don't really know in the game solving space"
+  },
+  {
+   "start": 2992.36,
+   "end": 2995.4,
+   "text": "what is or what will be the next benchmark."
+  },
+  {
+   "start": 2995.4,
+   "end": 2997.84,
+   "text": "I kind of hope that there will be a next benchmark"
+  },
+  {
+   "start": 2997.84,
+   "end": 2999.56,
+   "text": "because really the different groups"
+  },
+  {
+   "start": 2999.56,
+   "end": 3001.12,
+   "text": "working on the same problem"
+  },
+  {
+   "start": 3001.12,
+   "end": 3005.12,
+   "text": "really drove these application independent techniques"
+  },
+  {
+   "start": 3005.12,
+   "end": 3007.48,
+   "text": "forward very quickly over 10 years."
+  },
+  {
+   "start": 3007.48,
+   "end": 3009.12,
+   "text": "Do you think there's an open problem"
+  },
+  {
+   "start": 3009.12,
+   "end": 3011.48,
+   "text": "that excites you that you start moving away"
+  },
+  {
+   "start": 3011.48,
+   "end": 3015.0,
+   "text": "from games into real world games,"
+  },
+  {
+   "start": 3015.0,
+   "end": 3017.2,
+   "text": "like say the stock market trading?"
+  },
+  {
+   "start": 3017.2,
+   "end": 3019.32,
+   "text": "Yeah, so that's kind of how I am."
+  },
+  {
+   "start": 3019.32,
+   "end": 3023.12,
+   "text": "So I am probably not going to work"
+  },
+  {
+   "start": 3023.12,
+   "end": 3027.64,
+   "text": "as hard on these recreational benchmarks."
+  },
+  {
+   "start": 3027.64,
+   "end": 3030.2,
+   "text": "I'm doing two startups on game solving technology,"
+  },
+  {
+   "start": 3030.2,
+   "end": 3032.32,
+   "text": "Strategic Machine and Strategy Robot,"
+  },
+  {
+   "start": 3032.32,
+   "end": 3034.16,
+   "text": "and we're really interested"
+  },
+  {
+   "start": 3034.16,
+   "end": 3036.56,
+   "text": "in pushing this stuff into practice."
+  },
+  {
+   "start": 3036.56,
+   "end": 3040.08,
+   "text": "What do you think would be really"
+  },
+  {
+   "start": 3043.16,
+   "end": 3045.92,
+   "text": "a powerful result that would be surprising"
+  },
+  {
+   "start": 3045.92,
+   "end": 3049.96,
+   "text": "that would be, if you can say,"
+  },
+  {
+   "start": 3049.96,
+   "end": 3053.28,
+   "text": "I mean, five years, 10 years from now,"
+  },
+  {
+   "start": 3053.28,
+   "end": 3056.48,
+   "text": "something that statistically you would say"
+  },
+  {
+   "start": 3056.48,
+   "end": 3057.92,
+   "text": "is not very likely,"
+  },
+  {
+   "start": 3057.92,
+   "end": 3061.48,
+   "text": "but if there's a breakthrough, would achieve?"
+  },
+  {
+   "start": 3061.48,
+   "end": 3063.8,
+   "text": "Yeah, so I think that overall,"
+  },
+  {
+   "start": 3063.8,
+   "end": 3068.8,
+   "text": "we're in a very different situation in game theory"
+  },
+  {
+   "start": 3069.0,
+   "end": 3071.76,
+   "text": "than we are in, let's say, machine learning."
+  },
+  {
+   "start": 3071.76,
+   "end": 3074.36,
+   "text": "So in machine learning, it's a fairly mature technology"
+  },
+  {
+   "start": 3074.36,
+   "end": 3076.48,
+   "text": "and it's very broadly applied"
+  },
+  {
+   "start": 3076.48,
+   "end": 3079.68,
+   "text": "and proven success in the real world."
+  },
+  {
+   "start": 3079.68,
+   "end": 3082.84,
+   "text": "In game solving, there are almost no applications yet."
+  },
+  {
+   "start": 3084.32,
+   "end": 3086.68,
+   "text": "We have just become superhuman,"
+  },
+  {
+   "start": 3086.68,
+   "end": 3089.6,
+   "text": "which machine learning you could argue happened in the 90s,"
+  },
+  {
+   "start": 3089.6,
+   "end": 3090.64,
+   "text": "if not earlier,"
+  },
+  {
+   "start": 3090.64,
+   "end": 3092.96,
+   "text": "and at least on supervised learning,"
+  },
+  {
+   "start": 3092.96,
+   "end": 3095.4,
+   "text": "certain complex supervised learning applications."
+  },
+  {
+   "start": 3096.96,
+   "end": 3099.0,
+   "text": "Now, I think the next challenge problem,"
+  },
+  {
+   "start": 3099.0,
+   "end": 3100.56,
+   "text": "I know you're not asking about it this way,"
+  },
+  {
+   "start": 3100.56,
+   "end": 3102.64,
+   "text": "you're asking about the technology breakthrough,"
+  },
+  {
+   "start": 3102.64,
+   "end": 3104.24,
+   "text": "but I think that big, big breakthrough"
+  },
+  {
+   "start": 3104.24,
+   "end": 3106.12,
+   "text": "is to be able to show that, hey,"
+  },
+  {
+   "start": 3106.12,
+   "end": 3108.28,
+   "text": "maybe most of, let's say, military planning"
+  },
+  {
+   "start": 3108.28,
+   "end": 3110.08,
+   "text": "or most of business strategy"
+  },
+  {
+   "start": 3110.08,
+   "end": 3112.2,
+   "text": "will actually be done strategically"
+  },
+  {
+   "start": 3112.2,
+   "end": 3114.12,
+   "text": "using computational game theory."
+  },
+  {
+   "start": 3114.12,
+   "end": 3115.8,
+   "text": "That's what I would like to see"
+  },
+  {
+   "start": 3115.8,
+   "end": 3117.64,
+   "text": "as the next five or 10 year goal."
+  },
+  {
+   "start": 3117.64,
+   "end": 3119.52,
+   "text": "Maybe you can explain to me again,"
+  },
+  {
+   "start": 3119.52,
+   "end": 3121.92,
+   "text": "forgive me if this is an obvious question,"
+  },
+  {
+   "start": 3121.92,
+   "end": 3124.0,
+   "text": "but machine learning methods,"
+  },
+  {
+   "start": 3124.0,
+   "end": 3127.84,
+   "text": "neural networks suffer from not being transparent,"
+  },
+  {
+   "start": 3127.84,
+   "end": 3129.28,
+   "text": "not being explainable."
+  },
+  {
+   "start": 3129.28,
+   "end": 3132.4,
+   "text": "Game theoretic methods, Nash equilibria,"
+  },
+  {
+   "start": 3132.4,
+   "end": 3135.28,
+   "text": "do they generally, when you see the different solutions,"
+  },
+  {
+   "start": 3135.28,
+   "end": 3139.64,
+   "text": "are they, when you talk about military operations,"
+  },
+  {
+   "start": 3139.64,
+   "end": 3141.8,
+   "text": "are they, once you see the strategies,"
+  },
+  {
+   "start": 3141.8,
+   "end": 3143.88,
+   "text": "do they make sense, are they explainable,"
+  },
+  {
+   "start": 3143.88,
+   "end": 3145.84,
+   "text": "or do they suffer from the same problems"
+  },
+  {
+   "start": 3145.84,
+   "end": 3147.12,
+   "text": "as neural networks do?"
+  },
+  {
+   "start": 3147.12,
+   "end": 3148.72,
+   "text": "So that's a good question."
+  },
+  {
+   "start": 3148.72,
+   "end": 3151.24,
+   "text": "I would say a little bit yes and no."
+  },
+  {
+   "start": 3151.24,
+   "end": 3154.56,
+   "text": "And what I mean by that is that"
+  },
+  {
+   "start": 3154.56,
+   "end": 3156.16,
+   "text": "these game theoretic strategies,"
+  },
+  {
+   "start": 3156.16,
+   "end": 3158.52,
+   "text": "let's say, Nash equilibrium,"
+  },
+  {
+   "start": 3158.52,
+   "end": 3160.32,
+   "text": "it has provable properties."
+  },
+  {
+   "start": 3160.32,
+   "end": 3162.36,
+   "text": "So it's unlike, let's say, deep learning"
+  },
+  {
+   "start": 3162.36,
+   "end": 3164.44,
+   "text": "where you kind of cross your fingers,"
+  },
+  {
+   "start": 3164.44,
+   "end": 3165.68,
+   "text": "hopefully it'll work."
+  },
+  {
+   "start": 3165.68,
+   "end": 3167.88,
+   "text": "And then after the fact, when you have the weights,"
+  },
+  {
+   "start": 3167.88,
+   "end": 3168.92,
+   "text": "you're still crossing your fingers,"
+  },
+  {
+   "start": 3168.92,
+   "end": 3170.16,
+   "text": "and I hope it will work."
+  },
+  {
+   "start": 3171.16,
+   "end": 3175.4,
+   "text": "Here, you know that the solution quality is there."
+  },
+  {
+   "start": 3175.4,
+   "end": 3178.04,
+   "text": "There's provable solution quality guarantees."
+  },
+  {
+   "start": 3178.04,
+   "end": 3180.92,
+   "text": "Now, that doesn't necessarily mean"
+  },
+  {
+   "start": 3180.92,
+   "end": 3183.48,
+   "text": "that the strategies are human understandable."
+  },
+  {
+   "start": 3183.48,
+   "end": 3184.72,
+   "text": "That's a whole other problem."
+  },
+  {
+   "start": 3184.72,
+   "end": 3188.68,
+   "text": "So I think that deep learning and computational game theory"
+  },
+  {
+   "start": 3188.68,
+   "end": 3190.72,
+   "text": "are in the same boat in that sense,"
+  },
+  {
+   "start": 3190.72,
+   "end": 3192.68,
+   "text": "that both are difficult to understand."
+  },
+  {
+   "start": 3193.76,
+   "end": 3195.68,
+   "text": "But at least the game theoretic techniques,"
+  },
+  {
+   "start": 3195.68,
+   "end": 3199.84,
+   "text": "they have these guarantees of solution quality."
+  },
+  {
+   "start": 3199.84,
+   "end": 3202.88,
+   "text": "So do you see business operations, strategic operations,"
+  },
+  {
+   "start": 3202.88,
+   "end": 3206.04,
+   "text": "or even military in the future being"
+  },
+  {
+   "start": 3206.04,
+   "end": 3208.32,
+   "text": "at least the strong candidates"
+  },
+  {
+   "start": 3208.32,
+   "end": 3212.76,
+   "text": "being proposed by automated systems?"
+  },
+  {
+   "start": 3212.76,
+   "end": 3214.0,
+   "text": "Do you see that?"
+  },
+  {
+   "start": 3214.0,
+   "end": 3215.04,
+   "text": "Yeah, I do, I do."
+  },
+  {
+   "start": 3215.04,
+   "end": 3219.64,
+   "text": "But that's more of a belief than a substantiated fact."
+  },
+  {
+   "start": 3219.64,
+   "end": 3222.32,
+   "text": "Depending on where you land in optimism or pessimism,"
+  },
+  {
+   "start": 3222.32,
+   "end": 3225.72,
+   "text": "that's a really, to me, that's an exciting future,"
+  },
+  {
+   "start": 3225.72,
+   "end": 3228.76,
+   "text": "especially if there's provable things"
+  },
+  {
+   "start": 3228.76,
+   "end": 3230.56,
+   "text": "in terms of optimality."
+  },
+  {
+   "start": 3230.56,
+   "end": 3234.04,
+   "text": "So looking into the future,"
+  },
+  {
+   "start": 3234.04,
+   "end": 3238.76,
+   "text": "there's a few folks worried about the,"
+  },
+  {
+   "start": 3238.76,
+   "end": 3241.2,
+   "text": "especially you look at the game of poker,"
+  },
+  {
+   "start": 3241.2,
+   "end": 3243.36,
+   "text": "which is probably one of the last benchmarks"
+  },
+  {
+   "start": 3243.36,
+   "end": 3245.48,
+   "text": "in terms of games being solved."
+  },
+  {
+   "start": 3245.48,
+   "end": 3247.52,
+   "text": "They worry about the future"
+  },
+  {
+   "start": 3247.52,
+   "end": 3250.52,
+   "text": "and the existential threats of artificial intelligence."
+  },
+  {
+   "start": 3250.52,
+   "end": 3253.84,
+   "text": "So the negative impact in whatever form on society."
+  },
+  {
+   "start": 3253.84,
+   "end": 3257.44,
+   "text": "Is that something that concerns you as much,"
+  },
+  {
+   "start": 3257.44,
+   "end": 3261.6,
+   "text": "or are you more optimistic about the positive impacts of AI?"
+  },
+  {
+   "start": 3261.6,
+   "end": 3264.72,
+   "text": "Oh, I am much more optimistic about the positive impacts."
+  },
+  {
+   "start": 3264.72,
+   "end": 3267.56,
+   "text": "So just in my own work, what we've done so far,"
+  },
+  {
+   "start": 3267.56,
+   "end": 3269.92,
+   "text": "we run the nationwide kidney exchange."
+  },
+  {
+   "start": 3269.92,
+   "end": 3272.96,
+   "text": "Hundreds of people are walking around alive today,"
+  },
+  {
+   "start": 3272.96,
+   "end": 3274.08,
+   "text": "who would it be?"
+  },
+  {
+   "start": 3274.08,
+   "end": 3276.12,
+   "text": "And it's increased employment."
+  },
+  {
+   "start": 3276.12,
+   "end": 3279.92,
+   "text": "You have a lot of people now running kidney exchanges"
+  },
+  {
+   "start": 3279.92,
+   "end": 3282.2,
+   "text": "and at the transplant centers,"
+  },
+  {
+   "start": 3282.2,
+   "end": 3285.56,
+   "text": "interacting with the kidney exchange."
+  },
+  {
+   "start": 3285.56,
+   "end": 3289.44,
+   "text": "You have extra surgeons, nurses, anesthesiologists,"
+  },
+  {
+   "start": 3289.44,
+   "end": 3291.4,
+   "text": "hospitals, all of that."
+  },
+  {
+   "start": 3291.4,
+   "end": 3293.56,
+   "text": "So employment is increasing from that"
+  },
+  {
+   "start": 3293.56,
+   "end": 3295.32,
+   "text": "and the world is becoming a better place."
+  },
+  {
+   "start": 3295.32,
+   "end": 3299.04,
+   "text": "Another example is combinatorial sourcing auctions."
+  },
+  {
+   "start": 3299.04,
+   "end": 3304.04,
+   "text": "We did 800 large scale combinatorial sourcing auctions"
+  },
+  {
+   "start": 3304.04,
+   "end": 3308.24,
+   "text": "from 2001 to 2010 in a previous startup of mine"
+  },
+  {
+   "start": 3308.24,
+   "end": 3309.4,
+   "text": "called CombineNet."
+  },
+  {
+   "start": 3309.4,
+   "end": 3313.08,
+   "text": "And we increased the supply chain efficiency"
+  },
+  {
+   "start": 3313.08,
+   "end": 3318.08,
+   "text": "on that $60 billion of spend by 12.6%."
+  },
+  {
+   "start": 3318.08,
+   "end": 3321.44,
+   "text": "So that's over $6 billion of efficiency improvement"
+  },
+  {
+   "start": 3321.44,
+   "end": 3322.24,
+   "text": "in the world."
+  },
+  {
+   "start": 3322.24,
+   "end": 3323.76,
+   "text": "And this is not like shifting value"
+  },
+  {
+   "start": 3323.76,
+   "end": 3325.24,
+   "text": "from somebody to somebody else,"
+  },
+  {
+   "start": 3325.24,
+   "end": 3328.2,
+   "text": "just efficiency improvement, like in trucking,"
+  },
+  {
+   "start": 3328.2,
+   "end": 3331.12,
+   "text": "less empty driving, so there's less waste,"
+  },
+  {
+   "start": 3331.12,
+   "end": 3333.44,
+   "text": "less carbon footprint and so on."
+  },
+  {
+   "start": 3333.44,
+   "end": 3336.72,
+   "text": "So a huge positive impact in the near term,"
+  },
+  {
+   "start": 3336.72,
+   "end": 3340.68,
+   "text": "but sort of to stay in it for a little longer,"
+  },
+  {
+   "start": 3340.68,
+   "end": 3343.08,
+   "text": "because I think game theory has a role to play here."
+  },
+  {
+   "start": 3343.08,
+   "end": 3345.32,
+   "text": "Oh, let me actually come back on that as one thing."
+  },
+  {
+   "start": 3345.32,
+   "end": 3349.4,
+   "text": "I think AI is also going to make the world much safer."
+  },
+  {
+   "start": 3349.4,
+   "end": 3353.76,
+   "text": "So that's another aspect that often gets overlooked."
+  },
+  {
+   "start": 3353.76,
+   "end": 3354.92,
+   "text": "Well, let me ask this question."
+  },
+  {
+   "start": 3354.92,
+   "end": 3356.96,
+   "text": "Maybe you can speak to the safer."
+  },
+  {
+   "start": 3356.96,
+   "end": 3359.96,
+   "text": "So I talked to Max Tegmark and Stuart Russell,"
+  },
+  {
+   "start": 3359.96,
+   "end": 3362.68,
+   "text": "who are very concerned about existential threats of AI."
+  },
+  {
+   "start": 3362.68,
+   "end": 3366.24,
+   "text": "And often the concern is about value misalignment."
+  },
+  {
+   "start": 3366.24,
+   "end": 3370.24,
+   "text": "So AI systems basically working,"
+  },
+  {
+   "start": 3371.88,
+   "end": 3374.68,
+   "text": "operating towards goals that are not the same"
+  },
+  {
+   "start": 3374.68,
+   "end": 3377.92,
+   "text": "as human civilization, human beings."
+  },
+  {
+   "start": 3377.92,
+   "end": 3381.16,
+   "text": "So it seems like game theory has a role to play there"
+  },
+  {
+   "start": 3384.2,
+   "end": 3387.88,
+   "text": "to make sure the values are aligned with human beings."
+  },
+  {
+   "start": 3387.88,
+   "end": 3389.96,
+   "text": "I don't know if that's how you think about it."
+  },
+  {
+   "start": 3389.96,
+   "end": 3394.96,
+   "text": "If not, how do you think AI might help with this problem?"
+  },
+  {
+   "start": 3395.28,
+   "end": 3399.24,
+   "text": "How do you think AI might make the world safer?"
+  },
+  {
+   "start": 3399.24,
+   "end": 3403.0,
+   "text": "Yeah, I think this value misalignment"
+  },
+  {
+   "start": 3403.0,
+   "end": 3406.48,
+   "text": "is a fairly theoretical worry."
+  },
+  {
+   "start": 3406.48,
+   "end": 3409.96,
+   "text": "And I haven't really seen it in,"
+  },
+  {
+   "start": 3409.96,
+   "end": 3411.84,
+   "text": "because I do a lot of real applications."
+  },
+  {
+   "start": 3411.84,
+   "end": 3413.92,
+   "text": "I don't see it anywhere."
+  },
+  {
+   "start": 3413.92,
+   "end": 3415.24,
+   "text": "The closest I've seen it"
+  },
+  {
+   "start": 3415.24,
+   "end": 3417.92,
+   "text": "was the following type of mental exercise really,"
+  },
+  {
+   "start": 3417.92,
+   "end": 3420.72,
+   "text": "where I had this argument in the late eighties"
+  },
+  {
+   "start": 3420.72,
+   "end": 3421.56,
+   "text": "when we were building"
+  },
+  {
+   "start": 3421.56,
+   "end": 3423.56,
+   "text": "these transportation optimization systems."
+  },
+  {
+   "start": 3423.56,
+   "end": 3425.36,
+   "text": "And somebody had heard that it's a good idea"
+  },
+  {
+   "start": 3425.36,
+   "end": 3428.16,
+   "text": "to have high utilization of assets."
+  },
+  {
+   "start": 3428.16,
+   "end": 3431.4,
+   "text": "So they told me, hey, why don't you put that as objective?"
+  },
+  {
+   "start": 3431.4,
+   "end": 3434.72,
+   "text": "And we didn't even put it as an objective"
+  },
+  {
+   "start": 3434.72,
+   "end": 3436.48,
+   "text": "because I just showed him that,"
+  },
+  {
+   "start": 3436.48,
+   "end": 3438.48,
+   "text": "if you had that as your objective,"
+  },
+  {
+   "start": 3438.48,
+   "end": 3440.32,
+   "text": "the solution would be to load your trucks full"
+  },
+  {
+   "start": 3440.32,
+   "end": 3441.84,
+   "text": "and drive in circles."
+  },
+  {
+   "start": 3441.84,
+   "end": 3443.0,
+   "text": "Nothing would ever get delivered."
+  },
+  {
+   "start": 3443.0,
+   "end": 3445.12,
+   "text": "You'd have a hundred percent utilization."
+  },
+  {
+   "start": 3445.12,
+   "end": 3447.24,
+   "text": "So yeah, I know this phenomenon."
+  },
+  {
+   "start": 3447.24,
+   "end": 3449.68,
+   "text": "I've known this for over 30 years,"
+  },
+  {
+   "start": 3449.68,
+   "end": 3453.36,
+   "text": "but I've never seen it actually be a problem in reality."
+  },
+  {
+   "start": 3453.36,
+   "end": 3455.24,
+   "text": "And yes, if you have the wrong objective,"
+  },
+  {
+   "start": 3455.24,
+   "end": 3457.8,
+   "text": "the AI will optimize that to the hilt"
+  },
+  {
+   "start": 3457.8,
+   "end": 3459.8,
+   "text": "and it's gonna hurt more than some human"
+  },
+  {
+   "start": 3459.8,
+   "end": 3463.8,
+   "text": "who's kind of trying to solve it in a half baked way"
+  },
+  {
+   "start": 3463.8,
+   "end": 3465.48,
+   "text": "with some human insight too."
+  },
+  {
+   "start": 3465.48,
+   "end": 3469.16,
+   "text": "But I just haven't seen that materialize in practice."
+  },
+  {
+   "start": 3469.16,
+   "end": 3472.72,
+   "text": "There's this gap that you've actually put your finger on"
+  },
+  {
+   "start": 3472.72,
+   "end": 3477.08,
+   "text": "very clearly just now between theory and reality."
+  },
+  {
+   "start": 3477.08,
+   "end": 3479.68,
+   "text": "That's very difficult to put into words, I think."
+  },
+  {
+   "start": 3479.68,
+   "end": 3482.24,
+   "text": "It's what you can theoretically imagine,"
+  },
+  {
+   "start": 3483.24,
+   "end": 3488.0,
+   "text": "the worst possible case or even, yeah, I mean bad cases."
+  },
+  {
+   "start": 3488.0,
+   "end": 3490.52,
+   "text": "And what usually happens in reality."
+  },
+  {
+   "start": 3490.52,
+   "end": 3491.96,
+   "text": "So for example, to me,"
+  },
+  {
+   "start": 3491.96,
+   "end": 3495.72,
+   "text": "maybe it's something you can comment on having grown up"
+  },
+  {
+   "start": 3495.72,
+   "end": 3497.68,
+   "text": "and I grew up in the Soviet Union."
+  },
+  {
+   "start": 3499.12,
+   "end": 3502.12,
+   "text": "There's currently 10,000 nuclear weapons in the world."
+  },
+  {
+   "start": 3502.12,
+   "end": 3504.2,
+   "text": "And for many decades,"
+  },
+  {
+   "start": 3504.2,
+   "end": 3508.36,
+   "text": "it's theoretically surprising to me"
+  },
+  {
+   "start": 3508.36,
+   "end": 3510.88,
+   "text": "that the nuclear war is not broken out."
+  },
+  {
+   "start": 3510.88,
+   "end": 3513.76,
+   "text": "Do you think about this aspect"
+  },
+  {
+   "start": 3513.76,
+   "end": 3516.08,
+   "text": "from a game theoretic perspective in general,"
+  },
+  {
+   "start": 3516.08,
+   "end": 3518.44,
+   "text": "why is that true?"
+  },
+  {
+   "start": 3518.44,
+   "end": 3520.72,
+   "text": "Why in theory you could see"
+  },
+  {
+   "start": 3520.72,
+   "end": 3522.6,
+   "text": "how things would go terribly wrong"
+  },
+  {
+   "start": 3522.6,
+   "end": 3524.28,
+   "text": "and somehow yet they have not?"
+  },
+  {
+   "start": 3524.28,
+   "end": 3525.6,
+   "text": "Yeah, how do you think about it?"
+  },
+  {
+   "start": 3525.6,
+   "end": 3527.24,
+   "text": "So I do think about that a lot."
+  },
+  {
+   "start": 3527.24,
+   "end": 3530.32,
+   "text": "I think the biggest two threats that we're facing as mankind,"
+  },
+  {
+   "start": 3530.32,
+   "end": 3533.32,
+   "text": "one is climate change and the other is nuclear war."
+  },
+  {
+   "start": 3533.32,
+   "end": 3537.2,
+   "text": "So those are my main two worries that I worry about."
+  },
+  {
+   "start": 3537.2,
+   "end": 3539.92,
+   "text": "And I've tried to do something about climate,"
+  },
+  {
+   "start": 3539.92,
+   "end": 3541.32,
+   "text": "thought about trying to do something"
+  },
+  {
+   "start": 3541.32,
+   "end": 3542.88,
+   "text": "for climate change twice."
+  },
+  {
+   "start": 3542.88,
+   "end": 3545.04,
+   "text": "Actually, for two of my startups,"
+  },
+  {
+   "start": 3545.04,
+   "end": 3546.76,
+   "text": "I've actually commissioned studies"
+  },
+  {
+   "start": 3546.76,
+   "end": 3549.48,
+   "text": "of what we could do on those things."
+  },
+  {
+   "start": 3549.48,
+   "end": 3551.04,
+   "text": "And we didn't really find a sweet spot,"
+  },
+  {
+   "start": 3551.04,
+   "end": 3552.68,
+   "text": "but I'm still keeping an eye out on that."
+  },
+  {
+   "start": 3552.68,
+   "end": 3555.16,
+   "text": "If there's something where we could actually"
+  },
+  {
+   "start": 3555.16,
+   "end": 3557.8,
+   "text": "provide a market solution or optimizations solution"
+  },
+  {
+   "start": 3557.8,
+   "end": 3560.96,
+   "text": "or some other technology solution to problems."
+  },
+  {
+   "start": 3560.96,
+   "end": 3563.36,
+   "text": "Right now, like for example,"
+  },
+  {
+   "start": 3563.36,
+   "end": 3566.76,
+   "text": "pollution critic markets was what we were looking at then."
+  },
+  {
+   "start": 3566.76,
+   "end": 3570.04,
+   "text": "And it was much more the lack of political will"
+  },
+  {
+   "start": 3570.04,
+   "end": 3572.84,
+   "text": "by those markets were not so successful"
+  },
+  {
+   "start": 3572.84,
+   "end": 3574.64,
+   "text": "rather than bad market design."
+  },
+  {
+   "start": 3574.64,
+   "end": 3577.08,
+   "text": "So I could go in and make a better market design,"
+  },
+  {
+   "start": 3577.08,
+   "end": 3578.6,
+   "text": "but that wouldn't really move the needle"
+  },
+  {
+   "start": 3578.6,
+   "end": 3581.16,
+   "text": "on the world very much if there's no political will."
+  },
+  {
+   "start": 3581.16,
+   "end": 3583.6,
+   "text": "And in the US, the market,"
+  },
+  {
+   "start": 3583.6,
+   "end": 3587.52,
+   "text": "at least the Chicago market was just shut down and so on."
+  },
+  {
+   "start": 3587.52,
+   "end": 3588.76,
+   "text": "So then it doesn't really help"
+  },
+  {
+   "start": 3588.76,
+   "end": 3591.04,
+   "text": "how great your market design was."
+  },
+  {
+   "start": 3591.04,
+   "end": 3593.56,
+   "text": "And then the nuclear side, it's more,"
+  },
+  {
+   "start": 3593.56,
+   "end": 3597.56,
+   "text": "so global warming is a more encroaching problem."
+  },
+  {
+   "start": 3600.84,
+   "end": 3603.28,
+   "text": "Nuclear weapons have been here."
+  },
+  {
+   "start": 3603.28,
+   "end": 3605.72,
+   "text": "It's an obvious problem that's just been sitting there."
+  },
+  {
+   "start": 3605.72,
+   "end": 3607.48,
+   "text": "So how do you think about,"
+  },
+  {
+   "start": 3607.48,
+   "end": 3609.24,
+   "text": "what is the mechanism design there"
+  },
+  {
+   "start": 3609.24,
+   "end": 3612.28,
+   "text": "that just made everything seem stable?"
+  },
+  {
+   "start": 3612.28,
+   "end": 3614.8,
+   "text": "And are you still extremely worried?"
+  },
+  {
+   "start": 3614.8,
+   "end": 3616.64,
+   "text": "I am still extremely worried."
+  },
+  {
+   "start": 3616.64,
+   "end": 3620.04,
+   "text": "So you probably know the simple game theory of mad."
+  },
+  {
+   "start": 3620.04,
+   "end": 3623.76,
+   "text": "So this was a mutually assured destruction"
+  },
+  {
+   "start": 3623.76,
+   "end": 3627.36,
+   "text": "and it doesn't require any computation with small matrices."
+  },
+  {
+   "start": 3627.36,
+   "end": 3628.6,
+   "text": "You can actually convince yourself"
+  },
+  {
+   "start": 3628.6,
+   "end": 3631.48,
+   "text": "that the game is such that nobody wants to initiate."
+  },
+  {
+   "start": 3631.48,
+   "end": 3634.6,
+   "text": "Yeah, that's a very coarse grained analysis."
+  },
+  {
+   "start": 3634.6,
+   "end": 3636.88,
+   "text": "And it really works in a situational way."
+  },
+  {
+   "start": 3636.88,
+   "end": 3640.4,
+   "text": "You have two superpowers or small number of superpowers."
+  },
+  {
+   "start": 3640.4,
+   "end": 3641.96,
+   "text": "Now things are very different."
+  },
+  {
+   "start": 3641.96,
+   "end": 3643.08,
+   "text": "You have a smaller nuke."
+  },
+  {
+   "start": 3643.08,
+   "end": 3647.24,
+   "text": "So the threshold of initiating is smaller"
+  },
+  {
+   "start": 3647.24,
+   "end": 3651.52,
+   "text": "and you have smaller countries and non nation actors"
+  },
+  {
+   "start": 3651.52,
+   "end": 3653.76,
+   "text": "who may get a nuke and so on."
+  },
+  {
+   "start": 3653.76,
+   "end": 3658.32,
+   "text": "So I think it's riskier now than it was maybe ever before."
+  },
+  {
+   "start": 3658.32,
+   "end": 3663.32,
+   "text": "And what idea, application of AI,"
+  },
+  {
+   "start": 3663.64,
+   "end": 3664.64,
+   "text": "you've talked about a little bit,"
+  },
+  {
+   "start": 3664.64,
+   "end": 3667.56,
+   "text": "but what is the most exciting to you right now?"
+  },
+  {
+   "start": 3667.56,
+   "end": 3670.16,
+   "text": "I mean, you're here at NIPS, NeurIPS."
+  },
+  {
+   "start": 3670.16,
+   "end": 3674.92,
+   "text": "Now you have a few excellent pieces of work,"
+  },
+  {
+   "start": 3674.92,
+   "end": 3676.68,
+   "text": "but what are you thinking into the future"
+  },
+  {
+   "start": 3676.68,
+   "end": 3677.84,
+   "text": "with several companies you're doing?"
+  },
+  {
+   "start": 3677.84,
+   "end": 3681.12,
+   "text": "What's the most exciting thing or one of the exciting things?"
+  },
+  {
+   "start": 3681.12,
+   "end": 3683.16,
+   "text": "The number one thing for me right now"
+  },
+  {
+   "start": 3683.16,
+   "end": 3686.36,
+   "text": "is coming up with these scalable techniques"
+  },
+  {
+   "start": 3686.36,
+   "end": 3690.44,
+   "text": "for game solving and applying them into the real world."
+  },
+  {
+   "start": 3690.44,
+   "end": 3693.16,
+   "text": "I'm still very interested in market design as well."
+  },
+  {
+   "start": 3693.16,
+   "end": 3695.4,
+   "text": "And we're doing that in the optimized markets,"
+  },
+  {
+   "start": 3695.4,
+   "end": 3697.56,
+   "text": "but I'm most interested if number one right now"
+  },
+  {
+   "start": 3697.56,
+   "end": 3700.0,
+   "text": "is strategic machine strategy robot,"
+  },
+  {
+   "start": 3700.0,
+   "end": 3701.44,
+   "text": "getting that technology out there"
+  },
+  {
+   "start": 3701.44,
+   "end": 3705.56,
+   "text": "and seeing as you were in the trenches doing applications,"
+  },
+  {
+   "start": 3705.56,
+   "end": 3707.12,
+   "text": "what needs to be actually filled,"
+  },
+  {
+   "start": 3707.12,
+   "end": 3709.8,
+   "text": "what technology gaps still need to be filled."
+  },
+  {
+   "start": 3709.8,
+   "end": 3712.04,
+   "text": "So it's so hard to just put your feet on the table"
+  },
+  {
+   "start": 3712.04,
+   "end": 3713.8,
+   "text": "and imagine what needs to be done."
+  },
+  {
+   "start": 3713.8,
+   "end": 3716.28,
+   "text": "But when you're actually doing real applications,"
+  },
+  {
+   "start": 3716.28,
+   "end": 3719.12,
+   "text": "the applications tell you what needs to be done."
+  },
+  {
+   "start": 3719.12,
+   "end": 3720.84,
+   "text": "And I really enjoy that interaction."
+  },
+  {
+   "start": 3720.84,
+   "end": 3724.48,
+   "text": "Is it a challenging process to apply"
+  },
+  {
+   "start": 3724.48,
+   "end": 3727.76,
+   "text": "some of the state of the art techniques you're working on"
+  },
+  {
+   "start": 3727.76,
+   "end": 3732.76,
+   "text": "and having the various players in industry"
+  },
+  {
+   "start": 3734.08,
+   "end": 3737.72,
+   "text": "or the military or people who could really benefit from it"
+  },
+  {
+   "start": 3737.72,
+   "end": 3739.04,
+   "text": "actually use it?"
+  },
+  {
+   "start": 3739.04,
+   "end": 3741.4,
+   "text": "What's that process like of,"
+  },
+  {
+   "start": 3741.4,
+   "end": 3743.68,
+   "text": "autonomous vehicles work with automotive companies"
+  },
+  {
+   "start": 3743.68,
+   "end": 3748.2,
+   "text": "and they're in many ways are a little bit old fashioned."
+  },
+  {
+   "start": 3748.2,
+   "end": 3749.24,
+   "text": "It's difficult."
+  },
+  {
+   "start": 3749.24,
+   "end": 3751.84,
+   "text": "They really want to use this technology."
+  },
+  {
+   "start": 3751.84,
+   "end": 3754.64,
+   "text": "There's clearly will have a significant benefit,"
+  },
+  {
+   "start": 3754.64,
+   "end": 3757.48,
+   "text": "but the systems aren't quite in place"
+  },
+  {
+   "start": 3757.48,
+   "end": 3761.08,
+   "text": "to easily have them integrated in terms of data,"
+  },
+  {
+   "start": 3761.08,
+   "end": 3763.76,
+   "text": "in terms of compute, in terms of all these kinds of things."
+  },
+  {
+   "start": 3763.76,
+   "end": 3768.68,
+   "text": "So is that one of the bigger challenges that you're facing"
+  },
+  {
+   "start": 3768.68,
+   "end": 3770.0,
+   "text": "and how do you tackle that challenge?"
+  },
+  {
+   "start": 3770.0,
+   "end": 3772.36,
+   "text": "Yeah, I think that's always a challenge."
+  },
+  {
+   "start": 3772.36,
+   "end": 3774.52,
+   "text": "That's kind of slowness and inertia really"
+  },
+  {
+   "start": 3775.56,
+   "end": 3777.92,
+   "text": "of let's do things the way we've always done it."
+  },
+  {
+   "start": 3777.92,
+   "end": 3780.12,
+   "text": "You just have to find the internal champions"
+  },
+  {
+   "start": 3780.12,
+   "end": 3782.12,
+   "text": "at the customer who understand that,"
+  },
+  {
+   "start": 3782.12,
+   "end": 3784.68,
+   "text": "hey, things can't be the same way in the future."
+  },
+  {
+   "start": 3784.68,
+   "end": 3786.96,
+   "text": "Otherwise bad things are going to happen."
+  },
+  {
+   "start": 3786.96,
+   "end": 3788.6,
+   "text": "And it's in autonomous vehicles."
+  },
+  {
+   "start": 3788.6,
+   "end": 3789.68,
+   "text": "It's actually very interesting"
+  },
+  {
+   "start": 3789.68,
+   "end": 3791.12,
+   "text": "that the car makers are doing that"
+  },
+  {
+   "start": 3791.12,
+   "end": 3792.44,
+   "text": "and they're very traditional,"
+  },
+  {
+   "start": 3792.44,
+   "end": 3794.36,
+   "text": "but at the same time you have tech companies"
+  },
+  {
+   "start": 3794.36,
+   "end": 3797.12,
+   "text": "who have nothing to do with cars or transportation"
+  },
+  {
+   "start": 3797.12,
+   "end": 3801.88,
+   "text": "like Google and Baidu really pushing on autonomous cars."
+  },
+  {
+   "start": 3801.88,
+   "end": 3803.24,
+   "text": "I find that fascinating."
+  },
+  {
+   "start": 3803.24,
+   "end": 3805.16,
+   "text": "Clearly you're super excited"
+  },
+  {
+   "start": 3805.16,
+   "end": 3809.32,
+   "text": "about actually these ideas having an impact in the world."
+  },
+  {
+   "start": 3809.32,
+   "end": 3812.68,
+   "text": "In terms of the technology, in terms of ideas and research,"
+  },
+  {
+   "start": 3812.68,
+   "end": 3816.6,
+   "text": "are there directions that you're also excited about?"
+  },
+  {
+   "start": 3816.6,
+   "end": 3820.84,
+   "text": "Whether that's on some of the approaches you talked about"
+  },
+  {
+   "start": 3820.84,
+   "end": 3822.76,
+   "text": "for the imperfect information games,"
+  },
+  {
+   "start": 3822.76,
+   "end": 3824.0,
+   "text": "whether it's applying deep learning"
+  },
+  {
+   "start": 3824.0,
+   "end": 3825.12,
+   "text": "to some of these problems,"
+  },
+  {
+   "start": 3825.12,
+   "end": 3826.52,
+   "text": "is there something that you're excited"
+  },
+  {
+   "start": 3826.52,
+   "end": 3828.84,
+   "text": "in the research side of things?"
+  },
+  {
+   "start": 3828.84,
+   "end": 3831.12,
+   "text": "Yeah, yeah, lots of different things"
+  },
+  {
+   "start": 3831.12,
+   "end": 3833.24,
+   "text": "in the game solving."
+  },
+  {
+   "start": 3833.24,
+   "end": 3836.4,
+   "text": "So solving even bigger games,"
+  },
+  {
+   "start": 3836.4,
+   "end": 3839.76,
+   "text": "games where you have more hidden action"
+  },
+  {
+   "start": 3839.76,
+   "end": 3842.04,
+   "text": "of the player actions as well."
+  },
+  {
+   "start": 3842.04,
+   "end": 3845.88,
+   "text": "Poker is a game where really the chance actions are hidden"
+  },
+  {
+   "start": 3845.88,
+   "end": 3847.08,
+   "text": "or some of them are hidden,"
+  },
+  {
+   "start": 3847.08,
+   "end": 3848.72,
+   "text": "but the player actions are public."
+  },
+  {
+   "start": 3851.44,
+   "end": 3854.0,
+   "text": "Multiplayer games of various sorts,"
+  },
+  {
+   "start": 3854.0,
+   "end": 3858.08,
+   "text": "collusion, opponent exploitation,"
+  },
+  {
+   "start": 3858.08,
+   "end": 3861.28,
+   "text": "all and even longer games."
+  },
+  {
+   "start": 3861.28,
+   "end": 3863.16,
+   "text": "So games that basically go forever,"
+  },
+  {
+   "start": 3863.16,
+   "end": 3864.68,
+   "text": "but they're not repeated."
+  },
+  {
+   "start": 3864.68,
+   "end": 3867.88,
+   "text": "So see extensive fun games that go forever."
+  },
+  {
+   "start": 3867.88,
+   "end": 3870.08,
+   "text": "What would that even look like?"
+  },
+  {
+   "start": 3870.08,
+   "end": 3871.04,
+   "text": "How do you represent that?"
+  },
+  {
+   "start": 3871.04,
+   "end": 3872.04,
+   "text": "How do you solve that?"
+  },
+  {
+   "start": 3872.04,
+   "end": 3873.44,
+   "text": "What's an example of a game like that?"
+  },
+  {
+   "start": 3873.44,
+   "end": 3875.6,
+   "text": "Or is this some of the stochastic games"
+  },
+  {
+   "start": 3875.6,
+   "end": 3876.44,
+   "text": "that you mentioned?"
+  },
+  {
+   "start": 3876.44,
+   "end": 3877.32,
+   "text": "Let's say business strategy."
+  },
+  {
+   "start": 3877.32,
+   "end": 3880.84,
+   "text": "So it's not just modeling like a particular interaction,"
+  },
+  {
+   "start": 3880.84,
+   "end": 3884.44,
+   "text": "but thinking about the business from here to eternity."
+  },
+  {
+   "start": 3884.44,
+   "end": 3889.04,
+   "text": "Or let's say military strategy."
+  },
+  {
+   "start": 3889.04,
+   "end": 3891.0,
+   "text": "So it's not like war is gonna go away."
+  },
+  {
+   "start": 3891.0,
+   "end": 3894.28,
+   "text": "How do you think about military strategy"
+  },
+  {
+   "start": 3894.28,
+   "end": 3895.52,
+   "text": "that's gonna go forever?"
+  },
+  {
+   "start": 3896.68,
+   "end": 3898.08,
+   "text": "How do you even model that?"
+  },
+  {
+   "start": 3898.08,
+   "end": 3901.0,
+   "text": "How do you know whether a move was good"
+  },
+  {
+   "start": 3901.0,
+   "end": 3905.2,
+   "text": "that somebody made and so on?"
+  },
+  {
+   "start": 3905.2,
+   "end": 3906.96,
+   "text": "So that's kind of one direction."
+  },
+  {
+   "start": 3906.96,
+   "end": 3909.8,
+   "text": "I'm also very interested in learning"
+  },
+  {
+   "start": 3909.8,
+   "end": 3913.44,
+   "text": "much more scalable techniques for integer programming."
+  },
+  {
+   "start": 3913.44,
+   "end": 3916.56,
+   "text": "So we had an ICML paper this summer on that."
+  },
+  {
+   "start": 3916.56,
+   "end": 3920.28,
+   "text": "The first automated algorithm configuration paper"
+  },
+  {
+   "start": 3920.28,
+   "end": 3923.56,
+   "text": "that has theoretical generalization guarantees."
+  },
+  {
+   "start": 3923.56,
+   "end": 3926.2,
+   "text": "So if I see this many training examples"
+  },
+  {
+   "start": 3926.2,
+   "end": 3928.56,
+   "text": "and I told my algorithm in this way,"
+  },
+  {
+   "start": 3928.56,
+   "end": 3930.56,
+   "text": "it's going to have good performance"
+  },
+  {
+   "start": 3930.56,
+   "end": 3933.2,
+   "text": "on the real distribution, which I've not seen."
+  },
+  {
+   "start": 3933.2,
+   "end": 3934.84,
+   "text": "So, which is kind of interesting"
+  },
+  {
+   "start": 3934.84,
+   "end": 3937.68,
+   "text": "that algorithm configuration has been going on now"
+  },
+  {
+   "start": 3937.68,
+   "end": 3941.2,
+   "text": "for at least 17 years seriously."
+  },
+  {
+   "start": 3941.2,
+   "end": 3945.0,
+   "text": "And there has not been any generalization theory before."
+  },
+  {
+   "start": 3945.96,
+   "end": 3947.2,
+   "text": "Well, this is really exciting"
+  },
+  {
+   "start": 3947.2,
+   "end": 3949.84,
+   "text": "and it's a huge honor to talk to you."
+  },
+  {
+   "start": 3949.84,
+   "end": 3951.16,
+   "text": "Thank you so much, Tomas."
+  },
+  {
+   "start": 3951.16,
+   "end": 3952.88,
+   "text": "Thank you for bringing Labradus to the world"
+  },
+  {
+   "start": 3952.88,
+   "end": 3954.16,
+   "text": "and all the great work you're doing."
+  },
+  {
+   "start": 3954.16,
+   "end": 3955.0,
+   "text": "Well, thank you very much."
+  },
+  {
+   "start": 3955.0,
+   "end": 3955.84,
+   "text": "It's been fun."
+  },
+  {
+   "start": 3955.84,
+   "end": 3976.84,
+   "text": "No more questions."
+  }
+ ]
+}
