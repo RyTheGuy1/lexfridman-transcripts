@@ -11,8 +11,7 @@ Each episode has a `.txt` (readable) and a `.json` (metadata and timed segments)
 | Local Whisper | 71 | Made with whisper-large-v3-turbo from the podcast audio |
 
 Only the official transcripts name speakers. The others may mishear names or miss non-English
-speech, and Lexicap timestamps may not line up exactly with the podcast audio. A few local ones have
-a short run of repeated junk lines near the end.
+speech, and Lexicap timestamps may not line up exactly with the podcast audio.
 
 ## Episodes
 
