@@ -1,12 +1,12 @@
 # Lex Fridman Podcast transcripts
 
-Archive of 505 episodes. The content belongs to its respective owners.
+Archive of 506 episodes. The content belongs to its respective owners.
 
 Each episode has a `.txt` (readable) and a `.json` (metadata and timed segments) in `transcripts/`.
 
 | Source | Episodes | Notes |
 |---|---|---|
-| Official | 125 | From lexfridman.com, with speaker names and chapters |
+| Official | 126 | From lexfridman.com, with speaker names and chapters |
 | Lexicap | 309 | Andrej Karpathy's Whisper transcripts, via huggingface.co/datasets/nmac/lex_fridman_podcast (no license stated) |
 | Local Whisper | 71 | Made with whisper-large-v3-turbo from the podcast audio |
 
@@ -17,6 +17,7 @@ speech, and Lexicap timestamps may not line up exactly with the podcast audio.
 
 | Date | Episode | Source | Link |
 |---|---|---|---|
+| 2026-12-01 | [#506 – Threat of Superintelligent AI and the Future of Human Civilization](transcripts/2026-12-01_daniel-kokotajlo.txt) | Official | [page](https://lexfridman.com/daniel-kokotajlo) |
 | 2026-11-19 | [#505 – GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money](transcripts/2026-11-19_larry-lawton.txt) | Official | [page](https://lexfridman.com/larry-lawton) |
 | 2026-11-10 | [#504 – Russia-Ukraine War: Putin, Zelenskyy, Drones and the Future of Warfare](transcripts/2026-11-10_ukraine-war-preston-stewart-michael-kofman.txt) | Official | [page](https://lexfridman.com/ukraine-war-preston-stewart-michael-kofman) |
 | 2026-10-26 | [#503 – AI Crisis in Math: Navier-Stokes, Riemann Hypothesis & Complexity Theory](transcripts/2026-10-26_math-ai-crisis.txt) | Official | [page](https://lexfridman.com/math-ai-crisis) |
